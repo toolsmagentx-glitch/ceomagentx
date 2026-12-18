@@ -103,3 +103,14 @@ Ngoài phiếu: bộ quét khoá bí mật của lệnh đã dừng lượt 3 l�
 | ChatGPT: bản sao chứa mọi file Git | Gợi ý | Không sửa | File đã lên Git nằm ở repo công khai, nên không có gì cần giấu người chấm; cắt bớt lại dễ thiếu căn cứ | — |
 
 Thứ tự chấm bù: lớp 0 và lớp 2 chạy xen kẽ, lớp 1 chạy khi lớp 0 đã đóng. Trước khi mở lớp 4, cả ba lớp phải có kết quả cho cùng một bản và một đề. Bài thử lệnh: 71 phép thử đạt.
+
+## Lớp 0 · Đề · lượt 3
+
+**Bản được chấm:** de-bai · mã 42873466 · **Phiếu:** `luot-3-de-bai-boi-codex.md`
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Không rõ Minh duyệt bản thử hay duyệt để áp dụng rộng | Chặn | Đã sửa | Đúng. Mục 1 ghi quyết định Minh cần đưa ra và điều kiện hết bản thử | 1 |
+| Lỗi cài bắt được 0 vẫn đạt; tiền nghiệm viện nhầm `kiem` | Nên sửa | Đã sửa | Đúng. Ghi từng lỗi, xử lý khi lọt, thử lại | 1 |
+| Thiếu phép kiểm ba phiếu của Mun ở lớp 2; chưa giải thích ba lượt | Nên sửa | Đã sửa | Đúng | 1 |
+| Không rõ phải chứng minh Gemini tới mức nào | Nên sửa | Đã sửa | Cách gọi và thay người thử bằng AI giả, lượt thật ở việc kế tiếp | 1 |

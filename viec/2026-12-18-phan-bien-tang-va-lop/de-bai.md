@@ -4,14 +4,14 @@
 
 ## 1. Mục tiêu thật
 - **Mục tiêu thật:** MagentX có một cách giao việc cho nhiều AI mà kết quả đủ tốt để dùng thật, trước hết là để làm ra ERP vận hành chất lượng, với Minh chỉ phải duyệt bản cuối.
-- **Thành công trông thế nào:** một việc đi trọn từ lời thô của Minh tới bản đủ điều kiện trình, bằng lệnh trên máy Minh, và lỗi Minh còn phải chỉ ra không phải lỗi mà một lớp đáng lẽ bắt được.
-- **Chưa chứng minh được trong việc này:** quy trình bắt lỗi tốt hơn cách đơn giản hơn. Đó là điều theo dõi qua 5 việc đầu, không phải điều kiện nghiệm thu ở đây.
-- **Dùng để:** Minh chốt quy trình. Sau đó bếp trưởng và phụ bếp làm theo cho mọi việc.
+- **Thành công trông thế nào:** ở lần trình này, Minh có một bản thử đủ chắc để đem chạy một việc thật. Về sau, việc thật đó đi trọn từ lời thô tới bản trình, và lỗi Minh còn phải chỉ ra không phải lỗi mà một lớp đáng lẽ bắt được.
+- **Minh quyết định ở lần trình này:** cho dùng **bản thử** cho đúng một việc kế tiếp, hay trả lại. Chưa phải duyệt để áp dụng cho mọi việc.
+- **Hết bản thử khi:** một việc thật đi đúng thứ tự từ lớp 0 tới `kiem` bằng AI thật, Minh duyệt kết quả của việc đó, và mọi lỗi cài bị lọt đã được xử lý theo phần E của quy trình. Lúc đó bếp trưởng trình Minh quyết định áp dụng rộng.
 
 ## 2. Đầu ra
 Các file trong repo, gộp thành một bản để chấm: quy trình, luật ra đề, luật bếp trưởng, ba tiêu chuẩn logic, nhất quán, an toàn, tri thức vận hành, các mẫu, lệnh chạy, `AGENTS.md`.
 
-**Tài khoản tác vụ nằm trong việc này tới mức:** mỗi phụ bếp (Claude Code, Codex CLI, Gemini CLI) được gọi bằng lệnh, có phân vai theo lớp, có cách thay khi một AI hết lượt. **Không gồm:** mở thêm tài khoản hay gói trả phí, vì cần Minh quyết chi và chưa có số liệu cho thấy thiếu năng lực nào. Việc sau: khi bảng điểm đủ 5 việc, bếp trưởng đề xuất thêm hay bớt tài khoản kèm số liệu.
+**Tài khoản tác vụ nằm trong việc này tới mức:** mỗi phụ bếp (Claude Code, Codex CLI, Gemini CLI) được gọi bằng lệnh, có phân vai theo lớp, có cách thay khi một AI hết lượt. Bằng chứng ở lần này: Claude Code và Codex CLI có lượt gọi thật; Gemini đang hết lượt nên chỉ kiểm cách gọi và cách thay người bằng AI giả, lượt gọi thật làm ở việc kế tiếp khi Gemini có lại (sau 21/12/2026). **Không gồm:** mở thêm tài khoản hay gói trả phí, vì cần Minh quyết chi và chưa có số liệu cho thấy thiếu năng lực nào. Việc sau: khi bảng điểm đủ 5 việc, bếp trưởng đề xuất thêm hay bớt tài khoản kèm số liệu.
 
 ## 3. Người dùng đầu ra
 Bếp trưởng và phụ bếp đọc để làm đúng. Minh (CEO, không chuyên kỹ thuật, nghĩ bằng hình) đọc phần đầu của quy trình để hiểu và duyệt.
@@ -34,7 +34,7 @@ Không có dữ liệu nhạy cảm.
 | Minh nói | Đề làm | Vì sao |
 |---|---|---|
 | Soi logic, giao diện, văn phong ngôn ngữ, chia nhiều lớp | Thêm các lớp Đề, Đúng đề, Chuyên môn, Nhất quán, An toàn | Ba lớp đầu không bắt được đề hỏi sai, thiếu đầu ra, sai nghiệp vụ, lệch phần đã chốt hay lộ dữ liệu |
-| Ít nhất 3 vòng | 3 lượt cho **mỗi lớp**, không phải 3 vòng cho cả việc | Minh nói “3 lần check tầng với nhau” và “phải làm nhiều lớp” |
+| Ít nhất 3 vòng | 3 lượt cho **mỗi lớp**, không phải 3 vòng cho cả việc | Lựa chọn của bếp trưởng từ lời “3 lần check tầng với nhau” và “phải làm nhiều lớp”. Lượt 1 soi lần đầu, lượt 2 kiểm bản sửa, lượt 3 kiểm lỗi do lần sửa thứ hai sinh ra trước khi đóng. Ba vòng cho cả việc thì lớp chỉ được soi một lần vẫn còn |
 | Nhiều AI cùng check | Lớp nào được chấm cũng có hãng khác Claude | Bếp trưởng là Claude. Claude tự chấm bản của Claude dễ bỏ qua cùng một lối nghĩ |
 | Chia nhiều lớp, nhiều phase | Năm tầng: Đề, Làm, Nội dung, Hình thức, Duyệt và học | Mỗi tầng bàn giao một thứ khác nhau cho tầng sau: đề đã đóng, các bản làm, bản đúng nội dung, bản đúng hình thức, bài học |
 
@@ -53,6 +53,7 @@ Cách đặt đề khác đã xét: mỗi lượt hai hãng chấm gộp mọi t
 - [ ] Logic, giao diện, văn phong không bao giờ được bỏ
 - [ ] Mỗi lớp được chấm qua ít nhất 3 lượt, giữa các lượt có sửa và kiểm lại lỗi cũ. Chỉ lớp 3 được miễn, khi việc không có file tri thức nghề, và có ghi lý do. Việc này được miễn lớp 3
 - [ ] Mỗi lớp được chấm có hãng khác Claude; Minh chỉ duyệt bản cuối
+- [ ] Lớp 2 có ít nhất ba phiếu của ChatGPT trên ba bản khác nhau, và `tong-hop.md` ghi xử lý giữa các lượt
 - [ ] Lệnh `kiem` từ chối trình khi có một trong ba: lớp chưa đủ 3 lượt, kết quả không thuộc đúng bản cuối, phiếu cuối còn Chặn; và cho qua khi lớp 3 được miễn đúng cách. Bài thử `cong-cu/thu-chay-viec.sh` có ca cho từng điều kiện và một ca được trình, và đều đạt
 - [ ] Thứ tự được lệnh ép: chưa đóng lớp 0 trên đúng đề hiện tại thì không giao làm được, có ca thử
 - [ ] Mỗi phụ bếp có vai mặc định theo lớp và cách thay khi hết lượt
@@ -61,11 +62,11 @@ Cách đặt đề khác đã xét: mỗi lượt hai hãng chấm gộp mọi t
 
 Hai tiêu chí bếp trưởng kiểm lúc trình, vì chỉ có kết quả khi việc xong:
 - [ ] Việc này qua được lệnh `kiem` bằng lượt gọi thật tới Claude Code và Codex CLI, phiếu lưu ở `cham/`
-- [ ] Có ít nhất một lượt kiểm người chấm bằng bản có lỗi cài: ghi số lỗi cài, số bắt được
+- [ ] Có ít nhất một lượt kiểm người chấm bằng bản có lỗi cài. `loi-cai.md` ghi từng lỗi cài, lớp phụ trách, phiếu, bắt được hay lọt. Lỗi cài bị lọt thì ghi cách xử lý (đổi người, rõ thêm căn cứ) và thử lại một lần; vẫn lọt thì báo Minh trong lúc trình
 
-Giới hạn của bằng chứng: bản thiết kế có trước khi lớp 0 chạy, nên việc này không chứng minh được một việc đi đúng thứ tự từ đầu bằng AI thật. Việc kế tiếp, sau khi Minh chốt, là ca đó. Tới lúc ấy quy trình ghi trạng thái **bản thử**.
+Giới hạn của bằng chứng: bản thiết kế có trước khi lớp 0 chạy, nên việc này không chứng minh được một việc đi đúng thứ tự từ đầu bằng AI thật. Vì vậy Minh chỉ duyệt bản thử, theo mục 1.
 
-**Tiền nghiệm thất bại:** (1) quy trình quá nặng nên không ai chạy: chặn bằng tiêu chí chạy bằng lệnh và tiêu chí chi phí; (2) phiếu báo đạt mà bản cuối vẫn sai: chặn bằng tiêu chí lệnh `kiem`; (3) đề sai ngay từ đầu: chặn bằng tiêu chí luật ra đề.
+**Tiền nghiệm thất bại:** (1) quy trình quá nặng nên không ai chạy: chặn bằng tiêu chí chạy bằng lệnh và tiêu chí chi phí; (2) phiếu báo đạt mà bản cuối vẫn sai: lệnh `kiem` chỉ chặn bản chưa được chấm đủ, còn người chấm bỏ lọt thì đo bằng lỗi cài và bằng lỗi Minh chỉ ra, ghi nguyên nhân trong `ket-qua.md`; (3) đề sai ngay từ đầu: chặn bằng tiêu chí luật ra đề.
 
 ## 8. Tiêu chuẩn, tri thức và mẫu
 - Tri thức nghề: không có file cho thiết kế quy trình
