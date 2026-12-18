@@ -1,319 +1,182 @@
-# Tiêu chuẩn UI/UX MagentX · v3
+# Tiêu chuẩn UI/UX của Minh · MagentX
 
-18/12/2026 · Chủ: Minh, CEO MagentX · Bản sống: mỗi lời chê mới làm file này sắc thêm (Phần 9).
+**Phiên bản 4.0 · Cập nhật gần nhất: 18/12/2026**
 
-**Dùng cho mọi thứ được sinh ra:** màn app, trang web, tài liệu, báo cáo, slide, bảng, biểu đồ, sơ đồ, email, tin nhắn, kể cả câu trả lời trong chat. Người làm là Claude, ChatGPT, Gemini hay người đều theo.
+Mỗi lần sửa: tăng số phiên bản, đổi ngày cập nhật ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
-**File này tự đủ.** Luật ở Phần 1–9, giá trị mặc định (font, màu, cỡ chữ, khoảng cách) ở 3.7. Sản phẩm nào cần style riêng (landing, slide, ấn phẩm) thì có phiếu style đặt cạnh nó, và phiếu đó vẫn theo luật ở đây.
+Thiết kế để người xem thấy đúng điều quan trọng, hiểu mối liên hệ và biết bước tiếp theo. Trước khi giao bản đầu tiên cho Minh, hãy tự xem lại, sửa các điểm yếu và kiểm tra kết quả.
 
-**Khi hai luật đụng nhau, nghe theo thứ tự:**
-1. Lời Minh trong đề bài hoặc lời góp ý mới nhất
-2. Phiếu style của sản phẩm đó
-3. File này
-4. Thói quen mặc định của AI (thấp nhất, bỏ khi trái với 1–3)
+**Cách dùng** — Đính kèm file và giao việc bằng lời tự nhiên. AI tự chọn mục phù hợp. Nếu cần rút ngắn đầu vào, chỉ sao chép phần A, phần B, mục liên quan trong phần C và bảng lời chê ở phần D. Không cần chép Nhật ký.
 
----
+> Mẫu giao việc tùy chọn  
+> Làm [sản phẩm] cho [ai] để [quyết định hoặc làm gì], dùng trên [thiết bị hoặc khổ giấy]. Giữ [nội dung, dữ liệu, nhận diện]. Tránh [lỗi cũ]. Bản tốt giúp họ [kết quả quan sát được].
 
-## Phần 1 · Tư duy: ít mà đúng
+## A. Quy tắc chung
 
-Thiết kế như một Senior Product Designer làm phần mềm cho người làm việc. Tham chiếu chất lượng: Linear, Vercel, Stripe, Notion. Riêng landing và ấn phẩm thương hiệu xem 5.7.
+### 1. Chọn đúng việc trước khi chọn bố cục
 
-**Mọi thứ trên trang phải có lý do để ở đó. Thứ cần để làm việc thì phải thấy ngay.** Hai vế đi cùng nhau: thiếu vế một là rối, thiếu vế hai là trống.
+Chọn **một mục chính** trong C theo việc người nhận cần làm. Áp dụng A và B theo định dạng thực tế. Với tin nhắn thuần chữ, chỉ cần chọn ý, viết theo C9 và đọc lại. Nếu có bảng, biểu đồ hoặc sơ đồ bên trong, áp dụng thêm đúng quy tắc của thành phần đó. Không áp giới hạn của loại khác lên toàn sản phẩm.
 
-| # | Nguyên tắc | Kiểm bằng câu hỏi |
+| Người nhận cần làm gì? | Mục chính | Thứ nên thấy trước |
 |---|---|---|
-| 1 | **Bỏ cái thừa, giữ cái cần.** Thừa là chữ diễn giải, chỗ lặp, thứ trang trí. Cần là dữ liệu người xem dùng để quyết hoặc làm việc. | Bỏ đi thì người xem có phải bấm thêm, hỏi thêm, đoán thêm không? |
-| 2 | **Một trang, một ý chính.** Nói lại được sau 5 giây nhìn. | Ý chính là gì, có đứng chỗ dễ thấy nhất không? |
-| 3 | **Kết luận trước, chi tiết sau.** | Chỉ đọc 2 dòng đầu có đủ để quyết không? |
-| 4 | **Đẹp đến từ trật tự.** Căn thẳng, khoảng trống đều, thứ bậc rõ. Không dùng hiệu ứng che bố cục yếu. | Bỏ hết màu và hiệu ứng, trang còn rõ không? |
-| 5 | **Nhấn ít thì nhấn mới có nghĩa.** Bình thường để nhạt, bất thường mới nổi. | Mắt rơi vào đâu đầu tiên, có đúng chỗ không? |
-| 6 | **Nhất quán.** Cùng một thứ thì cùng tên, cùng vị trí, cùng kiểu ở mọi chỗ. | Có khái niệm nào đang mang hai tên hoặc hai kiểu? |
-| 7 | **Bố cục theo việc, không theo khuôn.** Chung: màu, chữ, nút, khoảng cách. Riêng: cách bày phần làm việc, theo thao tác lặp nhiều nhất. | Bố cục này làm thao tác chính nhanh nhất chưa, hay chỉ là bảng bê từ chỗ khác? |
-| 8 | **Trung thực.** Số không làm đẹp, trục không bóp, chữ không hứa quá. | Có chỗ nào làm người xem hiểu sai? |
+| Xử lý, nhập, duyệt, tra cứu | C1 · Ứng dụng | Việc cần làm hoặc đối tượng đang tìm |
+| Chốt phương án, phối hợp | C2 · Tài liệu | Đề xuất, căn cứ quyết định |
+| Nhận biết kết quả, phát hiện lệch | C3 · Báo cáo | Kết quả đặt cạnh mốc so sánh |
+| Theo dõi một lập luận khi nghe | C4 · Slide | Luận điểm và bằng chứng trực quan |
+| Dò và so nhiều đối tượng | C5 · Bảng | Tên đối tượng và cột quyết định |
+| Thấy xu hướng hoặc chênh lệch | C6 · Biểu đồ | Mối quan hệ cần nhìn ra |
+| Hiểu luồng, nhánh hoặc trách nhiệm | C7 · Sơ đồ | Điểm bắt đầu và hướng đọc |
+| Đánh giá một đề nghị, cân nhắc mua | C8 · Trang giới thiệu, ấn phẩm | Sản phẩm, giá trị và bằng chứng |
+| Nắm tin, trả lời hoặc thực hiện | C9 · Email, tin nhắn | Việc liên quan trực tiếp đến người nhận |
 
----
+**Chọn theo mục đích sử dụng.** Một bản HTML để CEO xem doanh số thuộc C3. Cũng là HTML, nếu trưởng nhóm dùng để phân khách thì chọn C1. Một trang web có thể chứa cả hai góc nhìn.
 
-## Phần 2 · Quy trình bỏ bớt (theo thứ tự)
+Khi có xung đột, giữ tính đúng đắn, quyền riêng tư và khả năng sử dụng. Sau đó ưu tiên yêu cầu cụ thể của Minh, quy chuẩn sẵn có của sản phẩm rồi mới tới mặc định trong file. Tự quyết chi tiết có thể sửa. Chỉ hỏi khi thiếu dữ kiện làm đổi bản chất kết quả hoặc phát sinh rủi ro đáng kể.
 
-1. **Viết mục đích một câu:** ai xem, xem xong làm gì. Chưa viết được thì chưa làm.
-2. **Liệt kê mọi thứ định đưa vào,** gắn nhãn *Bắt buộc* · *Hỗ trợ* · *Thêm cho vui* (bỏ ngay).
-3. **Gộp cái trùng.** Tiêu đề và phụ đề cùng ý thì bỏ phụ đề.
-4. **Xếp thứ bậc:** một điểm neo → vài thứ để dò → ngữ cảnh.
-5. **Cắt lượt hai, có phanh.** Thử bỏ từng thứ *Hỗ trợ*. Bỏ hẳn khi không ai thấy thiếu. **Không bỏ** dữ liệu người xem cần để làm việc ngay (ai giữ, hạn, liên hệ, số tiền, trạng thái): thứ đó chỉ được gập khi nó chỉ dùng để kiểm thêm.
-6. **Nhìn từ xa:** thu nhỏ còn 30%. Vẫn thấy ý chính và trật tự thì đạt.
+### 2. Tổ chức thông tin theo quyết định
 
----
+Trước khi dựng, tự xác định **ai đang xem, họ muốn biết gì trước, cần đối chiếu với gì và sẽ làm gì tiếp**. Nếu sửa bản cũ, xác định phần giữ, gộp, chuyển vị trí hoặc bỏ. Giữ thuật ngữ và thói quen thao tác đang hữu ích.
 
-## Phần 3 · Thẩm mỹ dùng với mọi style
+1. **Chọn đơn vị chính.** Một dòng đại diện cho khách hàng, đơn hàng hay lần thanh toán? Chọn một nghĩa và giữ nhất quán. Khi đổi cấp từ nhóm xuống cá nhân, cho thấy phạm vi đang xem.
+2. **Đặt cạnh nhau những gì cần so.** Kết quả cạnh mục tiêu cùng kỳ. Lựa chọn cạnh chi phí và hệ quả. Lỗi cạnh trường cần sửa. Tránh buộc người xem ghi nhớ một con số để dò ở nơi khác.
+3. **Chia ba tầng.** Thấy ngay điều quyết định. Dò nhanh bằng chứng hoặc các lựa chọn. Mở khi cần lịch sử, định nghĩa và chứng từ. Điều kiện làm thay đổi quyết định, chi phí hoặc hậu quả khó đảo ngược phải hiện trước khi người dùng chọn.
+4. **Chọn thứ tự có lý do.** Việc gấp theo hạn và mức ảnh hưởng. Danh mục theo cách người dùng tìm. Báo cáo theo mức đóng góp vào chênh lệch. Giữ thứ tự ổn định khi người dùng đang sửa.
+5. **Cắt sau khi đã đủ.** Bỏ lời giới thiệu rỗng, nhãn trùng, khung dư và số liệu không giúp quyết định. Giữ ngữ cảnh cần để hiểu đúng, kể cả khi nó làm bản dài hơn.
 
-### 3.1 Thứ bậc
-- **Ba tầng nhìn:** 1 giây thấy điểm neo · 5 giây thấy các mục để dò · đọc khi cần là chi tiết.
-- **Mỗi vùng một điểm neo, mỗi dòng tối đa hai chỗ nhấn.**
-- Nhấn bằng **cỡ và độ đậm trước, màu sau.** Màu để báo trạng thái hoặc dẫn hành động, không để trang trí.
+**Ví dụ minh họa · Cùng dữ liệu, hai cách đọc**
 
-### 3.2 Lưới, khoảng trống, nhịp
-- Mọi thứ đứng trên lưới, mép trái các khối thẳng nhau. Tối đa hai kiểu lề mỗi trang.
-- **Chữ căn trái, số căn phải.** Không căn giữa đoạn văn quá 2 dòng.
-- **Gần là cùng nhóm, xa là khác nhóm.** Dùng khoảng trống trước, đường kẻ sau, khung sau cùng.
-- **Chỉ dùng giá trị trong thang khoảng cách** 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96. Khoảng giữa các nhóm luôn lớn hơn khoảng trong nhóm.
+Đến 14h, nhóm A đạt 38 triệu đồng, nhóm B đạt 22 triệu đồng. Kế hoạch đến 14h của mỗi nhóm là 35 triệu đồng. Nhóm B có 6 khách quá hạn gọi lại.
 
-### 3.3 Ngưỡng đo được
-| Thứ | Ngưỡng |
-|---|---|
-| Cỡ chữ trên một trang | tối đa 4 (màn app có bảng: 6) |
-| Độ đậm | tối đa 3 |
-| Màu nhấn ngoài màu trạng thái | tối đa 1 |
-| Font | 1, thêm 1 font tiêu đề nếu phiếu style cho phép |
-| Nút chính mỗi màn · ý chính mỗi slide | 1 |
-| Mức đầu mục lồng nhau | 2 |
-| Kiểu khung, thẻ, đường kẻ | 1 kiểu cho mỗi loại |
-| Chữ nhỏ nhất | 12 px |
-| Tương phản chữ trên nền | ≥ 4.5:1 (chữ ≥ 24 px: ≥ 3:1) |
-| Độ dài dòng văn | 60–80 ký tự |
-| Giãn dòng chữ thân | 1.4–1.6 (tiếng Việt có dấu, không dưới 1.4) |
-| Vùng bấm trên điện thoại | ≥ 40 × 40 px |
-| Khổ phải xem thử | 1440 px và 390 px |
-
-### 3.4 Tiếng Việt
-- Chỉ dùng font có đủ dấu tiếng Việt. Dấu không được dính dòng trên hay bị cắt ở chữ IN HOA.
-- Tránh IN HOA cho câu dài; IN HOA chỉ cho nhãn 1–2 từ.
-- Ngày giờ giờ Việt Nam. Tiền VND: `14.900.000 đ` ở chứng từ, `14,9 tr` ở danh sách.
-
-### 3.5 Không trang trí giả
-Không dùng khi không có lý do chức năng:
-- Nhãn nhỏ trên tiêu đề (kicker, eyebrow), phụ đề lặp tiêu đề, câu mô tả dưới tiêu đề đã rõ.
-- Thẻ lồng thẻ, khung lồng khung, đường kẻ chồng lên khoảng trống.
-- Card, viền, bóng, nhãn trạng thái dùng để trang trí. Gradient, nền hoạ tiết trong thứ để làm việc.
-- Hero (khối mở đầu to, ảnh lớn, khẩu hiệu) trong trang chức năng.
-- Icon cạnh mọi tiêu đề, emoji trong tài liệu làm việc, hình minh hoạ không mang thông tin.
-- Chữ nghiêng, gạch chân, nhiều màu chữ để nhấn.
-- Chuyển động chỉ để báo đổi trạng thái, ngắn (≤ 200 ms), tắt khi máy người dùng chọn giảm chuyển động.
-
-### 3.6 Mật độ đúng chỗ
-| Loại | Mật độ |
-|---|---|
-| Màn làm việc hằng ngày, bảng nhập liệu, sổ | Dày: thấy nhiều dòng, cuộn ít |
-| Tổng quan, hồ sơ, báo cáo, tài liệu | Vừa: đọc lướt được |
-| Slide, landing, ấn phẩm thương hiệu | Thoáng: một ý, nhiều khoảng trống |
-
-Sai mật độ là lỗi: màn làm việc thoáng như slide thì dùng chậm, slide dày như bảng thì không ai đọc.
-
-### 3.7 Giá trị mặc định
-Bỏ trang trí mà không có neo thì ra giao diện đúng luật nhưng thô. Mọi sản phẩm dùng các giá trị này, trừ khi phiếu style của sản phẩm ghi khác:
-| Thứ | Mặc định |
-|---|---|
-| Tạo tầng | Bằng sắc độ nền, không bằng bóng: nền trang `#F5F5F7`, bề mặt làm việc `#FFFFFF`, viền 1 px `#E5E5EA` |
-| Ba bậc chữ | Chính `#1D1D1F` · phụ `#6E6E73` · nhãn, đơn vị `#AEAEB2` (chỉ cho chữ không cần đọc kỹ) |
-| Font, cỡ | Google Sans, dự phòng system-ui · thân 14/20 · nhỏ 12/16 · tiêu đề 16, 20, 40 đậm 600 · số liệu to đậm 400 |
-| Màu nhấn | Một xanh `#1A5FE0` cho mục đang chọn, link, tiến độ · nút chính nền `#1D1D1F` chữ trắng |
-| Trạng thái | Ổn `#0A7A35` · chờ `#9A5B00` · lỗi `#C8102E`, kèm nền nhạt cùng tông |
-| Đệm trong ô | Bảng dày vẫn đệm ngang 12, dọc 8. Chữ không chạm viền |
-| Bo góc | 6 nhỏ · 8 nút, ô nhập · 12 thẻ |
-| Màu logo | Không dùng trong giao diện làm việc. Landing, slide, ấn phẩm được dùng nếu phiếu style ghi |
-| Bóng | Chỉ cho lớp nổi (menu, ngăn kéo): `0 8px 24px rgba(0,0,0,.12)` |
-
-### 3.8 Chi tiết
-- Không chữ bị cắt, tràn khung, dòng mồ côi một chữ.
-- Icon và nhãn thẳng tâm với chữ cạnh nó. Cùng loại thì cùng kích thước.
-- Không dựa vào màu đơn thuần để báo nghĩa: kèm chữ hoặc hình dạng.
-- Hết nội dung thì dừng. Không độn cho đầy, không để khoảng trắng lớn thừa ở đáy.
-
----
-
-## Phần 4 · Chữ
-
-### 4.1 Giọng
-- Chữ của người dùng thật. Người mới vào công ty ngày đầu đọc vẫn hiểu.
-- Câu đầu mỗi phần là điều người đọc cần biết. Câu ngắn, một ý một câu, động từ cụ thể.
-- **Tiêu đề nói kết luận, không nói chủ đề:** "Doanh thu tháng 12 vượt kế hoạch 8%", không phải "Doanh thu tháng 12".
-- Không giải thích điều người dùng tự hiểu. Không lặp giữa đường dẫn, thanh điều hướng, tiêu đề và mô tả.
-- Không câu mở rỗng ("Dưới đây là…"), không câu tóm tắt nhắc lại.
-
-### 4.2 Luật chữ
-| # | Luật | Ví dụ |
+| Người xem | Điều thấy trước | Phần tiếp theo |
 |---|---|---|
-| 1 | Một khái niệm, một tên trên mọi trang | Luôn "Quy trình duyệt" |
-| 2 | Nhãn gọi đúng thứ nằm dưới nó | Cột chứa mã phiếu thì không ghi "Trạng thái" |
-| 3 | Điều hướng là danh từ ngắn; nút là động từ + đối tượng | Đơn hàng · Xác nhận lịch |
-| 4 | "Tạo" cho thứ có mã, "Thêm" cho danh mục | Tạo đơn hàng · Thêm khách hàng |
-| 5 | Không viết tắt nghiệp vụ. Được dùng đơn vị chuẩn: đ, tr, tỷ, %, kg, h | Số lượng (không SL) · 14,9 tr |
-| 6 | Chữ người dùng thấy không chứa chữ của người dựng. Trong đề bài, tài liệu thiết kế thì được dùng | Không "màn", "module", "khối", "bản đồ màn" trên giao diện |
-| 7 | Hệ thống không xưng hô; đồ của người dùng là "tôi"; câu báo bỏ chủ ngữ | Việc của tôi · Đã lưu |
-| 8 | Ngày giờ một kiểu, ghi năm khi khác năm đang xem | 10:12 15/12 |
-| 9 | Tên sản phẩm, phòng, vai lấy từ danh mục, một cách viết | |
-| 10 | Lời báo lỗi nói cần làm gì, kèm con số | "Vượt hạn mức 20 tr. Gửi Trưởng phòng duyệt." |
+| CEO | **Doanh số thấp hơn kế hoạch 10 triệu đồng** | Đạt 60 trên 70 triệu đồng. Cột chênh lệch ghi +3 cho nhóm A và −13 cho nhóm B, đơn vị triệu đồng. |
+| Trưởng nhóm B | **6 khách đã quá hạn gọi lại** | Danh sách theo thời gian quá hạn, người phụ trách và thao tác gọi hoặc phân lại. Doanh số nhóm là ngữ cảnh. |
 
-### 4.3 Từ cấm
-| Không viết | Viết |
+Không suy ra 6 cuộc gọi trễ gây thiếu 13 triệu khi chưa có bằng chứng. Nếu chưa có kế hoạch đến 14h, chỉ nêu mức hoàn thành mục tiêu ngày và thời điểm ghi nhận.
+
+### 3. Dựng bố cục có chủ đích
+
+Với bài có nhiều cách trình bày, cân nhắc nhanh hai cấu trúc khác nhau trước khi dựng. Chọn cấu trúc giúp người xem ít phải tìm, nhớ, tính nhẩm hoặc chuyển màn nhất. Chỉ giao phương án đã chọn, trừ khi Minh yêu cầu so sánh.
+
+- **Chọn một thành phần làm trọng tâm cho mỗi vùng.** Bảng nếu cần so từng dòng, hình nếu cần đánh giá tay nghề, sơ đồ nếu cần hiểu luồng, câu ngắn nếu chỉ có một quyết định. Cho thành phần đó nhiều diện tích nhất.
+- **Tạo nhịp bằng tỷ lệ.** Nội dung quan trọng chiếm vùng chính. Thông tin phụ thu gọn hoặc đặt cạnh khi cần đối chiếu. Chỉ chia đều các cột khi các đối tượng thật sự ngang vai và cùng cấu trúc.
+- **Nhóm bằng khoảng cách trước.** Cùng nhóm thì gần, khác nhóm thì xa. Dùng chung trục căn, đường cơ sở chữ và lề. Chỉ thêm nền hoặc đường phân cách khi khoảng cách chưa đủ rõ.
+- **Dùng thẻ cho đối tượng độc lập** như các tác phẩm có ảnh xem trước. Các chỉ số cần đọc cùng nhau thường hợp một dòng hoặc bảng chung. Tránh thẻ lồng thẻ, khung bao mọi đoạn và lưới ba cột tự động.
+- **Đưa công việc vào tầm mắt.** Ở màn làm việc, người dùng cần thấy dữ liệu hoặc điểm bắt đầu thao tác ngay khi mở. Nếu chỉ thấy tiêu đề lớn, lời dẫn, nền chuyển màu và các thẻ tổng quan, hãy thu gọn phần đầu.
+- **Giữ nét riêng từ nội dung.** Với hồ sơ AI Production, một khung hình thật của dự án có thể chiếm phần lớn trang, kèm vai trò và kết quả. Với công cụ Sales, sự chỉn chu nằm ở cột số thẳng, trạng thái rõ và thao tác liền mạch.
+- **Phép thử thay tên.** Nếu đổi logo và tiêu đề mà bố cục vẫn dùng được cho mọi ngành, kiểm tra xem có bỏ quên sản phẩm thật, câu hỏi đặc thù hoặc quy trình chính không. Giữ các điều khiển quen thuộc.
+
+### 4. Mặc định thẩm mỹ khi thiếu hướng dẫn nhận diện
+
+Ưu tiên hệ thống đang dùng. Nếu chưa có, bắt đầu bằng các giá trị sau cho **giao diện làm việc trên máy tính**. Điều chỉnh theo nội dung, thiết bị và bản hiển thị thật. Không chuyển nguyên thông số pixel sang slide hay bản in.
+
+| Thành phần | Điểm xuất phát |
 |---|---|
-| SL, KH, NAY… | Số lượng, Khách hàng, Hôm nay |
-| Tiếng lóng nghề (chốt đơn, về tiền) | Lập đơn hàng, Đã thu |
-| "Bạn…" trong câu báo | bỏ chủ ngữ |
-| Chữ AI (hành trình, hệ sinh thái, giải pháp toàn diện) | việc cụ thể |
-| Nhân bản | Sao chép |
-| "Lỗi 500", "Trường không hợp lệ" | câu nói cần làm gì |
-| Tính từ rỗng (đột phá, tối ưu, mạnh mẽ) | con số hoặc việc cụ thể |
+| Bề mặt | Nền trắng nếu chỉ có một vùng. Khi cần tách lớp, nền trang `#F6F7F9`, vùng làm việc `#FFFFFF`, đường phân cách trang trí 1 px `#E3E6EA`. |
+| Chữ | Inter hoặc phông hệ thống hỗ trợ đủ dấu tiếng Việt. Chữ chính `#181B22`, phụ `#525B69`, ghi chú `#626B78` trên nền sáng. |
+| Cỡ chữ / chiều cao dòng | Tiêu đề trang 24/32, tiêu đề nhóm 16/24, nội dung 14/20, chú thích 13/18 px. Độ đậm 400, 500, 600. Đoạn đọc dài có thể dùng 16/24. |
+| Khoảng cách | Thang 4, 8, 12, 16, 24, 32, 48 px. Nhãn cách giá trị 4–8, các trường cách 12–16, các nhóm cách 24–32. |
+| Bảng thao tác | Dòng một hàng chữ cao 32–36 px, đệm ngang 12 px, dọc 6–8 px với dòng chữ cao 20 px. Cho phép tăng chiều cao khi xuống dòng. |
+| Điểm nhấn | Một màu tương tác, mặc định `#2457C5`. Màu trạng thái có nghĩa nhất quán, kèm chữ hoặc ký hiệu. Giữ dấu hiệu nhận biết liên kết, vùng nhập và tiêu điểm bàn phím. |
+| Hình khối | Bo 6–8 px cho điều khiển nếu phù hợp. Bóng nhẹ dành cho lớp nổi. Chỉ bo tròn hai đầu khi hình dạng đó giúp phân biệt chức năng. |
+| Ngưỡng tối thiểu | Chữ trên màn hình không nhỏ hơn 12 px. Chữ đạt tương phản 4.5:1 với nền (chữ từ 24 px: 3:1). Vùng chạm trên điện thoại từ 40 × 40 px. Giãn dòng chữ tiếng Việt không dưới 1.4. |
 
----
+**Khi đổi khổ.** Giữ thứ tự ưu tiên và quan hệ so sánh. Đưa thông tin phụ xuống sau, đừng thu nhỏ đồng loạt hoặc xếp mọi cột thành chuỗi thẻ dài. Nếu cần đối chiếu nhiều cột, giữ cột tên và cho cuộn ngang trong bảng.
 
-## Phần 5 · Luật theo loại sản phẩm
+**Kiểm tra bằng mắt.** Thu nhỏ để xem vùng nào nổi trước, sau đó xem đúng kích thước để kiểm tra dấu tiếng Việt, xuống dòng, lề, độ tương phản và vùng bấm. Chữ phụ vẫn phải đọc rõ. Không dùng màu logo làm nền cho mọi tiêu đề. Với ấn phẩm thương hiệu, lấy tỷ lệ, màu, chất ảnh và cách đặt chữ từ nhận diện hoặc tư liệu được cung cấp.
 
-### 5.1 Màn app
-- Mỗi màn chỉ ra được: bước nào, của quy trình nào, cho vai nào. Vào app là thấy "Hôm nay" của mình: việc chờ tôi trên, số liệu dưới, xử lý tại chỗ.
-- Thứ tự vùng cố định: phạm vi dữ liệu → tiêu đề → góc nhìn + nút tạo → kỳ + lọc → nội dung. Thanh bên tối đa 8 mục mỗi khu.
-- Màn làm việc hằng ngày: dòng bảng cao 32–36 px, thấy từ 15 dòng trên laptop 13 inch (1440 × 900); có chế độ gọn 28 px cho màn lớn. Sửa tại ô (Enter, Tab, dán từ Excel), làm hàng loạt, lọc nhanh có số đếm, cột tên và dòng tổng đứng yên, việc chính không giấu trong "⋯".
-- Một nút chính là bước kế tiếp, kèm dòng "Sau khi…" nói trước những gì tự đổi. Việc bị chặn nói thiếu gì và có nút dẫn tới đó.
-- Một mã mang một bộ dữ kiện trên mọi màn. Bấm số nào cũng ra chứng từ gốc.
-- Đủ trạng thái: đang tải, trống (nói vì sao, làm gì tiếp), lỗi, không có quyền, chữ quá dài, khổ 390 px, dùng bằng bàn phím, có viền khi chọn bằng phím Tab.
-- Chi tiết chỉ để kiểm thêm thì mở dần. Thông tin cần để quyết thì hiện sẵn.
-- **Mở chi tiết ở đâu:** xem hoặc sửa một dòng mở ngăn kéo bên phải, bảng vẫn thấy bên trái. Cửa sổ nổi giữa màn (modal) chỉ dùng để xác nhận việc khó hoàn tác: xoá, huỷ, khoá sổ. Nhập dài thì mở trang riêng.
+### 5. Viết đúng ngữ cảnh
 
-### 5.2 Tài liệu, kế hoạch, biên bản
-- Mở bằng 3 dòng: kết luận · việc cần người đọc làm hoặc quyết · hạn.
-- Một tiêu đề cấp 1, tối đa 2 cấp đầu mục, mỗi phần mở bằng câu kết luận của nó.
-- Dùng bảng khi so từ 3 thứ hoặc có từ 2 tiêu chí.
-- Tách rõ: đã kiểm (có nguồn cạnh câu) · suy luận · đề xuất · còn mở.
-- Quyết định cần người đọc thành danh sách riêng, mỗi dòng có phương án đề xuất.
-- Không mục lục cho tài liệu dưới 3 trang.
+- Tên trang và điều hướng dùng danh từ ổn định như “Đơn hàng”. Tiêu đề báo cáo nêu phát hiện có căn cứ. Nút nói hành động và đối tượng như “Duyệt 6 đơn”. Chỉ thêm lời giải thích khi nó thay đổi cách hiểu hoặc cách làm.
+- Bỏ mặc định nhãn nhỏ trên tiêu đề, phụ đề diễn lại tiêu đề, lời chào trong công cụ làm việc, biểu tượng cạnh mọi mục, dải “AI gợi ý” vô thưởng vô phạt và khẩu hiệu mở đầu trang chức năng.
+- Dùng đúng từ người trong nghề hiểu. Một khái niệm dùng một tên. Giữ khác biệt giữa “Chốt đơn”, “Lập đơn” và “Đã thu tiền”. Giải thích từ viết tắt khi người nhận có thể hiểu nhầm.
+- Thông báo nói rõ điều vừa xảy ra, dữ liệu có được giữ hay không nếu đã biết, và cách xử lý. Ví dụ “Chưa lưu được 3 dòng. Sửa ngày thanh toán ở dòng 4, 7 và 9 rồi lưu lại.”
+- Thống nhất ngày, tiền và đơn vị. Danh sách có thể ghi “14,9 triệu”, chứng từ ghi “14.900.000 đ”. Không làm tròn mất chênh lệch quyết định. Không bịa hạn, nguồn, khách hàng, kết quả hay trạng thái.
 
-### 5.3 Báo cáo số liệu, dashboard
-- Tối đa 4 con số chính ở đầu, mỗi số kèm so sánh (kỳ trước, kế hoạch). Phần còn lại vào bảng.
-- Bất thường mới có màu. Một đơn vị mỗi bảng, ghi một lần ở tiêu đề.
-- Lương, định giá, gọi vốn, dữ liệu khách không vào trang công khai hay repo public.
+## B. Kiểm tra trước khi giao
 
-### 5.4 Slide
-- Một slide một ý. Tiêu đề là câu kết luận; đọc liền các tiêu đề ra câu chuyện.
-- Thân slide tối đa khoảng 30 chữ (không tính số trong bảng, biểu đồ). Phần nói để ghi chú.
-- Một hình, một bảng hoặc một biểu đồ làm trung tâm. Cùng vị trí tiêu đề, cùng lề mọi slide.
+**Tìm lỗi trên bản thật, sửa rồi kiểm lại.** Tập trung vào tối đa ba vấn đề có ảnh hưởng lớn nhất trong mỗi lượt. Không bịa lỗi cho đủ số. Sửa hết lỗi nghiêm trọng đã biết, kể cả khi cần nhiều lượt.
 
-### 5.5 Bảng
-- Cột theo thứ người đọc dò: mã · tên · cột chính · trạng thái · hạn.
-- Số căn phải, cùng số chữ số lẻ trong một cột. Dòng tổng ở cuối, đậm hơn một mức.
-- Kẻ ngang nhẹ hoặc không kẻ, không kẻ dọc trừ bảng rất rộng. Đơn vị trong tiêu đề cột. Ô trống ghi "—".
+1. **Đọc lướt.** Trong khoảng 5 giây, điều nổi bật nhất có đúng câu hỏi của người nhận không? Che tiêu đề hoặc bỏ màu, quan hệ chính còn rõ không? Nếu mọi thứ nổi như nhau, sửa thứ bậc trước khi thêm màu.
+2. **Thử một việc từ đầu đến cuối.** Tìm một khách trễ hẹn, đối chiếu tổng với chi tiết, chọn phương án hoặc xác định ai làm gì vào lúc nào. Chỗ phải đoán, nhớ số hoặc quay lại vô ích là nơi cần sửa.
+3. **Thử tình huống khó.** Chọn trường hợp phù hợp như tên tiếng Việt dài, số lớn, dữ liệu thiếu, lọc không ra kết quả, lỗi lưu, màn hẹp hoặc bảng sang trang. Kiểm tra lại tổng, đơn vị, quyền xem và đường quay về.
+4. **Xem đúng đầu ra.** Khi có công cụ, mở bản đã xuất. Giao diện xem ở khổ đích và khổ hẹp nếu hỗ trợ. Tài liệu xem từng trang in. Slide xem ở tỷ lệ trình chiếu. Tin nhắn đọc như người nhận. Kiểm tra lại phần vừa sửa.
 
-### 5.6 Chọn hình theo loại thông tin
-| Thông tin | Hình |
+**Khi giao**, đưa thành phẩm trước. Chỉ nêu ngắn gọn quyết định tự chọn có ảnh hưởng, giới hạn còn lại và bằng chứng kiểm tra hữu ích. Nếu chỉ đọc mã, nói rõ chưa xem hiển thị hoặc chưa chạy tương tác. Không tự nhận đã thử với người dùng. Không chèn bảng tự chấm, nhật ký, phương án bỏ đi hay lời giải thích thiết kế vào thành phẩm.
+
+## C. Quy tắc theo loại sản phẩm
+
+### C1. Ứng dụng và công cụ làm việc
+
+- Tổ chức điều hướng theo việc thường làm. Trang đầu theo vai và tần suất. Người xử lý thấy hàng đợi, người tra cứu thấy tìm kiếm, người nhập liệu thấy nơi nhập. Chỉ hiện bộ lọc, kỳ, phạm vi và nút tạo khi chúng có ích.
+- Một hành động nổi bật cho mỗi ngữ cảnh đang hoạt động. Màn chỉ đọc có thể không cần nút chính. Không giấu việc thường làm trong “⋯”. Chỉ giải thích hệ quả khi khó đoán hoặc khó hoàn tác.
+- Giữ bộ lọc, sắp xếp, phân trang, dòng đang chọn và vị trí cuộn khi quay lại. Khi đóng lớp phụ, trả tiêu điểm về nơi mở. Không làm mất dữ liệu nhập dở khi gặp lỗi.
+
+| Nhu cầu | Cách mở phù hợp |
 |---|---|
-| Quy trình, điểm rẽ | Sơ đồ luồng |
-| Cơ cấu tổ chức | Sơ đồ phân cấp |
-| Ý tưởng và mối liên hệ | Bản đồ tư duy |
-| Kế hoạch | Dòng thời gian |
-| Lựa chọn | Bảng so sánh cùng tiêu chí |
-| Thay đổi theo thời gian | Biểu đồ đường |
-| So sánh giá trị | Cột ngang |
-| Tỷ trọng | Cột chồng 100% (tròn chỉ khi ≤ 4 phần) |
-| Chuyển đổi qua các bước | Phễu |
-| Thiết kế | Các phương án đặt cạnh nhau |
+| Sửa một giá trị quen thuộc | Sửa ngay tại ô, có cách hủy và báo kết quả lưu |
+| Đọc thêm một đoạn ngắn cùng đối tượng | Mở rộng ngay dưới dòng |
+| Xem hoặc sửa chi tiết trong khi đối chiếu danh sách | Ngăn bên phải khi đủ chỗ. Màn hẹp chuyển sang toàn màn và giữ đường quay lại |
+| Làm nhiều bước, xử lý hồ sơ dài hoặc cần liên kết riêng | Trang riêng |
+| Cần dừng để xác nhận hệ quả khó đảo ngược | Hộp thoại ngắn nêu đối tượng, số lượng, hệ quả và nút hủy. Tránh hộp thoại chồng nhau |
 
-Biểu đồ: tiêu đề nói kết luận, nhãn ghi thẳng lên đường hoặc cột, một màu nhấn cho chuỗi quan trọng còn lại xám, không 3D, không bóng, không cắt trục để phóng đại. Sơ đồ: một hướng đọc, mũi tên không cắt nhau, một kiểu hộp cho một loại thứ, tối đa khoảng 12 hộp, nhiều hơn thì chia tầng.
+- Với bảng dày trên laptop, hướng tới khoảng **15–20 dòng** khi đủ chỗ. Tính theo chiều cao còn lại sau điều hướng, bộ lọc và đầu bảng. Ví dụ còn 540 px thì vừa 15 dòng cao 36 px. Thu gọn phần đầu trước khi ép dòng. Cho chọn chế độ gọn khi có nhu cầu.
+- Với việc lặp, hỗ trợ bàn phím, dán nhiều dòng, chọn hàng loạt và báo rõ phạm vi áp dụng. Giữ tiêu đề cột hoặc cột định danh khi cuộn nếu cần. Trên cảm ứng, tăng vùng chạm và ưu tiên cột quyết định.
+- Phân biệt đang tải, chưa có dữ liệu, lọc không khớp, bị chặn, lỗi, đã lưu và không có quyền. Cho bước khắc phục phù hợp. Giữ tiêu điểm dễ thấy, nhãn biểu mẫu rõ, thao tác chính dùng được bằng bàn phím.
+- Dùng chung nguồn dữ liệu cho cùng đối tượng. Khi triển khai thật, kiểm quyền ở máy chủ. Không đưa dữ liệu trái quyền xuống giao diện. Bản mẫu phải phân biệt thao tác mô phỏng với thao tác đã kết nối.
 
-### 5.7 Landing, ấn phẩm thương hiệu
-- Nơi duy nhất được dùng giọng cảm xúc, khoảng trống lớn, hình lớn, màu logo (theo phiếu style).
-- Màn đầu ở 390 px có: tiêu đề, một câu giá trị, nút hành động chính. Mỗi khúc một ý, một hành động.
-- Hứa điều chứng minh được: con số, khách thật, sản phẩm thật.
+### C2. Tài liệu, kế hoạch và biên bản
 
-### 5.8 Email, tin nhắn, trả lời chat
-- Dòng đầu là điều người nhận cần biết hoặc làm. Tiêu đề email nói việc.
-- Dưới 120 chữ nếu được. Nhiều ý thì đánh số. Một lời nhờ, một hạn rõ.
-- Trả lời chat cho Minh: kết luận hoặc hình chủ đạo lên trước. Việc phức tạp thì cho thấy toàn cảnh (bảng, sơ đồ) rồi mới đi sâu. Câu hỏi đơn giản trả lời ngắn. Chỉ trả lời đúng điều được hỏi.
+Mở bằng điều cần quyết hoặc kết quả đã thống nhất. Ghi người phụ trách và hạn khi có. Đặt phương án cạnh chi phí, lợi ích và đánh đổi. Phân biệt dữ kiện có nguồn, giả định, đề xuất và điểm còn mở. Giữ tiêu đề đi cùng nội dung, lặp đầu bảng khi sang trang. Không ép mọi tài liệu vào ba dòng mở đầu.
 
----
+### C3. Báo cáo và dashboard
 
-## Phần 6 · Những lời chê đã nhận (không lặp lại)
+Đặt kết quả cạnh mốc cùng phạm vi, cùng kỳ và đơn vị. Cho biết thời điểm cập nhật nếu dữ liệu thay đổi. Chọn chỉ số theo quyết định, không mặc định bốn thẻ. Cho phép đi từ tổng đến phần đóng góp rồi tới dữ liệu gốc khi được phép. Nêu rõ mẫu số của tỷ lệ, kỳ chưa kết thúc và mốc còn thiếu. Tách quan sát khỏi giả thuyết nguyên nhân.
 
-| Ngày | Minh chê | Luật rút ra | Kiểm bằng |
+### C4. Slide và thuyết trình
+
+Đọc liền tiêu đề phải theo được lập luận. Mỗi slide tập trung một ý, một bằng chứng chính. Giữ trục căn và phong cách chữ xuyên suốt, thay đổi tỷ lệ theo nội dung. Slide nói trực tiếp ưu tiên hình và ít chữ. Bản tự đọc cần đủ ngữ cảnh để hiểu khi không có người thuyết trình.
+
+### C5. Bảng
+
+Đưa trường người đọc dùng để tìm lên trước, đặt cột cần so cạnh nhau. Chữ căn trái, số dùng để tính toán căn phải, dùng chữ số cùng độ rộng nếu có. Căn mã và số điện thoại như văn bản. Ghi đơn vị ở đầu cột, thống nhất số lẻ. Phân biệt số 0, chưa ghi nhận và không áp dụng. Tính tỷ lệ tổng từ tử số và mẫu số tương ứng. Không cộng các tỷ lệ con.
+
+### C6. Biểu đồ
+
+Xu hướng dùng đường, so sánh dùng thanh, cơ cấu dùng thanh chồng 100%, phân bố dùng biểu đồ tần suất. Nếu chỉ cần đọc chính xác vài số, dùng bảng hoặc một câu. Thanh bắt đầu từ 0. Ghi rõ thang đo và khoảng thời gian, không nối qua dữ liệu thiếu như thể đã đo. Gắn nhãn gần dữ liệu, chỉ nhấn chuỗi cần chú ý.
+
+### C7. Sơ đồ, quy trình và cơ cấu
+
+Chọn một hướng đọc. Bước dùng động từ, vai trò dùng tên nhất quán. Ghi điều kiện ngay trên nhánh và chỉ rõ nơi bàn giao. Phân biệt luồng công việc với quan hệ báo cáo. Khi đường nối chồng chéo, tách tổng quan và chi tiết. Thử lần theo cả một luồng bình thường và một ngoại lệ nếu có.
+
+### C8. Trang giới thiệu và ấn phẩm thương hiệu
+
+Để người xem sớm nhận ra sản phẩm, nó dành cho ai và bằng chứng nào đáng tin. Chọn hình chủ đạo, cách cắt ảnh và tỷ lệ chữ theo chất riêng của sản phẩm. Với MagentX, ưu tiên tác phẩm được phép công khai, vai trò thực hiện và đầu ra cụ thể. Dùng khoảng trắng để dẫn mắt. Đặt lời mời hành động tại điểm người xem đã đủ thông tin. Không ép mỗi phần có một nút.
+
+### C9. Email và tin nhắn
+
+Dòng đầu cho biết điều người nhận cần biết hoặc thực hiện. Giữ giọng phù hợp quan hệ. Khi giao việc, nêu đầu ra, người phụ trách, hạn và cách phản hồi nếu đã có. Với tin thông báo, không tự thêm yêu cầu xác nhận. Xuất nội dung dùng được ngay, tách riêng ghi chú cho Minh.
+
+## D. Học từ góp ý của Minh
+
+Mỗi lời góp ý sửa hai thứ: sản phẩm đang làm, và file này, để lần sau ở việc **khác** không lặp lại.
+
+1. Sửa sản phẩm. "Chưa đẹp": rà bố cục, tỷ lệ, điểm nhấn. "Chưa sắc": tìm câu mơ hồ, căn cứ yếu, khác biệt chưa rõ. Giữ phần đã duyệt.
+2. Chép nguyên văn lời Minh vào bảng dưới, kèm quy tắc rút ra và cách kiểm.
+3. Sửa đúng quy tắc liên quan ở A, B hoặc C. Thử lại quy tắc mới trên những bản Minh đã khen để không sửa quá tay.
+4. Lỗi đã có trong bảng mà vẫn lặp: viết lại thành bước kiểm cụ thể trong B, không thêm câu nhắc.
+5. Tăng phiên bản, đổi ngày cập nhật, thêm một dòng Nhật ký.
+
+| Ngày | Minh góp ý | Quy tắc rút ra | Kiểm ở |
 |---|---|---|---|
-| 16/12 | Hồ sơ khách: "thừa thông tin và layout nhìn rối rắm" | 3.5, Phần 2 | Cổng câu 4, 7 |
-| 16/12 | Bản cắt trống: "không phải là gọn hoàn toàn mà là bớt những chữ dư thừa mang tính diễn giải" | Phần 1 nguyên tắc 1, Phần 2 bước 5 | Cổng câu 3 |
-| 16/12 | 7 màn Sale cùng một bảng: "không có tính sáng tạo layout" | Phần 1 nguyên tắc 7 | Cổng câu 9 |
-| 16/12 | 4 bố cục: "tôi không chỉ cần khác nhau mà tôi cần nó đẹp và phù hợp" | Phần 1 nguyên tắc 4, 7 | Cổng câu 9, 12 |
-| 18/12 | Trang đầu: "dư thừa, không tập trung vào thứ tôi đề ra" | 3.5, 5.8 | Cổng câu 1, 3 |
-| — | Kiểu landing trong app: kicker, phụ đề lặp, thẻ lồng thẻ | 3.5 | Cổng câu 7 |
-| — | Chữ của AI, người dựng lọt vào giao diện ("Bản đồ màn") | 4.2 luật 6, 4.3 | Cổng câu 8 |
-| — | Thêm phần "thông minh" cho có, không dẫn tới hành động | Phần 1 nguyên tắc 1 | Cổng câu 3 |
-| — | Đẹp nhưng dùng chậm, quá thoáng cho nhập liệu | 3.6, 5.1 | Cổng câu 9 |
-| — | Cùng một mã mà các trang ghi khác dữ kiện | 5.1 | Cổng câu 10 |
-| — | Màu logo trong giao diện làm việc | 3.7 dòng Màu logo | Cổng câu 6 |
-| — | Đưa nhiều câu hỏi thay vì bản chốt | Phần 7 | Cổng câu 12 |
-| — | AI chấm 8 điểm mà Minh vẫn chê | Cổng chấm "người dùng làm được việc chưa", không chấm "giống mẫu chưa" | Cổng câu 9 |
-
----
-
-## Phần 7 · Tư thế của người làm
-
-- Đưa bản chốt, không đưa câu hỏi. Ghi rõ đã tự chọn gì, vì sao. Chỉ hỏi điều chỉ Minh biết.
-- Trước khi làm mới, kiểm kê cái đã có: giữ, gộp hay bỏ. Thứ Minh đã duyệt thì giữ.
-- Xem bản thật (render, chụp 1440 và 390, mở, in thử) trước khi nộp, không chỉ đọc mã.
-- Nói thẳng chỗ đề bài sai hoặc thiếu.
-
----
-
-## Phần 8 · Cổng tự kiểm
-
-Cổng không phải để đánh dấu "Đạt". AI dễ tự chấm đạt cho bài của mình, nên cổng chạy theo kiểu **tự bóc lỗi**:
-
-1. Làm xong bản nháp, dùng 12 câu dưới đây để **tìm ra ít nhất 3 chỗ yếu hoặc thừa nhất**, sửa xong rồi mới nộp. Không tìm ra chỗ nào nghĩa là chưa nhìn kỹ.
-2. Câu nào đo được bằng máy (cỡ chữ, tương phản, màu ngoài bảng, tràn chữ, khổ 390) thì đo bằng máy, không tự nhận.
-3. Chưa có công cụ xem bản thật thì ghi rõ "Chưa xem bản thật". Không được nhận là đã xem.
-4. **Không dán bảng cổng cho Minh.** Khi nộp ghi tối đa 2 dòng:
-   `Đã tự sửa: <3 lỗi đã bóc>` · `Đã xem ở 1440 và 390` (hoặc `Chưa xem bản thật vì …`). Câu nào cố ý không đạt thì nêu lý do.
-
-| # | Câu hỏi |
-|---|---|
-| 1 | Mục đích viết được một câu? Ý chính thấy trong 5 giây, kết luận hoặc việc cần làm đứng đầu? |
-| 2 | Chỉ có thứ đề bài cần, không có phần nào ngoài đề? |
-| 3 | Đã chạy Phần 2: còn chữ nào xoá được, thứ nào lặp? Và không cắt mất dữ liệu cần để làm việc? |
-| 4 | Mỗi vùng một điểm neo, mỗi dòng tối đa hai chỗ nhấn, hành động chính nhận ra ngay? |
-| 5 | Trong ngưỡng 3.3: số cỡ chữ, độ đậm, màu nhấn, 12 px, tương phản 4.5:1? |
-| 6 | Đúng giá trị 3.7 hoặc phiếu style: thang khoảng cách, màu, font? |
-| 7 | Không có gì trong danh sách trang trí giả 3.5? |
-| 8 | Chữ qua luật 4.2 và từ cấm 4.3? |
-| 9 | Mật độ và bố cục hợp với việc thật của người dùng (3.6, nguyên tắc 7)? Giảm được chiều cao hoặc số thao tác nữa không? |
-| 10 | Số liệu trung thực, nhất quán giữa các chỗ, có so sánh? Không lộ dữ liệu nhạy cảm? |
-| 11 | Đã xem bản thật ở 1440 và 390: không chữ cắt, không tràn, không khoảng trắng thừa? |
-| 12 | Không lặp lỗi nào ở Phần 6, và đã qua mọi gạch đầu dòng của loại tương ứng ở Phần 5? |
-
----
-
-## Phần 9 · Vòng tự cải thiện
-
-Mỗi lời góp ý của Minh làm hai việc: sửa sản phẩm đang làm, và làm tiêu chuẩn sắc thêm để lần sau ở việc **khác** không lặp lỗi.
-
-| Minh nói | Làm ngay trên sản phẩm |
-|---|---|
-| "Chưa đẹp" | Rà bố cục, tỷ lệ, điểm nhấn (Phần 3). Giữ phần đã duyệt, sửa đúng chỗ. |
-| "Chưa sắc" | Tìm câu mơ hồ, căn cứ yếu, khác biệt chưa rõ (Phần 4). |
-| Chê cụ thể | Sửa đúng chỗ đó và mọi chỗ cùng nguyên nhân. |
-| Khen, duyệt | Ghi lại để không sửa mất ở lần sau. |
-
-**Rồi cập nhật tiêu chuẩn:**
-1. Chép nguyên văn lời Minh.
-2. Tìm nguyên nhân gốc: luật thiếu, luật mơ hồ, hay có luật mà cổng không bắt?
-3. Thêm 1 dòng vào Phần 6, kèm cột "Kiểm bằng". Sửa hoặc thêm luật ở đúng phần. Cột kiểm còn trống là chưa học xong.
-4. Lỗi đã có trong Phần 6 mà vẫn lặp: thêm câu nhắc không đủ, phải đổi thành cách máy chặn (kiểm máy, ngưỡng đo, câu cổng cụ thể hơn).
-5. Thử luật mới với những thứ Minh đã khen. Luật làm hỏng thứ đã khen thì viết lại.
-6. Ghi 1 dòng Nhật ký, nâng số phiên bản.
-7. Nói với Minh 2 câu: sai vì đâu, từ giờ cái gì chặn lỗi đó.
-
----
-
-## Phần 10 · Khuôn đề bài (khi giao cho AI khác hoặc người)
-
-```
-ĐỀ BÀI: <một câu: ai cần xong việc gì, hoặc ai cần hiểu điều gì>
-LOẠI: <màn app / tài liệu / báo cáo / slide / bảng / biểu đồ / sơ đồ / landing / email>
-NGƯỜI NHẬN: <vai, bao lâu dùng một lần, thiết bị>
-XEM XONG HỌ LÀM GÌ: <quyết / xử lý việc / hiểu / mua>
-NỘI DUNG BẮT BUỘC: <dữ liệu, quy trình, thông điệp>
-CÁI ĐANG CÓ: <bản cũ, ảnh, lời chê>
-STYLE: <mặc định 3.7, hoặc phiếu style của sản phẩm>
-TIÊU CHÍ ĐẠT: <đo được>
-KHÔNG LÀM: <ngoài phạm vi>
-NỘP: bản chốt + 2 dòng tự bóc lỗi (Phần 8) + điều đã tự quyết và lý do + câu chỉ Minh trả lời được
-```
-**Giao cho AI khác: không dán cả file.** Nhiều luật không liên quan làm AI quên luật cốt lõi. Chỉ dán phần lõi (Phần 1–4, 6, 8) cộng đúng một mục ở Phần 5 hợp với loại sản phẩm. Không dán Nhật ký.
-
----
+| 16/12/2026 | Hồ sơ khách: "thừa thông tin và layout nhìn rối rắm không thông minh" | Cắt lời dẫn, nhãn trùng, khung dư | A2 bước 5, A5 |
+| 16/12/2026 | Bản cắt trống: "không phải là gọn hoàn toàn mà là bớt những chữ dư thừa mang tính diễn giải" | Cắt sau khi đã đủ, giữ dữ liệu cần để làm việc | A2 bước 5, B2 |
+| 16/12/2026 | 7 màn Sale cùng một bảng: "không có tính sáng tạo layout" | Bố cục theo việc của từng màn, không bê khuôn | A3, phép thử thay tên |
+| 16/12/2026 | 4 bố cục: "tôi không chỉ cần khác nhau mà tôi cần nó đẹp và phù hợp" | Khác nhau chưa đủ, phải đẹp và hợp việc | A3, B1 |
+| 18/12/2026 | Trang tổng quan: "dư thừa, không tập trung vào thứ tôi đề ra" | Chỉ làm đúng điều được hỏi, việc đứng trong tầm mắt | A1, A3, B1 |
 
 ## Nhật ký
-- 18/12/2026 · v3 · Viết lại sau audit bản chốt và góp ý của Gemini. Tự đủ, không phụ thuộc hệ thống cũ: giá trị mặc định nằm ở 3.7. Thêm thứ tự ưu tiên khi luật đụng nhau, phanh chống cắt quá tay, ngưỡng đo được, tiếng Việt, bảng chọn hình, trả lời chat, cổng tự bóc lỗi, vòng tự cải thiện. Gom lời chê có ngày của Minh vào Phần 6.
+
+- 18/12/2026 · 4.0 · Lấy bản ChatGPT sửa cuối làm gốc. Thêm phiên bản và ngày cập nhật ở đầu file, ngưỡng tối thiểu (12 px, tương phản 4.5:1, vùng chạm, giãn dòng tiếng Việt), phần D học từ góp ý kèm bảng lời góp ý có ngày.
+- 18/12/2026 · 3.0 · Audit bản chốt, nhận góp ý của Gemini: cổng tự bóc lỗi, giá trị mặc định, ngăn bên phải và hộp thoại, bảng 15–20 dòng.
+- 18/12/2026 · 1.0–2.0 · Từ bộ luật ERP mở rộng thành tiêu chuẩn cho mọi sản phẩm.

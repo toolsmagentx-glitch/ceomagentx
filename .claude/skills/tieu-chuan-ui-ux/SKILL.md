@@ -4,8 +4,8 @@ description: Tiêu chuẩn UI/UX của MagentX. Dùng mỗi khi tạo hoặc s�
 ---
 # Tiêu chuẩn UI/UX
 
-Nguồn duy nhất: `tieu-chuan/ui-ux.md`. Không chép luật sang file khác.
+Nguồn duy nhất: `tieu-chuan/ui-ux.md`. Không chép quy tắc sang file khác.
 
-1. **Trước khi làm:** đọc Phần 1–4, 6, 8 và đúng một mục ở Phần 5 hợp với loại sản phẩm. Dùng giá trị mặc định ở 3.7, trừ khi sản phẩm có phiếu style riêng.
-2. **Trước khi nộp:** chạy cổng tự bóc lỗi (Phần 8): tìm và sửa ít nhất 3 chỗ yếu nhất. Nộp kèm tối đa 2 dòng, không dán bảng cổng. Chưa xem bản thật thì nói rõ.
-3. **Khi anh Minh góp ý:** sửa sản phẩm theo Phần 9, rồi sửa luôn `tieu-chuan/ui-ux.md`: thêm 1 dòng Phần 6 (lời anh nguyên văn, luật rút ra, kiểm bằng gì), sửa luật liên quan, thêm 1 dòng Nhật ký, nâng phiên bản. Commit chung với lần sửa sản phẩm.
+1. **Trước khi làm:** đọc phần A, chọn đúng một mục chính ở phần C theo việc người nhận cần làm (bảng ở A1), xem bảng góp ý ở phần D.
+2. **Trước khi giao:** kiểm theo phần B trên bản thật. Giao thành phẩm trước, chỉ nêu ngắn quyết định tự chọn, giới hạn và bằng chứng kiểm. Chưa xem hiển thị thì nói rõ.
+3. **Khi anh Minh góp ý:** làm theo phần D: sửa sản phẩm, thêm lời anh vào bảng góp ý, sửa quy tắc liên quan, tăng phiên bản, đổi ngày "Cập nhật gần nhất", thêm dòng Nhật ký có ngày. Sửa luôn bản sao `/mnt/project-files/tieu-chuan-ui-ux/tieu-chuan-ui-ux.md` nếu có.
