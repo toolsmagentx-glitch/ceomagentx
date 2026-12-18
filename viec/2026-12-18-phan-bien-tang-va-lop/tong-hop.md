@@ -390,3 +390,29 @@ Claude: không còn Chặn, lượt thứ sáu liên tiếp. ChatGPT: 3 Chặn.
 | Chưa có cách kiểm CLI nào sẵn sàng | Nên sửa | Đã sửa trong quy trình, đề giữ nguyên | Phần F: gọi thử một câu trước khi mở việc | 1, 2 |
 
 - Lớp 0 · đóng · de-bai · mã f18b15a0-720c4dff
+
+## Lớp 1 · Đúng đề · lượt 6
+
+**Phiếu:** `luot-6-ban-gop-1-boi-codex.md` (quy trình 5.8, lần đầu chỉ gồm tài liệu)
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Phần H điều 4 chỉ tính lỗi mà một lớp đáng lẽ bắt được | Chặn | Đã sửa | Đúng. Lỗi do đề hay thiếu căn cứ cũng phải sửa và thử lại. `mau/ket-qua.md` thêm cột Thử lại | 2 |
+| Nhánh một bản làm không được dặn ghi nguồn | Nên sửa | Đã sửa | Đúng. Mọi nhánh ghi cả hai dòng | 2 |
+
+## Lớp 2 · Logic · lượt 10
+
+**Phiếu:** `luot-10-ban-gop-2-boi-claude.md`, `luot-10-ban-gop-2-boi-codex.md` (quy trình 5.8) · **Sau khi sửa:** quy trình 5.9
+
+Cả hai hãng không còn Chặn. ChatGPT kết luận "Dùng được". Lớp chưa đóng ở lượt này, vì lớp 1 còn một lỗi Chặn phải sửa; sửa xong thì chấm lượt 11 trên cùng bản với lớp 1.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Claude: nguyên tắc chung còn hai căn cứ nằm ngoài mã | Nên sửa | Đã sửa | Luật chấm và mẫu phiếu vào mã. Bộ bằng chứng ghi rõ là ngoại lệ, kèm lý do | 1 |
+| Cả hai: C2 và F nói mã lớp 0 thiếu luật ra đề, mẫu đề | Nên sửa | Đã sửa | Cùng trỏ về mã lớp 0 ở luật 1 | — |
+| Claude: phần F chưa nói mã lệnh chưa được soi riêng | Nên sửa | Đã sửa | Ghi thẳng ở phần F, nơi đầu quy trình trỏ Minh tới | — |
+| ChatGPT: mã nguồn bản gộp chưa chứng minh nội dung lấy từ đó | Nên sửa | Đã sửa | Chép nguyên thì so mã; gộp thì người đối chiếu mở bản làm ra so khung | 1 |
+| ChatGPT: bù phiếu có thể dùng bộ bằng chứng khác | Nên sửa | Đã sửa | Chụp theo lượt, có ca thử | — |
+| ChatGPT: luật bếp trưởng nói sai thời điểm gộp ở lớp 1 | Nên sửa | Đã sửa | Đúng | — |
+| ChatGPT: thiếu hãng chấm thì làm gì | Nên sửa | Đã sửa | Phần F | — |
+| Claude: một bản làm; "thấy lạ" chưa rõ dấu hiệu | Gợi ý | Đã sửa | — | — |

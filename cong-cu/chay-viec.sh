@@ -56,8 +56,8 @@ nguon_cua_de() {
   { echo "$muc" | grep -oE '`[^` ]+(/[^` ]*|\.[a-z0-9]+)`' || true
     echo "$muc" | grep -E '^- (Tài liệu gốc|Tri thức nghề):' | grep -oE '`[^`]+`' || true; } | tr -d '`' | LC_ALL=C sort -u
 }
-# Nguồn của một việc: file nêu ở mục 8, AGENTS.md và mọi tiêu chuẩn chấm trong tieu-chuan/.
-ma_nguon() { local f; { nguon_cua_de; (cd "$GOC" && git ls-files tieu-chuan AGENTS.md); } | LC_ALL=C sort -u | while IFS= read -r f; do if [ -f "$GOC/$f" ]; then echo "nguồn: $f $(chup "$GOC/$f")"; fi; done; }
+# Nguồn của một việc: file nêu ở mục 8, AGENTS.md, mọi tiêu chuẩn chấm trong tieu-chuan/, luật chấm và mẫu phiếu.
+ma_nguon() { local f; { nguon_cua_de; (cd "$GOC" && git ls-files tieu-chuan AGENTS.md quy-trinh/ra-de-va-cham-cheo.md mau/phieu-cham.md); } | LC_ALL=C sort -u | while IFS= read -r f; do if [ -f "$GOC/$f" ]; then echo "nguồn: $f $(chup "$GOC/$f")"; fi; done; }
 # Bản chụp đề của lớp 1 đến 7 kèm mã từng nguồn, nên nguồn đổi nội dung thì phiên bản cũng đổi.
 chup_de() { { cat "$VIEC/de-bai.md"; ma_nguon; } > "$TAM/de-kem-nguon.md"; chup "$TAM/de-kem-nguon.md"; }
 # Căn cứ của lớp 0: lời gốc của Minh, kèm mã của luật ra đề và mẫu đề.
@@ -328,8 +328,10 @@ cham_mot() {
   ngay="$(date +%d/%m/%Y)"; noi="$(tao_ban_sao "$ai" "$(echo "$k" | cut -d- -f2)")"
   # Lớp 1 nhận thêm bằng chứng nằm trong hồ sơ việc mà tiêu chí nghiệm thu đòi, liệt kê ở bang-chung.txt.
   if [ "$lop" = 1 ] && [ -f "$VIEC/bang-chung.txt" ]; then
-    mkdir -p "$noi/bang-chung"
-    while IFS= read -r cu; do [ -z "$cu" ] || cp "$VIEC/$cu" "$noi/bang-chung/"; done < "$VIEC/bang-chung.txt"; co_bc=1
+    # Chụp một lần khi mở lượt; người bù phiếu trong cùng lượt nhận đúng bộ đó.
+    local bo="$TAM/bang-chung-${ten%-boi-*}"
+    if [ ! -d "$bo" ]; then mkdir -p "$bo"; while IFS= read -r cu; do [ -z "$cu" ] || cp "$VIEC/$cu" "$bo/"; done < "$VIEC/bang-chung.txt"; fi
+    cp -R "$bo" "$noi/bang-chung"; co_bc=1
     so_chay "bằng chứng gửi lớp 1 · $(cat "$noi"/bang-chung/* | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-8) · $ai"
   fi
   local de="$TAM/de-cham-lop$lop-$ten.md" tho="$TAM/lop$lop-$ten.md"

@@ -1,6 +1,6 @@
 # Luật bếp trưởng · MagentX
 
-**Phiên bản 2.5 · Cập nhật gần nhất: 18/12/2026**
+**Phiên bản 2.6 · Cập nhật gần nhất: 18/12/2026**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
@@ -30,8 +30,8 @@ Chọn người chấm:
 - Mỗi lớp ít nhất 3 lượt. Sau mỗi lượt: đọc hết phiếu chấm, với từng lỗi sửa hoặc bỏ kèm một câu lý do, ghi vào `tong-hop.md` theo lớp và lượt. Lượt sau người chấm đọc chính phần ghi này, nên ghi đủ để họ kiểm được.
 - Lỗi người chấm báo "đóng sai" ở lượt sau: không được bỏ lần nữa. Sửa, hoặc ghi căn cứ mới.
 - Hai phiếu chấm trái nhau: chọn theo căn cứ, ghi lý do. Không chọn theo số đông.
-- Sau lớp 1 được lấy ý từ nhiều bản: chọn bản tốt nhất làm khung, ghép điểm đáng giữ của bản khác. Ghi vào `tong-hop.md` khung lấy từ bản nào, mã nào, ghép gì từ bản khác, và mã của bản gộp vừa lập. Từ lớp 2, chỉ sửa đúng chỗ phiếu chấm nêu, không thêm ý mới. Buộc phải thêm thì theo luật C7 của quy trình. *Vì ý mới thêm sau khi lớp nội dung đã soi xong sẽ không ai kiểm.*
-- Lượt 1 của lớp N chấm `ban-gop-<N-1>.md`. Bếp trưởng sửa thành `ban-gop-<N>.md`, từ lượt 2 chấm và sửa tại chỗ trên file này. Đầu ra là chính các file trong repo thì sửa file gốc rồi tạo lại bản gộp bằng `cong-cu/gop-file.sh`. Tầng 4 sửa vào `ban-cuoi.md`.
+- Lớp 1 đi theo thứ tự riêng: lượt 1 chấm chéo các bản làm, gộp ngay sau lượt đó thành `ban-gop-1.md`, từ lượt 2 chấm bản gộp. Khi gộp được lấy ý từ nhiều bản: chọn bản tốt nhất làm khung, ghép điểm đáng giữ của bản khác. Ghi vào `tong-hop.md` khung lấy từ bản nào, mã nào, ghép gì từ bản khác, và mã của bản gộp vừa lập. Từ lớp 2, chỉ sửa đúng chỗ phiếu chấm nêu, không thêm ý mới. Buộc phải thêm thì theo luật C7 của quy trình. *Vì ý mới thêm sau khi lớp nội dung đã soi xong sẽ không ai kiểm.*
+- Từ lớp 2, lượt 1 của lớp N chấm `ban-gop-<N-1>.md`. Bếp trưởng sửa thành `ban-gop-<N>.md`, từ lượt 2 chấm và sửa tại chỗ trên file này. Đầu ra là chính các file trong repo thì sửa file gốc rồi tạo lại bản gộp bằng `cong-cu/gop-file.sh`. Tầng 4 sửa vào `ban-cuoi.md`.
 - Mỗi lần sửa ghi lớp bị ảnh hưởng theo luật C2 của quy trình. Lớp đã đóng thì chạy lệnh `doi-chieu`; lớp nào phiếu đối chiếu ghi Chấm lại thì chấm lại bằng `BAN=<tên bản>`.
 - Đóng lớp bằng một dòng trong `tong-hop.md` theo `mau/tong-hop.md`, chỉ khi lượt cuối không còn Chặn, với đúng mã của bản được chấm ở lượt cuối. Muốn sửa thêm thì chạy thêm một lượt.
 - Trước khi trình Minh, chạy `cong-cu/chay-viec.sh kiem viec/<việc>`. Lệnh chưa báo đủ điều kiện thì chưa trình.
@@ -65,6 +65,7 @@ Mỗi câu hỏi trả lời được bằng đúng hoặc sai, một lựa ch�
 
 ## Nhật ký
 
+- 18/12/2026 · 2.6 · Thứ tự riêng của lớp 1: gộp ngay sau lượt chấm chéo.
 - 18/12/2026 · 2.5 · Luật chọn phụ bếp xếp theo thứ tự xét, gồm cả việc khám phá; ảnh lớp 6 gắn mã bản.
 - 18/12/2026 · 2.4 · Mốc đổi phân vai thống nhất là 5 việc cùng loại. Bản đổi thì dùng phiếu đối chiếu, không tự khai giữ kết quả.
 - 18/12/2026 · 2.3 · Phần ra đề chuyển sang `quy-trinh/ra-de.md`. Đóng lớp trên đúng bản vừa chấm, chạy lệnh `kiem` trước khi trình, lỗi Chặn kéo dài theo luật C5.

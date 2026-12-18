@@ -14,7 +14,7 @@ Sau lượt cuối (từ lượt 3) không còn Chặn và không sửa thêm. M
 
 - Lớp <số> · đóng · <tên bản> · mã <mã phiên bản>
 
-Gộp nhiều bản làm thành `ban-gop-1.md` thì ghi nguồn, mỗi bản được lấy ý một dòng:
+Lập `ban-gop-1.md` thì ghi nguồn, kể cả khi chỉ chép một bản làm; mỗi bản được lấy ý một dòng:
 
 - Lớp 1 · gộp từ · <ban-a> · mã <mã bản làm trong so-chay.txt>
 - Lớp 1 · bản gộp đầu tiên · mã <8 ký tự đầu của sha256 ban-gop-1.md lúc vừa lập>

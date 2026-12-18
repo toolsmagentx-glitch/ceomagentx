@@ -41,7 +41,7 @@ tu_choi(){ local t="$1" mau="$2" out; shift 2; if out="$("$@" 2>&1)"; then hong 
 dung() { local t="$1"; shift; if "$@"; then ok; else hong "$t"; fi; }
 ma() { { sha256sum "$1" 2>/dev/null || shasum -a 256 "$1"; } | cut -c1-8; }
 cc0() { { cat "$V/de-tho.md"; for f in quy-trinh/ra-de.md mau/de-bai.md; do echo "nguồn: $f $(ma "$f")"; done; } > "$T/cc0"; ma "$T/cc0"; }
-de() { { cat "$V/de-bai.md"; git ls-files AGENTS.md tieu-chuan | LC_ALL=C sort | while read -r f; do echo "nguồn: $f $(ma "$f")"; done; } > "$T/de-kem"; ma "$T/de-kem"; }
+de() { { cat "$V/de-bai.md"; git ls-files AGENTS.md tieu-chuan quy-trinh/ra-de-va-cham-cheo.md mau/phieu-cham.md | LC_ALL=C sort | while read -r f; do echo "nguồn: $f $(ma "$f")"; done; } > "$T/de-kem"; ma "$T/de-kem"; }
 khoa() { [ "$1" = de-bai ] && echo "$(ma "$V/de-bai.md")-$(cc0)" || echo "$(ma "$V/$1.md")-$(de)"; }
 ghi() { printf '\n## Lớp %s · x · lượt %s\n' "$1" "$2" >> "$V/tong-hop.md"; }
 dong() { echo "- Lớp $1 · đóng · $2 · mã $(khoa "$2")" >> "$V/tong-hop.md"; }
@@ -201,7 +201,9 @@ moi_viec k; qua 0 de-bai; duoc "làm" "$R" lam "$V"; cp tieu-chuan/logic.md "$T/
 tu_choi "tiêu chuẩn đổi sau bước làm" "nguồn cũ" cham 1; cp "$T/lg" tieu-chuan/logic.md; duoc "tiêu chuẩn như cũ thì chấm được" cham 1
 mv "$V/danh-tinh.txt" "$T/dt2"; tu_choi "làm lại khi còn phiếu lớp 1 của lần trước" "đã làm rồi" "$R" lam "$V"; mv "$T/dt2" "$V/danh-tinh.txt"
 moi_viec d; qua 0 de-bai; echo "bản có sẵn" > "$V/ban-gop-1.md"; tu_choi "lớp 1 khi chưa có bước làm" "chưa có bản làm nào" cham 1
-echo "- Lớp 1 · chấm bù · bản có sẵn" >> "$V/tong-hop.md"; echo "de-tho.md" > "$V/bang-chung.txt"; duoc "chấm bù có ghi nguồn" cham 1; dung "sổ chạy ghi rõ chấm bù" grep -q "chấm bù · xong · lớp 1" "$V/so-chay.txt"
+echo "- Lớp 1 · chấm bù · bản có sẵn" >> "$V/tong-hop.md"; echo "de-tho.md" > "$V/bang-chung.txt"; tu_choi "một người lỗi khi có bằng chứng" "chưa xong" env AI="codex gemini" HONG=gemini "$R" cham "$V" 1
+echo "ket-qua.txt" > "$V/bang-chung.txt"; duoc "chấm bù có ghi nguồn" env AI="codex gemini" "$R" cham "$V" 1
+dung "bù phiếu dùng lại bộ bằng chứng của lượt" test "$(grep 'bằng chứng gửi lớp 1' "$V/so-chay.txt" | sed 's/.*lớp 1 · //; s/ · .*//' | sort -u | wc -l | tr -d ' ')" = 1; rm "$V/bang-chung.txt"; dung "sổ chạy ghi rõ chấm bù" grep -q "chấm bù · xong · lớp 1" "$V/so-chay.txt"
 echo "- Lớp 1 · tính lượt từ 4 · phần mới" >> "$V/tong-hop.md"; ghi 1 1
 for i in 2 3 4 5 6 7 8; do echo "$i" >> "$V/ban-gop-1.md"; duoc "lượt $i tính theo mốc" cham 1; ghi 1 "$i"; done
 echo 9 >> "$V/ban-gop-1.md"; duoc "lượt 9 chạy được vì lượt 8 đã sạch" env CHAN=1 "$R" cham "$V" 1; ghi 1 9
