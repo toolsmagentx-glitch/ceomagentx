@@ -138,3 +138,14 @@ Thứ tự chấm bù: lớp 0 và lớp 2 chạy xen kẽ, lớp 1 chạy khi l
 | Chưa thử chiều chính Gemini hết lượt | Nên sửa | Đã sửa | Thêm ca thử | 1 |
 
 - Lớp 0 · mở lượt 6 · thu hẹp phạm vi: áp dụng rộng chỉ gồm việc ra tài liệu, phần mềm ERP tách thành mốc thử riêng
+
+## Lớp 0 · Đề · lượt 6
+
+**Bản được chấm:** de-bai · mã 1ff55681 · **Phiếu:** `luot-6-de-bai-boi-codex.md`
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Chấm bù cũng tạo được đủ bằng chứng như chạy đúng thứ tự | Chặn | Đã sửa | Đúng. Lệnh tự ghi `so-chay.txt` có giờ, bước và mã. Sổ của việc này chỉ có từ lượt 7 lớp 0 trở đi, nên việc này không được dùng làm bằng chứng cho điều 1 | 1, 2 |
+| Ca thay Gemini chưa thử ở lớp 6 chạy kèm lớp 7 | Nên sửa | Đã sửa | Thêm ca thử | 1 |
+
+- Lớp 0 · mở lượt 7 · thêm căn cứ mới: sổ chạy do lệnh tự ghi, thay cho việc chỉ dựa vào phiếu

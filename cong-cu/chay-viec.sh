@@ -48,6 +48,8 @@ khoa() {
   if [ "$1" = 6 ] && [ -d "$VIEC/anh" ]; then k="$k-$(ma_anh)"; fi
   echo "$k"
 }
+# Sổ chạy: lệnh tự ghi giờ, bước, mã phiên bản, kết quả. Bếp trưởng không sửa tay. Dùng để lần lại đúng thứ tự.
+so_chay() { echo "$(date '+%Y-%m-%d %H:%M:%S') · $*" >> "$VIEC/so-chay.txt"; }
 so_hang() { echo $1 | tr ' ' '\n' | sort -u | wc -l | tr -d ' '; }
 
 # ---------- Gọi AI ----------
@@ -115,6 +117,7 @@ buoc_lam() {
     echo; echo "<de-bai>"; cat "$VIEC/de-bai.md"; echo "</de-bai>"
   } > "$de"
 
+  so_chay "làm · bắt đầu · lớp 0 đã đóng trên mã đề $(khoa 0) · $ds"
   echo "Làm độc lập · mã đề $(ma "$VIEC/de-bai.md") · $ds"
   local pids="" ai
   for ai in $ds; do
@@ -133,6 +136,7 @@ buoc_lam() {
     echo "ban-${chu[n]} $ai" >> "$VIEC/danh-tinh.txt"
     n=$((n+1))
   done
+  for ((i=0; i<n; i++)); do so_chay "làm · xong · ban-${chu[i]} · mã $(khoa 1 "$VIEC/ban-lam/ban-${chu[i]}.md")"; done
   echo "Xong. Bản làm ở ban-lam/, danh tính ở danh-tinh.txt (chưa mở cho người chấm)."
 }
 
@@ -310,11 +314,13 @@ cham_mot() {
     fi
     echo; echo "<ban-can-cham ten=\"$ban\" ma=\"$k\">"; cat "$file"; echo "</ban-can-cham>"
   } > "$de"
+  so_chay "chấm · bắt đầu · lớp $lop · lượt $luot · mã $k · $ai"
   [ -f "$TAM/ten-$ten" ] || echo "$ban" > "$TAM/ten-$ten"
   goi_ai "$ai" "$noi" "$de" "$tho" || return 1
   chan_trong "$tho" >/dev/null || { echo "  ✗ phiếu của $ai sai khung bảng lỗi, đã loại: $tho" >&2; return 1; }
   # Chỉ phiếu hợp lệ mới vào cham/, kèm đúng phiên bản và lượt (luật C1).
   { echo "<!-- Bản được chấm: $(cat "$TAM/ten-$ten") · mã $k · lớp $lop · lượt $luot · $ai -->"; cat "$tho"; } > "$phieu.tmp" && mv "$phieu.tmp" "$phieu"
+  so_chay "chấm · xong · lớp $lop · lượt $luot · mã $k · $ai · $(chan_trong "$tho") Chặn"
 }
 
 PIDS=""
@@ -493,6 +499,7 @@ mot_doi_chieu() { # <mã cũ> <mã mới> <các lớp> <ai>
     [ "$(grep -Ec "^\| *\**(Lớp )?$l\** *\| *\**(Giữ|Chấm lại)\** *\|" "$tho")" = 1 ] || { echo "  ✗ phiếu đối chiếu thiếu lớp $l hoặc sai khung: $tho" >&2; return 1; }
   done
   { echo "<!-- Đối chiếu: $cu → $moi · lớp $lops · $ai -->"; cat "$tho"; } > "$VIEC/cham/doi-chieu/$ten.md"
+  so_chay "đối chiếu · xong · $cu → $moi · lớp $lops· $ai"
   grep '^|' "$tho"
 }
 
@@ -539,6 +546,7 @@ buoc_kiem() {
   if [ -f "$VIEC/ket-qua.md" ]; then
     grep -q "mã $m" "$VIEC/ket-qua.md" || loi "ket-qua.md ghi mã khác với bản hiện tại ($m): bản hoặc đề đã đổi sau khi Minh duyệt."
   fi
+  so_chay "kiểm · đủ điều kiện · mã $m"
   echo "Đủ điều kiện · ban-cuoi.md · mã $m"
   grep '^- Lớp 3 · không áp dụng' "$TH" || true
   local l k; for l in 1 2 3 4 5 6 7; do
