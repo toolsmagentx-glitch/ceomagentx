@@ -55,3 +55,16 @@ Lớp bị ảnh hưởng đã chấm lại: chưa có lớp nào đóng lúc đ
 | Claude: file đã xoá làm `tar` lỗi | Gợi ý | Đã sửa | Bỏ qua file không còn trên máy | — |
 
 Ngoài phiếu, theo lời mới của Minh về ra đề: thêm `quy-trinh/ra-de.md`, `mau/ke-hoach.md`, mẫu đề mới, bảng Chất lượng đề. Lệnh có bài thử `cong-cu/thu-chay-viec.sh`: 49 phép thử đạt.
+
+## Lớp 0 · Đề · lượt 1
+
+**Bản được chấm:** de-bai · mã c793e184 · **Phiếu:** `luot-1-de-bai-boi-codex.md`
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Tài khoản tác vụ trong lời Minh không rõ thuộc việc này hay việc sau | Chặn | Đã sửa | Đúng, đề đã bỏ sót một ý Minh nói ngay câu đầu. Mục 2 ghi rõ phần làm, phần không làm, việc sau | 1 |
+| Tiêu chí chạy thử đạt được mà chưa có ca chạy trọn; thành công lại dựa vào việc ERP chưa chốt | Chặn | Đã sửa | Đúng. Ca chạy trọn là chính việc này, không chờ ERP | 1 |
+| Tiêu chí chặn trình bản cuối còn hở: phiếu đúng mã nhưng còn Chặn, hoặc chưa đủ lượt | Chặn | Đã sửa | Đúng ở câu chữ của đề. Lệnh `kiem` đã chặn cả ba trường hợp, nay thành tiêu chí có ca thử | 1 |
+| Lựa chọn thiết kế lẫn với quyết định của Minh; chưa ghi Mun soi ở đâu | Nên sửa | Đã sửa | Đúng. Thêm hai dòng ở mục 4, một dòng ở mục 5 | — |
+
+Ngoài phiếu: bộ quét khoá bí mật của lệnh đã dừng lượt 3 lớp Logic vì bài thử chứa một khoá giả viết liền. Đã tách chuỗi khoá giả, không nới bộ quét.

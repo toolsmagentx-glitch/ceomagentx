@@ -4,11 +4,13 @@
 
 ## 1. Mục tiêu thật
 - **Mục tiêu thật:** MagentX có một cách giao việc cho nhiều AI mà kết quả đủ tốt để dùng thật, trước hết là để làm ra ERP vận hành chất lượng, với Minh chỉ phải duyệt bản cuối.
-- **Thành công trông thế nào:** việc thật đầu tiên (phạm vi ERP) đi trọn quy trình bằng lệnh trên máy Minh, và lỗi Minh còn phải chỉ ra không phải lỗi mà một lớp đáng lẽ bắt được.
+- **Thành công trông thế nào:** một việc đi trọn từ lời thô của Minh tới bản đủ điều kiện trình, bằng lệnh trên máy Minh, và lỗi Minh còn phải chỉ ra không phải lỗi mà một lớp đáng lẽ bắt được. Ca chạy trọn đầu tiên là chính việc này.
 - **Dùng để:** Minh chốt quy trình. Sau đó bếp trưởng và phụ bếp làm theo cho mọi việc.
 
 ## 2. Đầu ra
 Các file trong repo, gộp thành một bản để chấm: quy trình, luật ra đề, luật bếp trưởng, ba tiêu chuẩn logic, nhất quán, an toàn, tri thức vận hành, các mẫu, lệnh chạy, `AGENTS.md`.
+
+**Tài khoản tác vụ nằm trong việc này tới mức:** mỗi phụ bếp (Claude Code, Codex CLI, Gemini CLI) được gọi bằng lệnh, có phân vai theo lớp, có cách thay khi một AI hết lượt. **Không gồm:** mở thêm tài khoản hay gói trả phí, vì cần Minh quyết chi và chưa có số liệu cho thấy thiếu năng lực nào. Việc sau: khi bảng điểm đủ 5 việc, bếp trưởng đề xuất thêm hay bớt tài khoản kèm số liệu.
 
 ## 3. Người dùng đầu ra
 Bếp trưởng và phụ bếp đọc để làm đúng. Minh (CEO, không chuyên kỹ thuật, nghĩ bằng hình) đọc phần đầu của quy trình để hiểu và duyệt.
@@ -19,6 +21,8 @@ Bếp trưởng và phụ bếp đọc để làm đúng. Minh (CEO, không chuy
 |---|---|---|
 | Thực tế | Máy Minh có Claude Code và Codex CLI. Gemini hết lượt tới 21/12/2026 | Trạng thái phụ bếp ngày 18/12/2026 |
 | Quyết định đã chốt | Ít nhất 3 lượt chấm và sửa qua lại. Giao diện và văn phong luôn soi, soi kỹ. Mỗi thứ cần soi là một lớp riêng | Minh, 18/12/2026, `de-tho.md` |
+| Quyết định đã chốt | ChatGPT (Minh gọi là Mun) soi thiết kế này trước khi chốt, qua lại ít nhất 3 lần | Minh, 18/12/2026. Thực hiện ở mọi lớp của việc này, trước khi trình Minh |
+| Lựa chọn thiết kế, Minh chưa chốt | Năm tầng, tám lớp, hãng khác Claude ở mọi lớp, ba lượt cho mỗi lớp | Lý do ở mục 5. Minh chốt khi duyệt bản cuối |
 | Quyết định đã chốt | Loại việc đầu tiên là vận hành | Minh, 18/12/2026. Minh nói ERP là việc “có thể” làm, nên phạm vi ERP còn chờ Minh duyệt ở việc riêng |
 | Giả định | Nhiều hãng chấm chéo, nhiều lượt thì bắt được nhiều lỗi hơn một lượt một hãng | Kiểm bằng lỗi cài và bảng điểm sau 5 việc đầu. Sai thì bớt lớp, bớt lượt sau khi hỏi Minh |
 
@@ -31,7 +35,9 @@ Không có dữ liệu nhạy cảm.
 | Soi logic, giao diện, văn phong ngôn ngữ, chia nhiều lớp | Thêm các lớp Đề, Đúng đề, Chuyên môn, Nhất quán, An toàn | Ba lớp đầu không bắt được đề hỏi sai, thiếu đầu ra, sai nghiệp vụ, lệch phần đã chốt hay lộ dữ liệu |
 | Ít nhất 3 vòng | 3 lượt cho **mỗi lớp**, không phải 3 vòng cho cả việc | Minh nói “3 lần check tầng với nhau” và “phải làm nhiều lớp” |
 
-Cách đặt đề khác đã xét: một vòng chấm gộp mọi thứ, lặp 3 lần. Rẻ hơn khoảng 3 lần, nhưng trái lời Minh muốn mỗi thứ soi riêng.
+| Nhiều AI cùng check | Lớp nào cũng có hãng khác Claude chấm | Bếp trưởng là Claude. Claude tự chấm bản của Claude dễ bỏ qua cùng một lối nghĩ |
+
+Cách đặt đề khác đã xét: mỗi lượt hai hãng chấm gộp mọi thứ, lặp 3 lần. Tốn khoảng 6 lượt gọi AI để chấm, so với khoảng 28 lượt của tám lớp. Không chọn vì trái lời Minh muốn mỗi thứ soi riêng.
 
 ## 6. Phần phải giữ và giới hạn
 - Tên gọi đã dùng với Minh: bếp trưởng, phụ bếp, tầng, lớp, lượt. Hai tiêu chuẩn đã duyệt: `tieu-chuan/ui-ux.md`, `tieu-chuan/ngon-ngu.md`.
@@ -46,12 +52,15 @@ Cách đặt đề khác đã xét: một vòng chấm gộp mọi thứ, lặp 
 - [ ] Logic, giao diện, văn phong không bao giờ được bỏ
 - [ ] Mỗi lớp qua ít nhất 3 lượt chấm, giữa các lượt có sửa và kiểm lại lỗi cũ
 - [ ] Mỗi lớp có hãng khác Claude chấm; Minh chỉ duyệt bản cuối
-- [ ] Không trình được bản cuối khi còn lớp chưa có kết quả cho đúng bản đó
-- [ ] Lệnh chạy qua được bài thử `cong-cu/thu-chay-viec.sh`, và đã chạy thật với Claude Code và Codex CLI
+- [ ] Lệnh `kiem` từ chối trình khi có một trong ba: lớp chưa đủ 3 lượt, kết quả không thuộc đúng bản cuối, phiếu cuối còn Chặn. Bài thử `cong-cu/thu-chay-viec.sh` có ca cho từng điều kiện và một ca được trình, và đều đạt
+- [ ] Mỗi phụ bếp có vai mặc định theo lớp và cách thay khi hết lượt
 - [ ] Phần trước mục A của quy trình cho thấy đủ: ai làm gì, 5 tầng, 8 lớp, lặp mấy lượt, Minh duyệt lúc nào
 - [ ] Quy trình ghi chi phí ước tính cho một việc
 
-**Tiền nghiệm thất bại:** (1) quy trình quá nặng nên không ai chạy: chặn bằng tiêu chí chạy bằng lệnh và tiêu chí chi phí; (2) phiếu báo đạt mà bản cuối vẫn sai: chặn bằng tiêu chí kết quả cho đúng bản đó; (3) đề sai ngay từ đầu: chặn bằng tiêu chí luật ra đề.
+Một tiêu chí chỉ kiểm được khi việc xong, nên bếp trưởng kiểm lúc trình, không phải người chấm từng lớp:
+- [ ] Chính việc này đi trọn từ `de-tho.md` tới lệnh `kiem` báo đủ điều kiện, bằng Claude Code và Codex CLI, phiếu lưu ở `cham/`
+
+**Tiền nghiệm thất bại:** (1) quy trình quá nặng nên không ai chạy: chặn bằng tiêu chí chạy bằng lệnh và tiêu chí chi phí; (2) phiếu báo đạt mà bản cuối vẫn sai: chặn bằng tiêu chí lệnh `kiem`; (3) đề sai ngay từ đầu: chặn bằng tiêu chí luật ra đề.
 
 ## 8. Tiêu chuẩn, tri thức và mẫu
 - Tri thức nghề: không có file cho thiết kế quy trình

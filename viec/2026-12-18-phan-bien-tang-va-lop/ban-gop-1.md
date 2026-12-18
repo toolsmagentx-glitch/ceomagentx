@@ -1163,7 +1163,7 @@ tu_choi "chấm lại ra Chặn thắng dòng giữ kết quả" "lớp 5 chưa 
 rm -f "$GHI"/*; echo "bản cài" > "$V/ban-gop-2.cai-loi.md"
 duoc "kiểm người chấm" env BAN=ban-gop-2.cai-loi "$R" cham "$V" 5
 grep -q 'ten="ban-gop-2"' "$GHI"/* && ! sed -n '1,/<lop-cham>/p' "$GHI"/* | grep -q 'cai-loi' && dat=$((dat+1)) || { truot=$((truot+1)); echo "✗ lộ tên bản có lỗi cài"; }
-echo "AKIAABCDEFGHIJKLMNOP" > "$V/ban-bi-mat.md"
+echo "AKIA""ABCDEFGHIJKLMNOP" > "$V/ban-bi-mat.md"
 tu_choi "chuỗi giống khoá bí mật" "giống khoá bí mật" env BAN=ban-bi-mat "$R" cham "$V" 5
 sed -i.bak 's/tài liệu$/phần mềm chạy được/' "$V/de-bai.md"; rm -rf "$V/cham/lop-0" "$V/danh-tinh.txt"; qua 0 de-bai
 tu_choi "làm phần mềm khi chưa có bước bàn giao" "chưa thu được bản chạy" "$R" lam "$V"
