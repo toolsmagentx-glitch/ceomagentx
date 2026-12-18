@@ -41,7 +41,7 @@ Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, d�
 | `quy-trinh/bep-truong.md` | Luật bếp trưởng: ra đề sắc, chọn phụ bếp, sửa sau mỗi lớp, khi nào hỏi Minh |
 | `quy-trinh/bang-diem-ai.md` | Kết quả từng AI qua mỗi việc, căn cứ để đổi phân vai |
 | `tri-thuc/van-hanh.md` | Tri thức nghề vận hành: bản đồ Hệ điều hành, chuẩn chấm lớp Chuyên môn cho ERP |
-| `mau/de-bai.md`, `mau/phieu-cham.md`, `mau/ket-qua.md` | Mẫu đề bài, phiếu chấm, kết quả duyệt |
+| `mau/` | Mẫu đề bài, phiếu chấm, tổng hợp sau mỗi lớp, kết quả duyệt |
 | `cong-cu/chay-viec.sh` | Lệnh chạy bước làm và từng lớp chấm mù |
 | `viec/` | Mỗi việc một thư mục: đề, các bản làm, phiếu chấm, bản cuối, kết quả |
 | `.claude/skills/tieu-chuan-ui-ux/` | Skill để Claude Code tự áp dụng tiêu chuẩn UI/UX |

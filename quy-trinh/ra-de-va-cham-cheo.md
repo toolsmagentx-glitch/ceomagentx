@@ -1,6 +1,6 @@
 # Quy trình ra đề và chấm chéo · MagentX
 
-**Phiên bản 4.0 · Cập nhật gần nhất: 18/12/2026**
+**Phiên bản 4.1 · Cập nhật gần nhất: 18/12/2026**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
@@ -11,7 +11,7 @@ Vai bếp trưởng có luật riêng: `quy-trinh/bep-truong.md`.
 ```mermaid
 flowchart LR
   subgraph T1[Tầng 1 · Đề]
-    A[Đề thô của Minh] --> B[Bếp trưởng ra đề] --> L0[Lớp 0 · Phản biện đề]
+    A[Đề thô của Minh] --> G0[Cổng dữ liệu] --> B[Bếp trưởng ra đề] --> L0[Lớp 0 · Phản biện đề]
   end
   subgraph T2[Tầng 2 · Làm]
     C[Phụ bếp làm độc lập, tên giấu]
@@ -20,27 +20,30 @@ flowchart LR
     L1[1 · Đúng đề] --> L2[2 · Logic] --> L3[3 · Chuyên môn] --> L4[4 · Nhất quán] --> L5[5 · An toàn]
   end
   subgraph T4[Tầng 4 · Hình thức, trên bản thật]
-    L6[6 · Giao diện] --> L7[7 · Văn phong]
+    L6[6 · Giao diện]
+    L7[7 · Văn phong]
   end
   subgraph T5[Tầng 5 · Duyệt và học]
     M[Minh duyệt] --> H[Truy lớp để lọt, sửa căn cứ]
   end
   L0 --> C --> L1
-  L5 --> L6
-  L7 --> M
+  L5 --> L6 & L7
+  L6 & L7 --> M
 ```
 
-Sau mỗi lớp, bếp trưởng sửa bản rồi mới chuyển lớp sau.
+Sau mỗi lớp, bếp trưởng sửa bản, chấm lại các lớp bị ảnh hưởng, rồi mới chuyển lớp sau. Lớp 6 và 7 chấm song song trên cùng một bản.
 
 ## A. Năm tầng
 
 | Tầng | Làm gì | Ai | Đầu ra trong `viec/<ngày>-<tên-việc>/` |
 |---|---|---|---|
-| **1 · Đề** | Ra đề theo `mau/de-bai.md`, cho một hãng khác phản biện đề (lớp 0), sửa đề | Bếp trưởng, phụ bếp | `de-tho.md` nguyên văn lời Minh, `de-bai.md` |
+| **1 · Đề** | Qua cổng dữ liệu, ra đề theo `mau/de-bai.md`, cho một hãng khác phản biện đề (lớp 0), sửa đề | Bếp trưởng, phụ bếp | `de-tho.md` nguyên văn lời Minh, `de-bai.md` |
 | **2 · Làm** | Mọi phụ bếp làm cùng một đề, không thấy bản của nhau | Phụ bếp | `ban-lam/ban-a.md`, `ban-b.md`… ; `danh-tinh.txt` |
-| **3 · Nội dung** | Lớp 1 đến 5. Sau lớp 1, bếp trưởng gộp các bản thành một | Phụ bếp chấm, bếp trưởng sửa | `cham/lop-<số>/`, `ban-gop-1.md` … `ban-gop-5.md`, `tong-hop.md` |
-| **4 · Hình thức** | Lớp 6 và 7, chấm trên bản hiển thị thật | Phụ bếp chấm, bếp trưởng sửa | `anh/` ảnh chụp, `ban-gop-6.md`, `ban-cuoi.md` |
+| **3 · Nội dung** | Lớp 1 đến 5. Sau lớp 1, bếp trưởng gộp các bản thành một | Phụ bếp chấm, bếp trưởng sửa | `cham/lop-<số>/`, `ban-gop-1.md` … `ban-gop-5.md`, `tong-hop.md` theo `mau/tong-hop.md` |
+| **4 · Hình thức** | Lớp 6 và 7 chấm song song trên `ban-gop-5.md`, trên bản hiển thị thật | Phụ bếp chấm, bếp trưởng sửa | `anh/` ảnh chụp, `ban-cuoi.md` |
 | **5 · Duyệt và học** | Minh duyệt. Lỗi Minh thấy được truy về lớp đã để lọt, sửa căn cứ của lớp đó | Minh, bếp trưởng | `ket-qua.md` theo `mau/ket-qua.md`, bảng điểm |
+
+**Cổng dữ liệu**, trước lần gọi AI đầu tiên: bếp trưởng kiểm đề thô, dữ liệu và tệp đính kèm theo `tieu-chuan/an-toan.md` phần A. Dữ liệu thật nhạy cảm thay bằng dữ liệu giả hoặc đã che. *Vì lớp 5 kiểm sản phẩm, còn dữ liệu đã gửi cho AI thì không lấy lại được.*
 
 **Danh tính bản làm** nằm trong `danh-tinh.txt`, chỉ mở sau lớp 1. *Vì AI chấm biết bản của hãng nào sẽ chấm theo định kiến.*
 
@@ -50,31 +53,45 @@ Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức G
 
 | Lớp | Câu hỏi | Căn cứ chấm | Phụ bếp chấm mặc định | Lỗi Chặn điển hình |
 |---|---|---|---|---|
-| **0 · Đề** | Đề có đúng việc cần làm, đủ để làm mà không phải đoán không? | `quy-trinh/bep-truong.md` phần A, `mau/de-bai.md` | ChatGPT | Đề hỏi sai việc, thiếu dữ kiện quyết định, tiêu chí nghiệm thu không kiểm được |
-| **1 · Đúng đề** | Bản làm có đúng đề và đủ đầu ra không? | Mục 7 của `de-bai.md` | Mọi phụ bếp, chấm chéo các bản làm | Sai đề, thiếu đầu ra, bịa số liệu, giả định không ghi là giả định |
+| **0 · Đề** | Đề có đúng việc Minh cần, đủ để làm mà không phải đoán không? | `de-tho.md` (lời gốc của Minh), `quy-trinh/bep-truong.md` phần A, `mau/de-bai.md` | ChatGPT | Đề hỏi sai việc, thiếu dữ kiện quyết định, tiêu chí nghiệm thu không kiểm được |
+| **1 · Đúng đề** | Bản làm có đúng đề và đủ đầu ra không? | Mục 7 của `de-bai.md` | Mọi phụ bếp chấm chéo các bản làm. Sau khi gộp, ChatGPT kiểm lại tiêu chí trên `ban-gop-1.md` | Sai đề, thiếu đầu ra, bịa số liệu, giả định không ghi là giả định |
 | **2 · Logic** | Lập luận có đứng vững trước người phản biện giỏi nhất không? | `tieu-chuan/logic.md` | Claude và ChatGPT. Luôn ít nhất hai hãng | Kết luận không căn cứ, tự mâu thuẫn, thứ tự sai phụ thuộc |
 | **3 · Chuyên môn** | Chuyên gia của nghề này có chấp nhận không? | File tri thức của loại việc, ví dụ `tri-thuc/van-hanh.md` | ChatGPT | Trái chuẩn nghề, bỏ sót phần nghề nào cũng cần |
-| **4 · Nhất quán** | Có khớp tên gọi, số liệu, quyết định đã chốt của cả hệ thống không? | `tieu-chuan/nhat-quan.md`, tài liệu gốc đã duyệt | Claude | Đi ngược quyết định đã chốt mà không nói, một thứ hai tên |
+| **4 · Nhất quán** | Có khớp tên gọi, số liệu, quyết định đã chốt của cả hệ thống không? | `tieu-chuan/nhat-quan.md`, tài liệu gốc đã duyệt trong `tai-lieu-goc/` | Claude | Đi ngược quyết định đã chốt mà không nói, một thứ hai tên |
 | **5 · An toàn** | Có lộ dữ liệu, sai quyền, hay bước không đảo ngược được không? | `tieu-chuan/an-toan.md` | ChatGPT | Lộ dữ liệu nhạy cảm, bước khó đảo ngược không có điểm duyệt |
 | **6 · Giao diện** | Nhìn bản thật, mắt có đi đúng chỗ quan trọng không? | `tieu-chuan/ui-ux.md`, ảnh trong `anh/` | Gemini. Khi Gemini hết lượt: Claude | Kết luận chìm, sai hình thức trình bày, lỗi hiển thị |
 | **7 · Văn phong** | Đọc có nắm ngay, đúng nghĩa, đúng giọng không? | `tieu-chuan/ngon-ngu.md` | ChatGPT | Sai nghĩa, câu mơ hồ ở chỗ cần quyết định |
 
 **Vì sao thứ tự này.** Đề sai thì mọi lớp sau chấm đúng một bài sai, nên lớp 0 đứng trước khi làm. Nội dung trước hình thức, vì sửa câu chữ, bố cục khi nội dung chưa đứng vững là sửa hai lần. An toàn đứng cuối tầng nội dung để soi bản đã đủ ý.
 
-**Phụ bếp chấm mặc định** là giả định ban đầu, lấy từ nhận xét của Minh. Mỗi lớp giao cho phụ bếp hợp nhất thay vì mọi phụ bếp chấm mọi lớp, để một việc tốn khoảng 12 lượt gọi AI thay vì 30. 7 trên 8 lớp có hãng khác Claude chấm, vì bếp trưởng là Claude và dễ bỏ qua lối nghĩ của chính mình. Đổi phân vai theo `quy-trinh/bang-diem-ai.md`.
+**Phụ bếp chấm mặc định** là giả định ban đầu, lấy từ nhận xét của Minh. Mỗi lớp giao cho phụ bếp hợp nhất thay vì mọi phụ bếp chấm mọi lớp. Với hai phụ bếp làm, một việc tốn khoảng 13 lượt gọi AI khi không phải chấm lại, thay vì khoảng 30 nếu mọi phụ bếp chấm mọi lớp. 7 trên 8 lớp có hãng khác Claude chấm, vì bếp trưởng là Claude và dễ bỏ qua lối nghĩ của chính mình. Đổi phân vai theo `quy-trinh/bang-diem-ai.md`.
 
-**Bản thật ở tầng 4.** Đầu ra là trang, màn hình hay slide thì bếp trưởng chụp bản hiển thị ở khổ máy tính và điện thoại vào `anh/` trước lớp 6. Không có ảnh thì lớp 6 không được kết luận "Dùng được". Đầu ra là văn bản Markdown thì chấm trên bản GitHub hiển thị.
+**Bản thật.** Đầu ra là trang, màn hình hay slide thì bếp trưởng chụp bản hiển thị ở khổ máy tính và điện thoại vào `anh/` trước lớp 6. Không có ảnh thì lớp 6 không được kết luận "Dùng được". Đầu ra là văn bản Markdown thì chấm trên bản GitHub hiển thị.
 
-## C. Ba luật giữ cho các lớp không phá nhau
+**Phần mềm chạy được**, ví dụ một luồng ERP: đề phải ghi cách mở bản chạy, dữ liệu thử và các ca nghiệm thu theo vai. Lớp 3 chạy luồng đúng SOP, lớp 5 thử bằng vai đủ quyền và vai thiếu quyền rồi đối chiếu trạng thái và lịch sử, lớp 6 thao tác trên bản chạy. Đọc mã không thay cho chạy thử.
 
-1. **Sửa lớp sau không được phá lớp trước.** Ở tầng 4 chỉ sửa hình thức. Cần đổi số liệu, kết luận hay phạm vi thì đánh dấu đoạn đó, và lớp 2 chấm lại riêng đoạn đó.
-2. **Chấm trái nhau thì theo căn cứ, không theo số đông.** Bếp trưởng ghi lý do chọn vào `tong-hop.md`.
-3. **Còn lỗi Chặn thì chấm lại đúng lớp đó một lần.** Vẫn còn thì hỏi Minh theo `quy-trinh/bep-truong.md` phần D, không đi tiếp.
+## C. Sáu luật giữ cho bản cuối thật sự qua đủ tám lớp
+
+1. **Mỗi phiếu gắn đúng phiên bản.** Lệnh chạy ghi tên bản và mã của bản vào đầu phiếu. Phiếu chấm bản cũ không dùng cho bản mới.
+2. **Mỗi lần sửa ghi lớp bị ảnh hưởng, và chấm lại các lớp đó trên bản đã sửa.** Không chỉ lớp Logic.
+
+   | Sửa gì | Chấm lại lớp |
+   |---|---|
+   | Số liệu, kết luận, phạm vi, luồng, bước duyệt | 1, 2, 3, 5 |
+   | Tên gọi, trạng thái, vai | 4, 7 |
+   | Câu chữ có làm đổi bố cục | 6, 7 |
+   | Câu chữ không đổi nghĩa, không đổi bố cục | Không |
+
+3. **Chỉ chuyển lớp khi lớp trước đã đóng.** Bếp trưởng ghi dòng đóng lớp vào `tong-hop.md` khi không còn lỗi Chặn trên bản sạch. Lệnh chạy từ chối chấm lớp sau khi chưa có dòng này.
+4. **Chấm trái nhau thì theo căn cứ, không theo số đông.** Bếp trưởng ghi lý do chọn vào `tong-hop.md`.
+5. **Còn lỗi Chặn sau một lần chấm lại** thì đổi người chấm, bổ sung căn cứ, hoặc thu hẹp phạm vi. Chỉ hỏi Minh khi đó là quyết định kinh doanh, dữ kiện chỉ Minh biết, hoặc bước khó đảo ngược.
+6. **Minh duyệt đúng bản mà cả tám lớp đã đóng trên đó.** `ket-qua.md` ghi mã của bản được duyệt. Sửa sau khi duyệt thì chấm lại lớp bị ảnh hưởng theo luật 2 trước khi dùng.
 
 ## D. Luật chấm
 
 Mỗi phiếu chấm theo `mau/phieu-cham.md`:
 
+- Lớp 1 điền bảng tiêu chí nghiệm thu. Các lớp khác chỉ ghi căn cứ đã kiểm, bằng chứng và lỗi thuộc lớp mình.
 - Chỉ ra lỗi kèm **vị trí, căn cứ, cách sửa**. Căn cứ là một dòng trong đề bài, trong file căn cứ của lớp, hoặc một sự thật kiểm được.
 - Xếp lỗi theo ba mức. **Chặn:** không sửa thì không dùng được, bếp trưởng phải sửa. **Nên sửa:** dùng được nhưng yếu, bếp trưởng sửa hoặc ghi lý do không sửa. **Gợi ý:** tuỳ bếp trưởng.
 - Nêu điểm đáng giữ của bản này, nếu có. *Vì bước sửa cần biết giữ gì, không chỉ biết bỏ gì.*
@@ -85,8 +102,8 @@ Mỗi phiếu chấm theo `mau/phieu-cham.md`:
 
 Một phụ bếp chấm "không có lỗi" có thể vì bản tốt, hoặc vì chấm hời hợt. Để phân biệt:
 
-- Ở 5 việc đầu tiên, và sau đó cứ 3 việc một lần, bếp trưởng **cài sẵn 1 đến 2 lỗi đã biết** đúng loại của lớp vào bản trước khi chấm. Bản có lỗi cài lưu thành `ban-gop-<số>.cai-loi.md`, danh sách lỗi cài ghi trong `loi-cai.md`. Phụ bếp không biết có lỗi cài.
-- Lệnh chạy tự gửi bản có lỗi cài khi file đó tồn tại. Sau khi chấm, bếp trưởng đếm số lỗi cài bị bắt, ghi vào bảng điểm, rồi sửa trên bản sạch.
+- Ở 5 việc đầu tiên, và sau đó cứ 3 việc một lần, bếp trưởng chọn một lớp, **cài sẵn 1 đến 2 lỗi đã biết** đúng loại của lớp vào một bản sao, và chạy thêm **một lượt chấm riêng** trên bản sao đó. Lượt chấm chính vẫn chấm bản sạch. *Vì chấm bản có lỗi cài thay bản sạch có thể kéo người chấm lệch trọng tâm.*
+- Bản có lỗi cài lưu thành `ban-gop-<số>.cai-loi.md`, danh sách lỗi ghi trong `loi-cai.md`. Phụ bếp không biết có lỗi cài. Bếp trưởng đếm số lỗi cài bị bắt, ghi vào bảng điểm.
 - Phụ bếp để lọt lỗi cài 2 lần ở cùng một lớp thì đổi phụ bếp cho lớp đó.
 
 ## F. Chạy bằng lệnh
@@ -96,12 +113,17 @@ Trên máy có Claude Code, Codex CLI và Gemini CLI, đứng ở thư mục rep
 ```bash
 cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 0      # lớp 0, phản biện de-bai.md
 cong-cu/chay-viec.sh lam  viec/2026-12-18-pham-vi-erp        # tầng 2, mặc định claude và codex
-cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 1      # lớp 1, chấm chéo các bản làm
-cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 2      # lớp 2, chấm ban-gop-1.md; lớp 3 đến 7 tương tự
+cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 1      # lớp 1, chấm chéo các bản làm; có ban-gop-1.md thì kiểm lại bản gộp
+cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 2      # lớp 2, chấm ban-gop-1.md; lớp 3 đến 5 tương tự
+cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 6      # lớp 6 và 7 cùng chấm ban-gop-5.md
+BAN=ban-cuoi cong-cu/chay-viec.sh cham viec/... 3            # chấm lại lớp 3 trên bản đã sửa (luật C2)
+BAN=ban-gop-2.cai-loi cong-cu/chay-viec.sh cham viec/... 3   # lượt chấm riêng trên bản có lỗi cài
 AI="claude" cong-cu/chay-viec.sh cham viec/... 6             # đổi phụ bếp chấm một lớp
 ```
 
-Mỗi AI chạy trong một bản sao tạm của repo không có thư mục `viec/`, nên không thấy bản của nhau, danh tính hay lỗi cài. Lúc chấm, AI chỉ nhận đề, bản cần chấm, dòng của lớp đó trong phần B và các file căn cứ. Lớp 6 nhận thêm ảnh trong `anh/`.
+Mỗi AI chạy trong một bản sao tạm chỉ gồm các file đã đưa lên Git, trừ thư mục `viec/`. Vì vậy AI không thấy bản của nhau, danh tính, lỗi cài, hay file bí mật nằm trong `.gitignore`. Lúc chấm, AI nhận đề, bản cần chấm, dòng của lớp đó trong phần B; lớp 0 nhận thêm `de-tho.md`, lớp 6 nhận thêm ảnh trong `anh/`.
+
+Lệnh tự từ chối khi: lớp trước chưa đóng trong `tong-hop.md`; lớp 2 có ít hơn hai hãng; một lớp không tạo ra phiếu nào.
 
 ## G. Học từ góp ý của Minh
 
@@ -116,6 +138,7 @@ Mỗi lỗi Minh chỉ ra được truy về lớp lẽ ra phải bắt nó, ghi
 
 ## Nhật ký
 
+- 18/12/2026 · 4.1 · Sửa theo phản biện của ChatGPT (`viec/2026-12-18-phan-bien-tang-va-lop/`): cổng dữ liệu trước lần gọi AI đầu tiên; lớp 0 nhận lời gốc của Minh; lớp 1 kiểm lại trên bản gộp; luật C thành sáu luật (phiếu gắn phiên bản, bảng chấm lại lớp bị ảnh hưởng, đóng lớp mới chuyển, Minh duyệt đúng bản đã qua đủ tám lớp); phần mềm chạy được phải chấm trên bản chạy; lớp 6 và 7 song song; lỗi cài thành lượt chấm riêng; bản sao cho AI chỉ gồm file đã đưa lên Git.
 - 18/12/2026 · 4.0 · Tách 5 tầng (Đề, Làm, Nội dung, Hình thức, Duyệt và học) và 8 lớp chấm, mỗi lớp một file căn cứ. Thêm lớp 0 Đề, 4 Nhất quán, 5 An toàn, `tieu-chuan/nhat-quan.md`, `tieu-chuan/an-toan.md`. Thêm ba luật giữ các lớp không phá nhau, kiểm người chấm bằng lỗi cài, truy lớp để lọt qua `mau/ket-qua.md`.
 - 18/12/2026 · 3.0 · Thay ba vòng (Đúng, Sâu, Rõ) bằng năm lớp riêng: Đúng đề, Logic, Chuyên môn, Giao diện, Văn phong. Mỗi lớp một căn cứ, một phụ bếp chấm mặc định. Thêm `tieu-chuan/logic.md`. Lớp Giao diện nhận ảnh chụp bản hiển thị.
 - 18/12/2026 · 2.0 · Thay một vòng chấm lặp tối đa 2 lần bằng ba vòng bắt buộc có trọng tâm riêng. Tách vai bếp trưởng ra `quy-trinh/bep-truong.md`. Thêm tầng tri thức nghề `tri-thuc/`. Gọi Claude điều phối là bếp trưởng, các AI làm là phụ bếp.

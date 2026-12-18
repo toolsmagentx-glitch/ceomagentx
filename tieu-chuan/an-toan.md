@@ -1,10 +1,10 @@
 # Tiêu chuẩn an toàn · MagentX
 
-**Phiên bản 1.0 · Cập nhật gần nhất: 18/12/2026**
+**Phiên bản 1.1 · Cập nhật gần nhất: 18/12/2026**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
-Căn cứ chấm lớp 5 · An toàn trong `quy-trinh/ra-de-va-cham-cheo.md`. Một lỗi an toàn lọt qua có thể không sửa lại được, nên lớp này luôn chạy.
+Căn cứ cho hai chỗ trong `quy-trinh/ra-de-va-cham-cheo.md`: **cổng dữ liệu** trước lần gọi AI đầu tiên (câu 1 và 6, áp cho đề, dữ liệu, tệp đính kèm), và **lớp 5 · An toàn** chấm chính sản phẩm (cả sáu câu). Một lỗi an toàn lọt qua có thể không sửa lại được, nên cả hai luôn chạy.
 
 ## A. Sáu câu kiểm
 
@@ -23,4 +23,5 @@ Căn cứ chấm lớp 5 · An toàn trong `quy-trinh/ra-de-va-cham-cheo.md`. M�
 
 ## Nhật ký
 
+- 18/12/2026 · 1.1 · Thêm cổng dữ liệu trước lần gọi AI đầu tiên, theo phản biện của ChatGPT.
 - 18/12/2026 · 1.0 · Bản đầu: sáu câu kiểm cho lớp An toàn.

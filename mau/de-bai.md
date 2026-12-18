@@ -8,13 +8,13 @@ Viết theo `quy-trinh/bep-truong.md` phần A và mục C6 của `tieu-chuan/ng
 *Làm ra cái gì, để ai quyết định hoặc làm gì tiếp theo. Một đến ba câu.*
 
 ## 2. Đầu ra
-*Hình thức, nơi lưu, độ dài ước chừng nếu đã biết.*
+*Hình thức, nơi lưu, độ dài ước chừng nếu đã biết. Đầu ra là phần mềm chạy được thì ghi thêm: cách mở bản chạy, dữ liệu thử, các ca nghiệm thu theo từng vai.*
 
 ## 3. Người dùng đầu ra
 *Ai đọc hoặc dùng, họ đang biết gì, chờ gì.*
 
 ## 4. Dữ liệu được dùng
-*File trong repo, dữ kiện Minh đã nói, nguồn ngoài nếu có. Ghi rõ điều gì là giả định.*
+*File trong repo, dữ kiện Minh đã nói, nguồn ngoài nếu có. Ghi rõ điều gì là giả định. Chỉ dùng dữ liệu đã qua cổng dữ liệu: dữ liệu nhạy cảm thay bằng dữ liệu giả hoặc đã che.*
 
 ## 5. Phần phải giữ
 *Tên gọi, nội dung đã duyệt, cấu trúc đã chốt.*

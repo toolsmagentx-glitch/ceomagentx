@@ -1,12 +1,15 @@
 # Kết quả: <tên việc>
 
-**Minh duyệt ngày:** <dd/mm/yyyy> · **Kết luận:** <Duyệt | Duyệt kèm sửa | Trả lại>
+**Minh duyệt ngày:** <dd/mm/yyyy> · **Kết luận:** <Duyệt | Trả lại> · **Bản được duyệt:** ban-cuoi.md · mã <8 ký tự>
+
+Sửa sau khi duyệt thì chấm lại lớp bị ảnh hưởng theo luật C2 của quy trình trước khi dùng.
 
 ## Lời Minh
 > <chép nguyên văn>
 
-## Lỗi Minh chỉ ra và lớp đã để lọt
-Mỗi lỗi Minh thấy mà năm lớp không bắt được là một lỗ hổng của hệ thống, không chỉ của bản này.
+## Lỗi Minh chỉ ra
+Mỗi lỗi Minh thấy mà tám lớp không bắt được là một lỗ hổng của hệ thống, không chỉ của bản này. Tìm nguyên nhân trước khi đổi người chấm hay sửa tiêu chuẩn.
 
-| Lỗi | Lớp lẽ ra bắt | Phụ bếp chấm lớp đó | Đã sửa căn cứ ở |
-|---|---|---|---|
+| Lỗi | Phát sinh ở bản | Nguyên nhân | Lớp liên quan | Đã sửa ở |
+|---|---|---|---|---|
+| | | Lớp chấm để lọt / thiếu nguồn cho lớp đó / do sửa sau khi lớp đã đóng / đề sai | | |

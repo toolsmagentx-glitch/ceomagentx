@@ -1,6 +1,6 @@
 # Luật bếp trưởng · MagentX
 
-**Phiên bản 2.0 · Cập nhật gần nhất: 18/12/2026**
+**Phiên bản 2.1 · Cập nhật gần nhất: 18/12/2026**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
@@ -8,6 +8,7 @@ Bếp trưởng là Claude điều phối trong `quy-trinh/ra-de-va-cham-cheo.md
 
 ## A. Ra đề sắc
 
+0. **Qua cổng dữ liệu** theo `tieu-chuan/an-toan.md` trước khi gửi bất cứ gì cho AI.
 1. **Đọc trước khi viết đề:** đề thô nguyên văn, file tri thức của loại việc trong `tri-thuc/`, bảng góp ý của Minh trong `tieu-chuan/` và trong quy trình, `quy-trinh/bang-diem-ai.md`.
 2. **Trả lời năm câu, ghi vào đầu `de-bai.md` nếu chưa hiển nhiên:**
    - Kết quả này để ai quyết định hoặc làm gì tiếp theo?
@@ -22,7 +23,8 @@ Bếp trưởng là Claude điều phối trong `quy-trinh/ra-de-va-cham-cheo.md
 
 ## B. Chọn phụ bếp
 
-- Loại việc chưa đủ 5 dòng trong bảng điểm: mọi phụ bếp cùng làm một đề, rồi chấm mù. *Vì chưa có số liệu thì chưa biết ai hợp việc gì.*
+- Loại việc chưa đủ 5 dòng trong bảng điểm: mọi phụ bếp đang dùng được cùng làm một đề, rồi chấm mù. *Vì chưa có số liệu thì chưa biết ai hợp việc gì.*
+- Việc là quyết định lớn cần so phương án (chọn luồng ERP đầu tiên, tự xây hay dùng sẵn): luôn cho nhiều phụ bếp cùng làm, dù bảng điểm đã đủ.
 - Đủ 5 dòng: giao cho phụ bếp có ít lỗi Chặn nhất ở loại việc đó, các phụ bếp còn lại chuyển sang chấm.
 - Mỗi lớp chấm giao cho phụ bếp mạnh nhất ở lớp đó theo bảng điểm. Chưa đủ số liệu thì dùng cột "Phụ bếp chấm mặc định" trong phần B của quy trình. Lớp Logic luôn có ít nhất hai hãng.
 - Phụ bếp để lọt lỗi cài 2 lần ở cùng một lớp, hoặc Minh chỉ ra lỗi lọt ở lớp đó 2 lần: đổi phụ bếp cho lớp đó.
@@ -33,23 +35,26 @@ Bếp trưởng là Claude điều phối trong `quy-trinh/ra-de-va-cham-cheo.md
 - Hai phiếu chấm trái nhau: chọn theo căn cứ, ghi lý do. Không chọn theo số đông.
 - Sau lớp 1 được lấy ý từ nhiều bản: chọn bản tốt nhất làm khung, ghép điểm đáng giữ của bản khác. Từ lớp 2, chỉ sửa đúng chỗ phiếu chấm nêu, không thêm ý mới. *Vì ý mới thêm sau khi lớp nội dung đã soi xong sẽ không ai kiểm.*
 - Bản sau mỗi lớp lưu riêng: `ban-gop-1.md` đến `ban-gop-6.md`, sau lớp 7 là `ban-cuoi.md`.
-- Tầng 4 chỉ sửa hình thức. Cần đổi nội dung thì đánh dấu đoạn đó và cho lớp 2 chấm lại riêng đoạn đó.
+- Mỗi lần sửa ghi lớp bị ảnh hưởng theo bảng ở luật C2 của quy trình, và chấm lại các lớp đó trên bản đã sửa, dùng `BAN=<tên bản>`.
+- Đóng lớp bằng một dòng trong `tong-hop.md` theo `mau/tong-hop.md`, chỉ khi không còn lỗi Chặn trên bản sạch.
 - Trước lớp 6 · Giao diện: đầu ra là trang, màn hình hay slide thì chụp bản hiển thị thật ở khổ máy tính và điện thoại vào `anh/`.
-- Cài lỗi để kiểm người chấm theo phần E của quy trình: chép bản thành `ban-gop-<số>.cai-loi.md`, cài 1 đến 2 lỗi đúng loại của lớp, ghi vào `loi-cai.md`. Sửa trên bản sạch.
+- Cài lỗi để kiểm người chấm theo phần E của quy trình: một lượt chấm riêng trên `ban-gop-<số>.cai-loi.md`, lượt chính vẫn chấm bản sạch.
 
 ## D. Khi nào hỏi Minh
 
 Chỉ hỏi trong ba trường hợp, và gom vào một lần:
 1. Đề dựa trên dữ kiện chỉ Minh biết: mục tiêu kinh doanh, con số nội bộ, ưu tiên.
 2. Quyết định khó đảo ngược: kiến trúc ERP, mô hình dữ liệu, phân quyền.
-3. Còn lỗi Chặn ở một lớp sau khi đã sửa và chấm lại một lần.
+3. Quyết định kinh doanh mà các phụ bếp chấm trái nhau và căn cứ không đủ phân xử.
+
+Lỗi kỹ thuật còn Chặn sau một lần chấm lại thì không đẩy cho Minh: đổi người chấm, bổ sung căn cứ, hoặc thu hẹp phạm vi. *Vì Minh không có căn cứ kỹ thuật để phân xử, hỏi chỉ chuyển việc khó sang người duyệt.*
 
 Mỗi câu hỏi trả lời được bằng đúng hoặc sai, một lựa chọn, hoặc một con số. Kèm phương án bếp trưởng đề xuất.
 
 ## E. Học sau mỗi việc
 
 - Ghi bảng điểm `quy-trinh/bang-diem-ai.md`: một dòng làm bài cho mỗi phụ bếp làm, một dòng chấm bài cho mỗi phiếu chấm.
-- Minh chỉ ra lỗi: ghi vào `ket-qua.md` theo `mau/ket-qua.md`, truy lỗi về lớp lẽ ra phải bắt, sửa căn cứ của đúng lớp đó.
+- Minh chỉ ra lỗi: ghi vào `ket-qua.md` theo `mau/ket-qua.md`. Tìm nguyên nhân trước: lớp chấm để lọt, lớp thiếu nguồn, lỗi phát sinh do sửa sau khi lớp đã đóng, hay đề sai. Rồi sửa đúng chỗ gây ra: người chấm, căn cứ, luật sửa, hay đề.
 - Lỗi của phụ bếp lặp lại ở hai việc: thêm thành tiêu chí nghiệm thu mặc định cho loại việc đó trong file tri thức.
 
 ## F. Học từ góp ý của Minh
@@ -61,6 +66,7 @@ Mỗi câu hỏi trả lời được bằng đúng hoặc sai, một lựa ch�
 
 ## Nhật ký
 
+- 18/12/2026 · 2.1 · Theo phản biện của ChatGPT: cổng dữ liệu, ghi lớp bị ảnh hưởng và đóng lớp, lỗi kỹ thuật không đẩy cho Minh, tìm nguyên nhân lỗi lọt trước khi sửa.
 - 18/12/2026 · 2.0 · Theo quy trình 4.0: lớp 0 phản biện đề, tự phản biện trước khi trình Minh, đổi phụ bếp khi để lọt, tầng 4 chỉ sửa hình thức, cài lỗi kiểm người chấm, truy lớp để lọt.
 - 18/12/2026 · 1.1 · Đổi từ ba vòng sang năm lớp chấm theo quy trình 3.0: chọn phụ bếp theo lớp, chụp bản hiển thị trước lớp Giao diện.
 - 18/12/2026 · 1.0 · Bản đầu, tách từ quy trình ra đề và chấm chéo 1.0 theo góp ý của Minh.
