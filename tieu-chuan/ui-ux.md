@@ -1,6 +1,6 @@
 # Tiêu chuẩn UI/UX của Minh · MagentX
 
-**Phiên bản 4.0 · Cập nhật gần nhất: 18/12/2026**
+**Phiên bản 4.1 · Cập nhật gần nhất: 18/12/2026**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày cập nhật ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
@@ -87,11 +87,7 @@ Với bài có nhiều cách trình bày, cân nhắc nhanh hai cấu trúc khá
 
 ### 5. Viết đúng ngữ cảnh
 
-- Tên trang và điều hướng dùng danh từ ổn định như “Đơn hàng”. Tiêu đề báo cáo nêu phát hiện có căn cứ. Nút nói hành động và đối tượng như “Duyệt 6 đơn”. Chỉ thêm lời giải thích khi nó thay đổi cách hiểu hoặc cách làm.
-- Bỏ mặc định nhãn nhỏ trên tiêu đề, phụ đề diễn lại tiêu đề, lời chào trong công cụ làm việc, biểu tượng cạnh mọi mục, dải “AI gợi ý” vô thưởng vô phạt và khẩu hiệu mở đầu trang chức năng.
-- Dùng đúng từ người trong nghề hiểu. Một khái niệm dùng một tên. Giữ khác biệt giữa “Chốt đơn”, “Lập đơn” và “Đã thu tiền”. Giải thích từ viết tắt khi người nhận có thể hiểu nhầm.
-- Thông báo nói rõ điều vừa xảy ra, dữ liệu có được giữ hay không nếu đã biết, và cách xử lý. Ví dụ “Chưa lưu được 3 dòng. Sửa ngày thanh toán ở dòng 4, 7 và 9 rồi lưu lại.”
-- Thống nhất ngày, tiền và đơn vị. Danh sách có thể ghi “14,9 triệu”, chứng từ ghi “14.900.000 đ”. Không làm tròn mất chênh lệch quyết định. Không bịa hạn, nguồn, khách hàng, kết quả hay trạng thái.
+Mọi câu chữ, kể cả tên trang, nút, thông báo, lỗi và tiêu đề báo cáo, theo `tieu-chuan/ngon-ngu.md`. Chữ trên giao diện xem mục C4, trang giới thiệu xem C5. File này không chép lại quy tắc viết để hai nơi không lệch nhau.
 
 ## B. Kiểm tra trước khi giao
 
@@ -155,7 +151,7 @@ Chọn một hướng đọc. Bước dùng động từ, vai trò dùng tên nh
 
 ### C9. Email và tin nhắn
 
-Dòng đầu cho biết điều người nhận cần biết hoặc thực hiện. Giữ giọng phù hợp quan hệ. Khi giao việc, nêu đầu ra, người phụ trách, hạn và cách phản hồi nếu đã có. Với tin thông báo, không tự thêm yêu cầu xác nhận. Xuất nội dung dùng được ngay, tách riêng ghi chú cho Minh.
+Dòng đầu cho biết điều người nhận cần biết hoặc thực hiện. Câu chữ theo `tieu-chuan/ngon-ngu.md` mục C3. Khi giao việc, nêu đầu ra, người phụ trách, hạn và cách phản hồi nếu đã có. Với tin thông báo, không tự thêm yêu cầu xác nhận. Xuất nội dung dùng được ngay, tách riêng ghi chú cho Minh.
 
 ## D. Học từ góp ý của Minh
 
@@ -177,6 +173,7 @@ Mỗi lời góp ý sửa hai thứ: sản phẩm đang làm, và file này, đ�
 
 ## Nhật ký
 
+- 18/12/2026 · 4.1 · Chuyển quy tắc viết ở A5 sang `tieu-chuan/ngon-ngu.md` (mục C4), A5 chỉ còn trỏ về đó để câu chữ có một nguồn.
 - 18/12/2026 · 4.0 · Lấy bản ChatGPT sửa cuối làm gốc. Thêm phiên bản và ngày cập nhật ở đầu file, ngưỡng tối thiểu (12 px, tương phản 4.5:1, vùng chạm, giãn dòng tiếng Việt), phần D học từ góp ý kèm bảng lời góp ý có ngày.
 - 18/12/2026 · 3.0 · Audit bản chốt, nhận góp ý của Gemini: cổng tự bóc lỗi, giá trị mặc định, ngăn bên phải và hộp thoại, bảng 15–20 dòng.
 - 18/12/2026 · 1.0–2.0 · Từ bộ luật ERP mở rộng thành tiêu chuẩn cho mọi sản phẩm.
