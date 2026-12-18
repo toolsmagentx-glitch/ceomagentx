@@ -379,3 +379,14 @@ Claude: không còn Chặn, lượt thứ sáu liên tiếp. ChatGPT: 3 Chặn.
 | Phần H chưa so mã bản gộp với lần đầu đem chấm | Nên sửa | Đã sửa | Đúng. Phần H và mẫu tổng hợp | 1, 2 |
 | Mục 1 vẫn ghi "việc ra tài liệu" | Nên sửa | Đã sửa | Lượt 8 em giữ nguyên đề là sai, vì đề và phần H nói hai phạm vi | 1 |
 | Tiêu chí luật ra đề chỉ kiểm sự có mặt | Nên sửa | Đã sửa | Đúng. Tiêu chí bắt lần hồ sơ của chính việc này; đề thêm thứ tự làm | 1 |
+
+## Lớp 0 · Đề · lượt 10
+
+**Bản được chấm:** de-bai · mã f18b15a0-720c4dff · **Phiếu:** `luot-10-de-bai-boi-codex.md` · kết luận "Dùng được", không còn lỗi Chặn
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Phần Minh đọc chưa có quyết định cần đưa ra và giới hạn | Nên sửa | Đã sửa trong quy trình, đề giữ nguyên | Thêm một đoạn ở đầu quy trình, dẫn tới phần B, F, H đã có sẵn; không thêm luật mới | 1, 2 |
+| Chưa có cách kiểm CLI nào sẵn sàng | Nên sửa | Đã sửa trong quy trình, đề giữ nguyên | Phần F: gọi thử một câu trước khi mở việc | 1, 2 |
+
+- Lớp 0 · đóng · de-bai · mã f18b15a0-720c4dff

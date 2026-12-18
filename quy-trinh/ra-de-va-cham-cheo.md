@@ -6,6 +6,8 @@ Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và th�
 
 Một việc đi qua **5 tầng** theo thứ tự, và bị soi bởi **8 lớp chấm**, mỗi lớp một câu hỏi, một căn cứ, một phiếu chấm riêng. **Mỗi lớp qua ít nhất 3 lượt chấm** trước khi đóng, và chỉ đóng trên đúng bản vừa được chấm. Bếp trưởng (Claude) ra đề và sửa, phụ bếp của nhiều hãng làm và chấm, Minh chỉ duyệt bản cuối. *Vì nhiều phiên bản của cùng một model kiểm nhau vẫn chung một lối nghĩ, và một lần chấm soi mọi thứ cùng lúc thì soi thứ gì cũng nông.*
 
+**Đang là bản thử.** Minh quyết định cho chạy từng việc, trước hết là một tài liệu vận hành. Điều kiện hết bản thử ở phần H; giới hạn đã biết của lệnh chạy ở phần F, và của việc viết phần mềm ở phần B.
+
 Vai bếp trưởng có luật riêng: `quy-trinh/bep-truong.md`. Cách ra đề ở tầng 1: `quy-trinh/ra-de.md`.
 
 ```mermaid
@@ -141,6 +143,8 @@ AI_LOP_6="claude codex" cong-cu/chay-viec.sh cham viec/... 6 # đổi phụ bế
 cong-cu/chay-viec.sh doi-chieu viec/... ban-gop-4            # bản đổi: ChatGPT kết luận lớp nào giữ, lớp nào chấm lại (luật C2)
 cong-cu/chay-viec.sh kiem viec/2026-12-18-pham-vi-erp        # trước khi trình Minh: ban-cuoi.md qua đủ các lớp chưa
 ```
+
+Trước khi mở một việc, gọi thử từng AI một câu ngắn (`claude -p "ok"`, `codex exec "ok"`, `gemini -p "ok"`) để biết AI nào còn đăng nhập và còn lượt. AI không trả lời thì thay theo cột phụ bếp ở phần B. Không ghi thông tin đăng nhập vào repo.
 
 Mỗi AI đứng trong một bản sao tạm chỉ gồm các file đã đưa lên Git, trừ thư mục `viec/`. Bản sao không chứa bản của nhau, danh tính, lỗi cài, hay file trong `.gitignore`. **Giả định:** AI không tự tìm đọc ngoài bản sao. Bản sao không phải hàng rào, nên dữ liệu nhạy cảm thật không để trên máy chạy lệnh. Trước khi gửi, lệnh quét các dạng khoá bí mật hay gặp và dừng nếu thấy; bước này không thay cho cổng dữ liệu. Lúc chấm, AI nhận đề, bản cần chấm, dòng của lớp đó trong phần B; lớp 0 nhận thêm `de-tho.md`, lớp 6 nhận thêm ảnh trong `anh/`.
 
