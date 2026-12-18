@@ -4,7 +4,7 @@
 
 # Quy trình ra đề và chấm chéo · MagentX
 
-**Phiên bản 5.14 · Cập nhật gần nhất: 18/12/2026 · Trạng thái: bản thử, theo phần H**
+**Phiên bản 5.15 · Cập nhật gần nhất: 18/12/2026 · Trạng thái: bản thử, theo phần H**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
@@ -107,10 +107,10 @@ Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức G
    Sửa rơi vào nhiều dòng thì gộp các lớp lại. Chấm lại mà còn Chặn thì sửa rồi chấm lại tiếp.
 3. **Chỉ mở lớp sau khi mọi lớp trước có kết quả cho đúng phiên bản đem chấm.** Lệnh kiểm các lớp trước ở hai chỗ: lúc mở lượt 1 của lớp sau, và ở bước `kiem`. Giữa các lượt của một lớp, lệnh chỉ kiểm lớp 0. *Vì bản còn sửa tiếp giữa các lượt, đối chiếu sau mỗi lượt là làm nhiều lần cùng một việc.* Lớp đóng khi đủ ba điều: ít nhất 3 lượt, lượt nào cũng đủ phiếu; lượt cuối không còn Chặn; dòng đóng trong `tong-hop.md` mang đúng mã của lượt cuối. Lệnh tự so mã và đếm lỗi Chặn, loại phiếu sai khung.
 4. **Chấm trái nhau thì theo căn cứ, không theo số đông.** Bếp trưởng ghi lý do chọn vào `tong-hop.md`.
-5. **Còn lỗi Chặn sau lượt 3** thì ghi vào `tong-hop.md` cách đổi (sửa bản, đổi người chấm, hay bổ sung căn cứ) rồi chạy lượt 4, 5. Đổi người hay đổi căn cứ mà bản không đổi thì ghi dòng `- Lớp <số> · mở lượt <số> · <đã đổi gì>` để lệnh cho chạy. **Còn Chặn 5 lượt liền thì phải thu hẹp phạm vi:** tách phần kẹt thành việc sau, ghi vào `viec-sau.md` của việc đó, rồi ghi dòng `- Lớp <số> · thu hẹp · lượt <số> · <phần đã tách>`. Phần tách ra mà đề có nêu thì sửa đề theo luật 7. Chỉ dòng thu hẹp hoặc một lượt sạch mới đếm lại từ đầu. Minh thấy `viec-sau.md` khi duyệt. Chỉ hỏi Minh khi đó là quyết định kinh doanh, dữ kiện chỉ Minh biết, hoặc bước khó đảo ngược.
+5. **Còn lỗi Chặn sau lượt 3** thì ghi vào `tong-hop.md` cách đổi (sửa bản, đổi người chấm, hay bổ sung căn cứ) rồi chạy lượt 4, 5. Đổi người hay đổi căn cứ mà bản không đổi thì ghi dòng `- Lớp <số> · mở lượt <số> · <đã đổi gì>` để lệnh cho chạy. **Còn Chặn 5 lượt liền thì phải thu hẹp phạm vi:** tách phần kẹt thành việc sau, ghi vào `viec-sau.md` của việc đó, rồi ghi dòng `- Lớp <số> · thu hẹp · lượt <số> · <phần đã tách>`. Cắt hẳn một phần khỏi bản cũng là thu hẹp, và cũng ghi ở `viec-sau.md` là đã bỏ. Sửa xong lỗi mà không tách, không cắt gì thì không phải thu hẹp. Phần tách ra mà đề có nêu thì sửa đề theo luật 7. Chỉ dòng thu hẹp hoặc một lượt sạch mới đếm lại từ đầu. Minh thấy `viec-sau.md` khi duyệt. Chỉ hỏi Minh khi đó là quyết định kinh doanh, dữ kiện chỉ Minh biết, hoặc bước khó đảo ngược.
 6. **Minh duyệt đúng bản mà mọi lớp còn giá trị trên đó.** Trước khi trình, chạy lệnh `kiem`: lệnh đối chiếu từng lớp với mã của `ban-cuoi.md` và in ra lớp được bỏ, lớp được giữ kết quả để Minh thấy. `ket-qua.md` ghi mã của bản được duyệt. **Sửa sau khi Minh duyệt thì thành bản khác, Minh chưa duyệt bản đó.** Chấm lại theo luật 2, chạy `kiem`, rồi trình Minh duyệt mã mới trước khi dùng. Không có ngoại lệ, kể cả sửa câu chữ; khi trình lại chỉ nêu phần đã đổi để Minh xem nhanh.
-7. **Phần mới thêm giữa lớp thì tính lượt lại từ đầu cho phần đó**, dù do Minh nói thêm, do đề đổi hay do bếp trưởng thêm khi sửa lỗi. Phần mới là một luật, một mục hay một kết luận chưa từng có trong bản; sửa đúng chỗ phiếu nêu, kể cả bằng một luật mới để lấp khoảng trống phiếu chỉ ra, thì không tính, vì người nêu kiểm chỗ đó ở lượt sau. Bếp trưởng ghi `- Lớp <số> · tính lượt từ <số> · <phần mới>`, lệnh đòi đủ 3 lượt kể từ lượt đó. Minh nói thêm thì ghi lời mới vào `de-tho.md`, sửa đề, chạy thêm lượt lớp 0 và đóng lại, rồi theo luật 2. Lời mới là một đầu ra khác thì tách thành việc riêng.
-8. **Tình huống chưa có luật thì chọn cách chặt hơn.** Không rõ kết quả của một lớp còn dùng được không thì coi như hết: ghi dòng mở lại, chấm lại. Danh sách tình huống hồ sơ hỏng ở luật 1 và 2 chưa đủ và không cố liệt kê cho hết; luật này là mặc định cho phần còn lại. *Vì chấm thừa một lượt rẻ hơn nhiều so với dùng nhầm một bản chưa ai kiểm.*
+7. **Phần mới thì tính lượt lại từ đầu cho phần đó**, dù do Minh nói thêm, do đề đổi hay do bếp trưởng thêm khi sửa lỗi. Áp cho lớp đang chạy và cả lớp đã đóng mà phần mới thuộc câu hỏi của lớp đó: ghi dòng mở lại, rồi chạy đủ 3 lượt cho phần mới. Chấm lại một lượt bằng `BAN=` chỉ dùng khi sửa phần đã có. Phần mới là một luật, một mục hay một kết luận chưa từng có trong bản; sửa đúng chỗ phiếu nêu, kể cả bằng một luật mới để lấp khoảng trống phiếu chỉ ra, thì không tính, vì người nêu kiểm chỗ đó ở lượt sau. Bếp trưởng ghi `- Lớp <số> · tính lượt từ <số> · <phần mới>`, lệnh đòi đủ 3 lượt kể từ lượt đó. Minh nói thêm thì ghi lời mới vào `de-tho.md`, sửa đề, chạy thêm lượt lớp 0 và đóng lại, rồi theo luật 2. Lời mới là một đầu ra khác thì tách thành việc riêng.
+8. **Tình huống chưa có luật thì chọn cách chặt hơn.** Không rõ kết quả của một lớp còn dùng được không thì coi như hết: ghi dòng mở lại, chấm lại. Danh sách tình huống hồ sơ hỏng ở luật 1 và 2 chưa đủ và không cố liệt kê cho hết (`viec-sau.md` của việc thiết kế quy trình, mục 4); luật này là mặc định cho phần còn lại. *Vì chấm thừa một lượt rẻ hơn nhiều so với dùng nhầm một bản chưa ai kiểm.*
 
 ## D. Luật chấm
 
@@ -131,7 +131,7 @@ Một phụ bếp chấm "không có lỗi" có thể vì bản tốt, hoặc v�
 - Ở 5 việc đầu tiên, và sau đó cứ 3 việc một lần, bếp trưởng chọn một lớp, **cài sẵn 1 đến 2 lỗi đã biết** đúng loại của lớp vào một bản sao, và chạy thêm **một lượt chấm riêng** trên bản sao đó. Lượt chấm chính vẫn chấm bản sạch. *Vì chấm bản có lỗi cài thay bản sạch có thể kéo người chấm lệch trọng tâm.*
 - Đo lớp 6 thì chụp ảnh riêng từ bản có lỗi cài. Mỗi lần đo có một phiếu riêng theo mã bản, `loi-cai.md` ghi đúng tên phiếu của từng lần.
 - Bản có lỗi cài lưu thành `ban-gop-<số>.cai-loi.md`, danh sách lỗi ghi trong `loi-cai.md`. Lệnh gửi bản này dưới tên thường, nên phụ bếp không biết có lỗi cài. Phiếu cất riêng, không tính cho việc đóng lớp. Đây là phép đo từng người chấm, nên không cần hai hãng kể cả ở lớp Logic. Bếp trưởng đếm số lỗi cài bị bắt, ghi vào bảng điểm.
-- Lỗi cài bị lọt: tìm nguyên nhân (người chấm, hay căn cứ chưa rõ), sửa, rồi thử lại với lỗi khác cùng loại. Phụ bếp để lọt 2 lần ở cùng một lớp thì đổi phụ bếp cho lớp đó.
+- Lỗi cài bị lọt: tìm nguyên nhân (người chấm, hay căn cứ chưa rõ), sửa, rồi thử lại với lỗi khác kiểm đúng nguyên nhân đó. Ví dụ lọt vì không đọc đủ các nhánh thì cài lỗi ở một nhánh khác. Ghi nguyên nhân và cách thử lại vào `loi-cai.md`. Phụ bếp để lọt 2 lần ở cùng một lớp thì đổi phụ bếp cho lớp đó.
 
 ## F. Chạy bằng lệnh
 
@@ -181,7 +181,7 @@ Quy trình này đang là **bản thử**. Minh cho chạy thử từng việc m
 |---|---|---|
 | 1 | Một việc ra tài liệu vận hành Minh dùng thật, đi đúng thứ tự từ lớp 0 tới `kiem` bằng AI thật | `so-chay.txt` do lệnh tự ghi giờ: lớp 0 đóng trên đúng mã lớp 0, rồi `lam`, rồi các lượt chấm, rồi `kiem`; mã trong sổ khớp phiếu ở `cham/`, và sổ không có dòng “chấm bù”. `tong-hop.md` ghi bản gộp đầu tiên lấy khung từ bản làm nào, mã nào trong sổ, và mã của bản gộp vừa lập; người đối chiếu mở bản làm đó, so phần lấy làm khung với bản gộp; mã bản gộp khớp phiếu đầu tiên chấm nó, rồi lần được qua các bản sửa tới mã `kiem`. Lời Minh xác nhận đã dùng tài liệu vào việc gì |
 | 2 | Minh duyệt kết quả của việc đó | `ket-qua.md` |
-| 3 | Lớp nào từng để lọt lỗi cài đã thử lại với lỗi khác cùng loại và bắt được hết | `loi-cai.md` |
+| 3 | Lớp nào từng để lọt lỗi cài đã thử lại với lỗi khác kiểm đúng nguyên nhân lọt, và bắt được hết | `loi-cai.md` |
 | 4 | Mọi lỗi Minh chỉ ra đã sửa đúng nguyên nhân và thử lại, kể cả lỗi do đề hay do thiếu căn cứ. Lỗi do một lớp để lọt thì lớp đó còn phải bắt được lỗi cùng loại khi cài thử | `ket-qua.md` ghi nguyên nhân, chỗ sửa, kết quả thử lại; `loi-cai.md` |
 
 **Giả định:** hồ sơ này để chống nhầm lẫn và bỏ sót, không chống người cố ý làm giả. Bếp trưởng cố ý tráo bản hay sửa sổ thì nằm ngoài phạm vi quy trình.
@@ -190,6 +190,7 @@ Bếp trưởng lập bảng bốn điều, ChatGPT đối chiếu từng bằng
 
 ## Nhật ký
 
+- 18/12/2026 · 5.15 · Theo lượt 17 lớp Logic: phần mới thuộc một lớp đã đóng thì mở lại lớp và chấm đủ 3 lượt; thế nào là thu hẹp; thử lại lỗi cài đúng nguyên nhân lọt. C8 và đoạn mở đầu ghi rõ danh sách tình huống chưa đủ.
 - 18/12/2026 · 5.14 · Theo lượt 16 lớp Logic: mọi bản sửa sau khi Minh duyệt đều trình lại, bỏ ngoại lệ câu chữ; đổi quyền của vai thì lớp 1 cũng chấm lại; dòng 7 của bảng C2 gồm cả dòng lớp, luật D và mẫu phiếu.
 - 18/12/2026 · 5.13 · Theo lượt 15 lớp Logic: bản sửa sau khi Minh duyệt phải trình duyệt lại; tiêu chuẩn chấm đổi thì lớp dùng tiêu chuẩn đó phải chấm lại dù bản giữ nguyên; luật 8 cho tình huống chưa có luật.
 - 18/12/2026 · 5.12 · Theo lượt 14 lớp Logic: mở lại một lớp thì phiếu Giữ và phiếu chấm lại dựa trên lần đóng cũ hết giá trị.

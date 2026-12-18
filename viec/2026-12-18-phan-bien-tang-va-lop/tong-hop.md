@@ -513,4 +513,19 @@ Claude: "Dùng được". ChatGPT: 2 Chặn.
 | Claude: phần đầu và C8 chưa nói giới hạn này; dòng 7 bảng C2 thiếu căn cứ | Nên sửa, Gợi ý | Đã sửa | — | — |
 
 - Lớp 2 · tính lượt từ 16 · luật C8
-- Lớp 2 · thu hẹp · lượt 17 · bỏ hẳn nhánh sửa sau khi Minh duyệt mà không cần duyệt lại
+- Lớp 2 · thu hẹp · lượt 17 · bỏ hẳn nhánh sửa sau khi Minh duyệt mà không cần duyệt lại, ghi ở viec-sau.md mục 5
+
+Dòng thu hẹp cho lượt 16 ở trên không đủ căn cứ theo C5 (ChatGPT chỉ ra ở lượt 16, 17). Giữ lại làm hồ sơ, không dùng làm mốc đếm; mốc hợp lệ là lượt 17.
+
+## Lớp 2 · Logic · lượt 17
+
+**Phiếu:** `luot-17-ban-gop-2-boi-claude.md`, `luot-17-ban-gop-2-boi-codex.md` (quy trình 5.14) · **Sau khi sửa:** quy trình 5.15
+
+Claude: "Dùng được". ChatGPT: 1 Chặn.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| ChatGPT: phần mới thuộc lớp đã đóng chỉ được chấm một lượt | Chặn | Đã sửa | Đúng. C7 áp cho cả lớp đã đóng: mở lại và đủ 3 lượt cho phần mới. Lệnh đã có sẵn hai dòng cần dùng | 1 |
+| Cả hai: dòng thu hẹp lượt 16, 17 | Nên sửa | Đã sửa | C5 nói rõ thế nào là thu hẹp; hồ sơ ghi dòng nào hợp lệ | — |
+| ChatGPT: thử lại lỗi cài chưa kiểm đúng nguyên nhân lọt | Nên sửa | Đã sửa | Đúng | — |
+| Claude: C8 trỏ về đâu; Nhật ký thiếu | Gợi ý | Đã sửa | — | — |
