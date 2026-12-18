@@ -128,6 +128,9 @@ duoc "chấm lại lớp 1" env BAN=ban-gop-2 "$R" cham "$V" 1
 duoc "lớp 4 lượt 1" cham 4; ghi 4 1; cp "$V/ban-gop-2.md" "$V/ban-gop-4.md"
 duoc "lớp 4 lượt 2" cham 4; ghi 4 2; duoc "lớp 4 lượt 3" cham 4; ghi 4 3; dong 4 ban-gop-4
 cp "$V/ban-gop-4.md" "$V/ban-gop-5.md"; qua 5 ban-gop-5
+tu_choi "lớp 6 khi chưa lập bản cuối" "chưa có ban-cuoi" cham 6
+cp "$V/tong-hop.md" "$T/th5"; echo "- Lớp 1 · mở lại · bằng chứng bị rút" >> "$V/tong-hop.md"; tu_choi "lớp đã mở lại thì kết quả cũ không dùng được" "lớp 1 chưa đóng" "$R" lap-cuoi "$V"
+cp "$T/th5" "$V/tong-hop.md"; duoc "lập bản cuối" "$R" lap-cuoi "$V"; tu_choi "lập bản cuối hai lần" "đã có ban-cuoi" "$R" lap-cuoi "$V"
 export AI_LOP_6="claude codex"
 
 echo "4. Lớp 6, 7 và bước kiểm"

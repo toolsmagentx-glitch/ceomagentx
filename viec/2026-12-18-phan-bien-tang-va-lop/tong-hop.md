@@ -455,3 +455,16 @@ Claude: không còn Chặn, và ghi lớp đóng được. ChatGPT: 2 Chặn.
 | ChatGPT: không có bước lập `ban-cuoi.md` khi lớp 6, 7 không yêu cầu sửa | Chặn | Đã sửa | Đúng. Lệnh tự chép khi mở lượt 1, tài liệu ghi theo, có ca thử | 1 |
 | Ngoại lệ mã lớp 0 bỏ sót dòng lớp 0 và luật D (ChatGPT: Nên sửa, Claude: Gợi ý) | Nên sửa | Đã sửa | Ghi rõ chỗ lệnh chưa tự nhận ra và việc bếp trưởng phải làm. Ở việc này, hai phần đó không đổi từ khi lớp 0 đóng ở lượt 10 | — |
 | C7 đọc được hai cách; dòng lớp 1 thiếu nhánh một bản; phiên bản chưa nâng; mẫu thiếu hai dạng dòng | Gợi ý | Đã sửa | — | — |
+
+## Lớp 2 · Logic · lượt 13
+
+**Phiếu:** `luot-13-ban-gop-2-boi-claude.md`, `luot-13-ban-gop-2-boi-codex.md` (quy trình 5.10) · **Sau khi sửa:** quy trình 5.11
+
+Claude: không còn Chặn. ChatGPT: 2 Chặn.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| `ban-cuoi.md` chỉ có khi mở lượt 1, mà ảnh phải chụp từ bản này trước lượt 1 (ChatGPT: Chặn, Claude: Nên sửa) | Chặn | Đã sửa | Đúng, lỗi do lần sửa lượt 12 sinh ra. Lệnh riêng `lap-cuoi` chạy trước khi chụp, có ca thử từ lúc chưa có bản cuối tới `kiem` | 1 |
+| ChatGPT: phiếu hay bằng chứng đã dùng bị bác mà lần đóng cũ vẫn có giá trị | Chặn | Đã sửa tận gốc | Đúng. Một dòng "mở lại" cho mọi lớp và mọi lý do, lệnh từ chối từ lúc có dòng này, có ca thử | 1 |
+| ChatGPT: luật D hay dòng lớp 0 đổi thì lúc nào ngưng dùng lần đóng cũ | Nên sửa | Đã sửa | Cùng cơ chế "mở lại" | — |
+| Claude: chữ "ví dụ"; bằng chứng đổi có được đối chiếu không; phiên bản luật bếp trưởng | Gợi ý | Đã sửa | — | — |

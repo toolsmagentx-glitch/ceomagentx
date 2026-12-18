@@ -4,6 +4,7 @@
 #   cong-cu/chay-viec.sh cham viec/<ngày>-<tên-việc> 0      # lớp 0, phản biện đề
 #   cong-cu/chay-viec.sh lam  viec/<ngày>-<tên-việc>        # các phụ bếp làm
 #   cong-cu/chay-viec.sh cham viec/<ngày>-<tên-việc> <1-7>  # chạy lại cho lượt sau; lớp 6 chạy kèm lớp 7
+#   cong-cu/chay-viec.sh lap-cuoi viec/<ngày>-<tên-việc>    # trước khi chụp ảnh: chép bản Nội dung thành ban-cuoi.md
 #   cong-cu/chay-viec.sh doi-chieu viec/<ngày>-<tên-việc> <tên bản>  # bản đã đổi: lớp nào giữ được kết quả
 #   cong-cu/chay-viec.sh kiem viec/<ngày>-<tên-việc>        # ban-cuoi.md đã qua đủ các lớp chưa
 #
@@ -33,7 +34,7 @@ loi() { echo "Lỗi: $*" >&2; exit 1; }
 # Gọi bằng đường dẫn vì bash 3.2 của máy Mac dừng cả lệnh khi "command grep" không khớp.
 GREP="$(type -P grep)"; grep() { "$GREP" -a "$@"; }
 
-case "$BUOC" in lam|cham|kiem|doi-chieu) ;; *) loi "bước phải là lam, cham, doi-chieu hoặc kiem. Xem đầu file." ;; esac
+case "$BUOC" in lam|cham|kiem|doi-chieu|lap-cuoi) ;; *) loi "bước phải là lam, cham, lap-cuoi, doi-chieu hoặc kiem. Xem đầu file." ;; esac
 [ -n "$VIEC" ] || loi "thiếu thư mục việc, ví dụ viec/2026-12-18-pham-vi-erp"
 VIEC="$(cd "$VIEC" && pwd)"
 [ -f "$VIEC/de-bai.md" ] || loi "chưa có $VIEC/de-bai.md"
@@ -255,7 +256,8 @@ lop_da_dong() {
   local n i; n="$(luot_cuoi "$1")"
   [ $((n - $(moc_luot "$1") + 1)) -ge "$SO_LUOT" ] || return 1
   for ((i=1; i<=n; i++)); do du_phieu "$(can_cua "$1" "$i")" && dung_khung "$(can_cua "$1" "$i")" || return 1; done
-  het_chan "$(can_cua "$1" "$n")" && grep -q "^- Lớp $1 · đóng · .*mã $(khoa_luot "$1" "$n")\$" "$TH" 2>/dev/null
+  # Dòng cuối cùng về trạng thái lớp phải là dòng đóng; dòng "mở lại" sau đó làm kết quả cũ hết dùng được.
+  het_chan "$(can_cua "$1" "$n")" && grep -E "^- Lớp $1 · (đóng|mở lại) · " "$TH" 2>/dev/null | tail -1 | grep -q "^- Lớp $1 · đóng · .*mã $(khoa_luot "$1" "$n")\$"
 }
 
 # Mã này có phiếu chấm lại còn dở hoặc còn Chặn: kết quả cũ của mã đó không dùng được nữa.
@@ -467,7 +469,8 @@ ban_dau_vao() {
   case "$1" in
     0) echo "de-bai"; return ;; 1) echo "ban-gop-1"; return ;;
     6|7) # Tầng 4 làm việc trên ban-cuoi.md ngay từ lượt 1.
-      if [ ! -f "$VIEC/ban-cuoi.md" ]; then cp "$VIEC/$(ban_dau_vao 5x).md" "$VIEC/ban-cuoi.md"; fi; echo "ban-cuoi"; return ;;
+      [ -f "$VIEC/ban-cuoi.md" ] || loi "chưa có ban-cuoi.md. Chạy: cong-cu/chay-viec.sh lap-cuoi viec/…, rồi chụp ảnh từ bản đó."
+      echo "ban-cuoi"; return ;;
   esac
   local k; if [ "$1" = 5x ]; then k=5; else k=$(( $1 - 1 )); fi
   while [ "$k" -ge 1 ]; do [ -f "$VIEC/ban-gop-$k.md" ] && { echo "ban-gop-$k"; return; }; k=$((k-1)); done
@@ -707,6 +710,13 @@ buoc_doi_chieu() {
   echo "Xong. Lớp ghi Chấm lại thì chạy: BAN=$LOP cong-cu/chay-viec.sh cham … <lớp>"
 }
 
+buoc_lap_cuoi() {
+  [ ! -f "$VIEC/ban-cuoi.md" ] || loi "đã có ban-cuoi.md. Muốn lập lại thì chuyển file cũ đi."
+  local b; b="$(ban_dau_vao 5x)"; kiem_cac_lop 5 "$VIEC/$b.md" || loi "các lớp Nội dung chưa đủ kết quả cho $b.md."
+  cp "$VIEC/$b.md" "$VIEC/ban-cuoi.md"
+  echo "Đã chép $b.md thành ban-cuoi.md · mã $(ma "$VIEC/ban-cuoi.md"). Chụp hai khổ từ bản này vào anh/, ghi mã này vào anh/nguon.txt, rồi chạy cham … 6."
+}
+
 # ---------- Trước khi trình Minh ----------
 
 buoc_kiem() {
@@ -733,4 +743,4 @@ buoc_kiem() {
   done
 }
 
-case "$BUOC" in doi-chieu) buoc_doi_chieu ;; *) "buoc_$BUOC" ;; esac
+case "$BUOC" in doi-chieu) buoc_doi_chieu ;; lap-cuoi) buoc_lap_cuoi ;; *) "buoc_$BUOC" ;; esac
