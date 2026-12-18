@@ -29,7 +29,7 @@ Viết theo `quy-trinh/bep-truong.md` phần A và mục C6 của `tieu-chuan/ng
 - [ ] 
 
 ## 8. Tiêu chuẩn và tri thức áp dụng
-- `tri-thuc/<loại việc>.md`: căn cứ chấm lớp 3 · Chuyên môn
-- `tieu-chuan/logic.md`: căn cứ chấm lớp 2 · Logic
+*Tám lớp chấm luôn dùng căn cứ ở phần B của `quy-trinh/ra-de-va-cham-cheo.md`. Ở đây chỉ ghi file tri thức của loại việc, tài liệu gốc liên quan, và mục cụ thể trong tiêu chuẩn nếu cần.*
+- `tri-thuc/<loại việc>.md`
 - `tieu-chuan/ngon-ngu.md`: phần A, B và mục <C?>
 - `tieu-chuan/ui-ux.md`: phần A, B và mục <C?> (nếu có hình thức trình bày)

@@ -34,12 +34,14 @@ Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, d�
 | `CLAUDE.md`, `GEMINI.md` | Trỏ về `AGENTS.md` cho Claude Code và Gemini CLI |
 | `tieu-chuan/ui-ux.md` | Tiêu chuẩn UI/UX: bố cục, màu, bảng, biểu đồ, sơ đồ |
 | `tieu-chuan/logic.md` | Tiêu chuẩn logic: tám câu kiểm lập luận, căn cứ chấm lớp Logic |
+| `tieu-chuan/nhat-quan.md` | Tiêu chuẩn nhất quán: tên gọi, quyết định đã chốt, căn cứ chấm lớp Nhất quán |
+| `tieu-chuan/an-toan.md` | Tiêu chuẩn an toàn: dữ liệu, quyền, bước khó đảo ngược, căn cứ chấm lớp An toàn |
 | `tieu-chuan/ngon-ngu.md` | Tiêu chuẩn ngôn ngữ: câu chữ, văn phong, chữ trên giao diện, đề bài cho AI |
-| `quy-trinh/ra-de-va-cham-cheo.md` | Quy trình bếp trưởng ra đề, phụ bếp làm, năm lớp chấm mù (Đúng đề, Logic, Chuyên môn, Giao diện, Văn phong), Minh duyệt cuối |
+| `quy-trinh/ra-de-va-cham-cheo.md` | Quy trình bếp trưởng ra đề, phụ bếp làm, 5 tầng, 8 lớp chấm mù, Minh duyệt cuối |
 | `quy-trinh/bep-truong.md` | Luật bếp trưởng: ra đề sắc, chọn phụ bếp, sửa sau mỗi lớp, khi nào hỏi Minh |
 | `quy-trinh/bang-diem-ai.md` | Kết quả từng AI qua mỗi việc, căn cứ để đổi phân vai |
 | `tri-thuc/van-hanh.md` | Tri thức nghề vận hành: bản đồ Hệ điều hành, chuẩn chấm lớp Chuyên môn cho ERP |
-| `mau/de-bai.md`, `mau/phieu-cham.md` | Mẫu đề bài và phiếu chấm |
+| `mau/de-bai.md`, `mau/phieu-cham.md`, `mau/ket-qua.md` | Mẫu đề bài, phiếu chấm, kết quả duyệt |
 | `cong-cu/chay-viec.sh` | Lệnh chạy bước làm và từng lớp chấm mù |
 | `viec/` | Mỗi việc một thư mục: đề, các bản làm, phiếu chấm, bản cuối, kết quả |
 | `.claude/skills/tieu-chuan-ui-ux/` | Skill để Claude Code tự áp dụng tiêu chuẩn UI/UX |
