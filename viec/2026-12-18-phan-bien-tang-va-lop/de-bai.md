@@ -6,12 +6,24 @@
 - **Mục tiêu thật:** MagentX có một cách giao việc cho nhiều AI mà kết quả đủ tốt để dùng thật, trước hết là để làm ra ERP vận hành chất lượng, với Minh chỉ phải duyệt bản cuối.
 - **Thành công trông thế nào:** ở lần trình này, Minh có một bản thử đủ chắc để đem chạy một việc thật. Về sau, việc thật đó đi trọn từ lời thô tới bản trình, và lỗi Minh còn phải chỉ ra không phải lỗi mà một lớp đáng lẽ bắt được.
 - **Minh quyết định ở lần trình này:** cho dùng **bản thử** cho đúng một việc kế tiếp, hay trả lại. Chưa phải duyệt để áp dụng cho mọi việc.
-- **Hết bản thử khi:** một việc thật đi đúng thứ tự từ lớp 0 tới `kiem` bằng AI thật, Minh duyệt kết quả của việc đó, và mọi lỗi cài bị lọt đã được xử lý theo phần E của quy trình. Lúc đó bếp trưởng trình Minh quyết định áp dụng rộng.
+- **Việc kế tiếp phải là:** một tài liệu vận hành thật mà Minh sẽ dùng, ví dụ phạm vi ERP. Chưa phải phần mềm chạy được, vì lệnh `lam` chưa thu được mã.
+- **Hết bản thử khi đủ bốn điều**, lúc đó bếp trưởng mới trình Minh quyết định áp dụng rộng:
+  1. Việc kế tiếp đi đúng thứ tự từ lớp 0 tới `kiem` bằng AI thật.
+  2. Minh duyệt kết quả của việc đó.
+  3. Lớp nào từng để lọt lỗi cài thì đã thử lại với lỗi khác cùng loại và bắt được hết.
+  4. Lỗi Minh chỉ ra mà một lớp đáng lẽ bắt được thì đã sửa đúng nguyên nhân, và lớp đó bắt được lỗi cùng loại khi cài thử.
+
+  Thiếu điều nào thì vẫn là bản thử, và chạy thêm một việc nữa. Lượt gọi Gemini thật không nằm trong bốn điều này: đã có người thay, nên kiểm khi Gemini có lại lượt.
 
 ## 2. Đầu ra
-Các file trong repo, gộp thành một bản để chấm: quy trình, luật ra đề, luật bếp trưởng, ba tiêu chuẩn logic, nhất quán, an toàn, tri thức vận hành, các mẫu, lệnh chạy, `AGENTS.md`.
+Các file trong repo, gộp thành một bản để chấm:
+- Quy trình: `quy-trinh/ra-de-va-cham-cheo.md`, `quy-trinh/ra-de.md`, `quy-trinh/bep-truong.md`, `quy-trinh/bang-diem-ai.md`
+- Tiêu chuẩn và tri thức: `tieu-chuan/logic.md`, `tieu-chuan/nhat-quan.md`, `tieu-chuan/an-toan.md`, `tri-thuc/van-hanh.md`
+- Mẫu: `mau/ke-hoach.md`, `mau/de-bai.md`, `mau/ban-giao.md`, `mau/phieu-cham.md`, `mau/tong-hop.md`, `mau/ket-qua.md`
+- Lệnh: `cong-cu/chay-viec.sh`, `cong-cu/thu-chay-viec.sh`, `cong-cu/gop-file.sh`
+- Luật căn bản: `AGENTS.md`
 
-**Tài khoản tác vụ nằm trong việc này tới mức:** mỗi phụ bếp (Claude Code, Codex CLI, Gemini CLI) được gọi bằng lệnh, có phân vai theo lớp, có cách thay khi một AI hết lượt. Bằng chứng ở lần này: Claude Code và Codex CLI có lượt gọi thật; Gemini đang hết lượt nên chỉ kiểm cách gọi và cách thay người bằng AI giả, lượt gọi thật làm ở việc kế tiếp khi Gemini có lại (sau 21/12/2026). **Không gồm:** mở thêm tài khoản hay gói trả phí, vì cần Minh quyết chi và chưa có số liệu cho thấy thiếu năng lực nào. Việc sau: khi bảng điểm đủ 5 việc, bếp trưởng đề xuất thêm hay bớt tài khoản kèm số liệu.
+**Tài khoản tác vụ nằm trong việc này tới mức:** mỗi phụ bếp (Claude Code, Codex CLI, Gemini CLI) được gọi bằng lệnh, có phân vai theo lớp, có cách thay khi một AI hết lượt. Bằng chứng ở lần này: Claude Code và Codex CLI có lượt gọi thật; Gemini đang hết lượt nên chỉ kiểm cách gọi và cách thay người bằng AI giả, lượt gọi thật làm khi Gemini có lại (sau 21/12/2026). **Không gồm:** mở thêm tài khoản hay gói trả phí, vì cần Minh quyết chi và chưa có số liệu cho thấy thiếu năng lực nào. Việc sau: khi bảng điểm đủ 5 việc, bếp trưởng đề xuất thêm hay bớt tài khoản kèm số liệu.
 
 ## 3. Người dùng đầu ra
 Bếp trưởng và phụ bếp đọc để làm đúng. Minh (CEO, không chuyên kỹ thuật, nghĩ bằng hình) đọc phần đầu của quy trình để hiểu và duyệt.
@@ -46,6 +58,7 @@ Cách đặt đề khác đã xét: mỗi lượt hai hãng chấm gộp mọi t
 - Không đụng hệ SuperThinking cũ trên máy Mac, vì dự án làm lại từ đầu.
 
 ## 7. Tiêu chí nghiệm thu
+- [ ] Bản gộp có đủ 18 file liệt kê ở mục 2
 - [ ] Bếp trưởng có luật riêng: chọn phụ bếp, sửa, khi nào hỏi Minh, cách học
 - [ ] Có luật ra đề đi từ lời thô tới mục tiêu thật, nâng đề, hoạch định, và thử đề trước khi giao
 - [ ] Tập trung một loại việc trước: vận hành, có file tri thức nghề làm căn cứ chấm
@@ -54,15 +67,15 @@ Cách đặt đề khác đã xét: mỗi lượt hai hãng chấm gộp mọi t
 - [ ] Mỗi lớp được chấm qua ít nhất 3 lượt, giữa các lượt có sửa và kiểm lại lỗi cũ. Chỉ lớp 3 được miễn, khi việc không có file tri thức nghề, và có ghi lý do. Việc này được miễn lớp 3
 - [ ] Mỗi lớp được chấm có hãng khác Claude; Minh chỉ duyệt bản cuối
 - [ ] Lớp 2 có ít nhất ba phiếu của ChatGPT trên ba bản khác nhau, và `tong-hop.md` ghi xử lý giữa các lượt
-- [ ] Lệnh `kiem` từ chối trình khi có một trong ba: lớp chưa đủ 3 lượt, kết quả không thuộc đúng bản cuối, phiếu cuối còn Chặn; và cho qua khi lớp 3 được miễn đúng cách. Bài thử `cong-cu/thu-chay-viec.sh` có ca cho từng điều kiện và một ca được trình, và đều đạt
+- [ ] Lệnh `kiem` từ chối trình khi có một trong ba: lớp chưa đủ 3 lượt, kết quả không thuộc đúng bản cuối, phiếu cuối còn Chặn; và cho qua khi lớp 3 được miễn đúng cách. Bài thử `cong-cu/thu-chay-viec.sh` gọi thẳng `kiem` cho từng điều kiện, mỗi ca chỉ hỏng đúng một điều, kèm một ca được trình. Chạy bài thử in ra “trượt 0”
 - [ ] Thứ tự được lệnh ép: chưa đóng lớp 0 trên đúng đề hiện tại thì không giao làm được, có ca thử
-- [ ] Mỗi phụ bếp có vai mặc định theo lớp và cách thay khi hết lượt
+- [ ] Mỗi phụ bếp có vai mặc định theo lớp và cách thay khi hết lượt. Bài thử có ca gọi Gemini giả đúng cú pháp `gemini -p`, và ca một AI hết lượt giữa chừng thì đổi sang AI khác mà lượt không tăng
 - [ ] Phần trước mục A của quy trình cho thấy đủ: ai làm gì, 5 tầng, 8 lớp, lặp mấy lượt, Minh duyệt lúc nào
 - [ ] Quy trình ghi chi phí ước tính cho một việc
 
 Hai tiêu chí bếp trưởng kiểm lúc trình, vì chỉ có kết quả khi việc xong:
 - [ ] Việc này qua được lệnh `kiem` bằng lượt gọi thật tới Claude Code và Codex CLI, phiếu lưu ở `cham/`
-- [ ] Có ít nhất một lượt kiểm người chấm bằng bản có lỗi cài. `loi-cai.md` ghi từng lỗi cài, lớp phụ trách, phiếu, bắt được hay lọt. Lỗi cài bị lọt thì ghi cách xử lý (đổi người, rõ thêm căn cứ) và thử lại một lần; vẫn lọt thì báo Minh trong lúc trình
+- [ ] Có ít nhất một lượt kiểm người chấm bằng bản có lỗi cài. `loi-cai.md` ghi từng lỗi cài, lớp phụ trách, phiếu, bắt được hay lọt. Để trình bản thử: có lỗi cài bị lọt thì sửa (đổi người, rõ thêm căn cứ) và thử lại; sau lần thử lại mà lớp đó vẫn để lọt lỗi cài mức Chặn thì chưa được trình
 
 Giới hạn của bằng chứng: bản thiết kế có trước khi lớp 0 chạy, nên việc này không chứng minh được một việc đi đúng thứ tự từ đầu bằng AI thật. Vì vậy Minh chỉ duyệt bản thử, theo mục 1.
 

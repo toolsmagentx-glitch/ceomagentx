@@ -125,7 +125,7 @@ Một phụ bếp chấm "không có lỗi" có thể vì bản tốt, hoặc v�
 
 - Ở 5 việc đầu tiên, và sau đó cứ 3 việc một lần, bếp trưởng chọn một lớp, **cài sẵn 1 đến 2 lỗi đã biết** đúng loại của lớp vào một bản sao, và chạy thêm **một lượt chấm riêng** trên bản sao đó. Lượt chấm chính vẫn chấm bản sạch. *Vì chấm bản có lỗi cài thay bản sạch có thể kéo người chấm lệch trọng tâm.*
 - Bản có lỗi cài lưu thành `ban-gop-<số>.cai-loi.md`, danh sách lỗi ghi trong `loi-cai.md`. Lệnh gửi bản này dưới tên thường, nên phụ bếp không biết có lỗi cài. Phiếu cất riêng, không tính cho việc đóng lớp. Đây là phép đo từng người chấm, nên không cần hai hãng kể cả ở lớp Logic. Bếp trưởng đếm số lỗi cài bị bắt, ghi vào bảng điểm.
-- Phụ bếp để lọt lỗi cài 2 lần ở cùng một lớp thì đổi phụ bếp cho lớp đó.
+- Lỗi cài bị lọt: tìm nguyên nhân (người chấm, hay căn cứ chưa rõ), sửa, rồi thử lại với lỗi khác cùng loại. Phụ bếp để lọt 2 lần ở cùng một lớp thì đổi phụ bếp cho lớp đó.
 
 ## F. Chạy bằng lệnh
 
@@ -1272,9 +1272,10 @@ R=cong-cu/chay-viec.sh
 # AI giả. CHAN=1: phiếu còn Chặn. HONG="tên": AI đó lỗi. KHUNG=sai: phiếu thiếu bảng. DC="Chấm lại": kết luận đối chiếu.
 cat > "$T/bin/gia" <<'G'
 #!/usr/bin/env bash
-ten="$(basename "$0")"; ra=/dev/stdout; de=""
-while [ $# -gt 0 ]; do case "$1" in -o) ra="$2"; shift ;; *) de="$1" ;; esac; shift; done
+ten="$(basename "$0")"; ra=/dev/stdout; de=""; cp=0
+while [ $# -gt 0 ]; do case "$1" in -p) cp=1 ;; -o) ra="$2"; shift ;; *) de="$1" ;; esac; shift; done
 printf '%s' "$de" > "$GHI/$ten-$$.de"
+[ "$ten" = codex ] || [ "$cp" = 1 ] || exit 1   # claude và gemini phải được gọi bằng -p
 case " ${HONG:-} " in *" $ten "*) exit 1 ;; esac
 if [ -n "${DOI:-}" ]; then echo "đổi giữa chừng" >> "$DOI"; fi
 if printf '%s' "$de" | grep -q 'đối chiếu hai phiên bản'; then
@@ -1365,6 +1366,10 @@ dung "chưa gọi AI nào" test -z "$(ls "$GHI")"
 for i in 1 2 3; do duoc "lớp 6, 7 lượt $i" cham 6; ghi 6 "$i"; ghi 7 "$i"; done
 dong 6 ban-cuoi; tu_choi "trình khi lớp 7 chưa đóng" "lớp 7 chưa đóng" "$R" kiem "$V"
 dong 7 ban-cuoi; duoc "ca đủ điều kiện được trình" "$R" kiem "$V"
+P="$V/cham/lop-5/luot-3-ban-gop-5-boi-codex.md"; cp "$P" "$T/phieu"
+sed 's/| Nên sửa | a/| Chặn | a/' "$T/phieu" > "$P"; tu_choi "trình khi phiếu cuối của đúng một lớp còn Chặn" "lớp 5 chưa đóng" "$R" kiem "$V"
+cp "$T/phieu" "$P"; mv "$V/cham/lop-5/luot-1.can" "$T/can"; tu_choi "trình khi đúng một lớp thiếu lượt" "lớp 5 chưa đóng" "$R" kiem "$V"
+mv "$T/can" "$V/cham/lop-5/luot-1.can"; duoc "trả lại như cũ thì trình được" "$R" kiem "$V"
 echo "đổi chữ" >> "$V/ban-cuoi.md"
 tu_choi "trình khi bản cuối đã đổi" "chưa đủ điều kiện" "$R" kiem "$V"
 duoc "đối chiếu cho giữ" "$R" doi-chieu "$V" ban-cuoi; duoc "trình sau đối chiếu" "$R" kiem "$V"

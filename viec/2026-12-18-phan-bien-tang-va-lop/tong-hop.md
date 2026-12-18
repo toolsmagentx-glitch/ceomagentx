@@ -114,3 +114,14 @@ Thứ tự chấm bù: lớp 0 và lớp 2 chạy xen kẽ, lớp 1 chạy khi l
 | Lỗi cài bắt được 0 vẫn đạt; tiền nghiệm viện nhầm `kiem` | Nên sửa | Đã sửa | Đúng. Ghi từng lỗi, xử lý khi lọt, thử lại | 1 |
 | Thiếu phép kiểm ba phiếu của Mun ở lớp 2; chưa giải thích ba lượt | Nên sửa | Đã sửa | Đúng | 1 |
 | Không rõ phải chứng minh Gemini tới mức nào | Nên sửa | Đã sửa | Cách gọi và thay người thử bằng AI giả, lượt thật ở việc kế tiếp | 1 |
+
+## Lớp 0 · Đề · lượt 4
+
+**Bản được chấm:** de-bai · mã 20dbb853 · **Phiếu:** `luot-4-de-bai-boi-codex.md`
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Điều kiện hết bản thử chưa đòi kết quả bắt lỗi | Chặn | Đã sửa | Đúng. Bốn điều kiện ở mục 1; để trình bản thử thì lớp thử lại không được lọt lỗi cài mức Chặn | 1 |
+| Việc kế tiếp chưa có điều kiện chọn; Gemini có giữ trạng thái bản thử không | Nên sửa | Đã sửa | Tài liệu vận hành thật, chưa phải phần mềm. Gemini là phép kiểm bổ sung | 1 |
+| Bài thử chưa gọi thẳng `kiem` cho từng điều kiện | Nên sửa | Đã sửa | Thêm ca thiếu lượt và ca còn Chặn, mỗi ca hỏng đúng một điều | 1, 2 |
+| Danh sách đầu ra chung chung; bằng chứng Gemini giả không có ở mục 7 | Nên sửa | Đã sửa | Liệt kê 18 file; AI giả từ chối khi không được gọi bằng `-p` | 1 |
