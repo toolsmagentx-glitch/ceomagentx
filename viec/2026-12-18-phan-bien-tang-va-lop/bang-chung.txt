@@ -8,7 +8,13 @@ cham/lop-2/luot-6-ban-gop-2-boi-codex.md
 cham/lop-2/luot-7-ban-gop-2-boi-codex.md
 cham/lop-2/luot-8-ban-gop-2-boi-codex.md
 cham/lop-2/luot-9-ban-gop-2-boi-codex.md
+cham/lop-2/luot-10-ban-gop-2-boi-codex.md
+cham/lop-2/luot-11-ban-gop-2-boi-codex.md
+cham/lop-2/luot-12-ban-gop-2-boi-codex.md
 ket-qua-bai-thu.txt
 viec-sau.md
 so-chay.txt
 de-tho.md
+repo:cong-cu/chay-viec.sh
+repo:cong-cu/gop-file.sh
+repo:cong-cu/thu-chay-viec.sh

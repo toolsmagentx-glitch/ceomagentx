@@ -4,7 +4,7 @@
 
 # Quy trình ra đề và chấm chéo · MagentX
 
-**Phiên bản 5.9 · Cập nhật gần nhất: 18/12/2026 · Trạng thái: bản thử, theo phần H**
+**Phiên bản 5.10 · Cập nhật gần nhất: 18/12/2026 · Trạng thái: bản thử, theo phần H**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
@@ -55,7 +55,7 @@ Bản đóng lớp luôn là bản vừa được chấm. Trước khi mở lớ
 | **1 · Đề** | Qua cổng dữ liệu, ra đề theo tám bước của `quy-trinh/ra-de.md`, cho một hãng khác phản biện đề (lớp 0), sửa đề | Bếp trưởng, phụ bếp | `de-tho.md` lời gốc của Minh, `de-bai.md`, `ke-hoach.md` khi việc lớn |
 | **2 · Làm** | Phụ bếp được chọn theo `quy-trinh/bep-truong.md` phần B làm cùng một đề, không thấy bản của nhau | Phụ bếp | `ban-lam/ban-a.md`, `ban-b.md`… ; `danh-tinh.txt` |
 | **3 · Nội dung** | Lớp 1 đến 5, mỗi lớp ít nhất 3 lượt. Lượt 1 của lớp 1 chấm chéo các bản làm, rồi bếp trưởng gộp thành một | Phụ bếp chấm, bếp trưởng sửa | `cham/lop-<số>/luot-<số>-…`, `ban-gop-1.md` … `ban-gop-5.md`, `tong-hop.md` theo `mau/tong-hop.md` |
-| **4 · Hình thức** | Lớp 6 và 7 chấm song song, mỗi lớp ít nhất 3 lượt, trên bản hiển thị thật | Phụ bếp chấm, bếp trưởng sửa | `anh/` ảnh chụp, `ban-cuoi.md` |
+| **4 · Hình thức** | Lớp 6 và 7 chấm song song, mỗi lớp ít nhất 3 lượt, trên bản hiển thị thật | Phụ bếp chấm, bếp trưởng sửa | `ban-cuoi.md`, chép từ bản Nội dung khi mở lượt 1; `anh/` ảnh chụp từ bản này |
 | **5 · Duyệt và học** | Lệnh `kiem` xác nhận bản cuối qua đủ các lớp, rồi Minh duyệt. Lỗi Minh thấy được tìm nguyên nhân trước, rồi sửa đúng chỗ gây ra | Minh, bếp trưởng | `ket-qua.md` theo `mau/ket-qua.md`, bảng điểm |
 
 **Cổng dữ liệu**, trước lần gọi AI đầu tiên: bếp trưởng kiểm đề thô, dữ liệu và tệp đính kèm theo `tieu-chuan/an-toan.md` phần A. Dữ liệu thật nhạy cảm thay bằng dữ liệu giả hoặc đã che. Trong `de-tho.md`, chỗ che ghi `[đã che: loại dữ liệu]`, phần còn lại giữ nguyên văn; bản chưa che không nằm trong repo. Thứ phát sinh sau đó và cũng được gửi cho AI (`tong-hop.md`, phiếu chấm, ảnh trong `anh/`) qua cùng cổng này trước mỗi lượt. *Vì lớp 5 kiểm sản phẩm, còn dữ liệu đã gửi cho AI thì không lấy lại được.*
@@ -64,12 +64,12 @@ Bản đóng lớp luôn là bản vừa được chấm. Trước khi mở lớ
 
 ## B. Tám lớp chấm
 
-Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức Gợi ý để lớp sau xử lý. **Mọi lớp luôn chạy**, kể cả việc nhỏ, trừ một trường hợp: lớp 3 được bỏ khi việc không thuộc nghề nào có file tri thức. Khi đó bếp trưởng ghi dòng `- Lớp 3 · không áp dụng · <lý do>` vào `tong-hop.md`, và Minh thấy dòng này khi duyệt. Việc chỉ có một bản làm thì chép bản đó thành `ban-gop-1.md`, lớp 1 chấm bản này theo tiêu chí nghiệm thu. Bản có sẵn từ trước, không qua bước `lam`, thì ghi dòng `- Lớp 1 · chấm bù · <nguồn>` vào `tong-hop.md`; việc đó không được tính là chạy đúng thứ tự (phần H), và sổ chạy ghi “chấm bù”. Dòng này thay cho dòng “gộp từ” nêu dưới; mã bản gộp đầu tiên vẫn ghi. Lập `ban-gop-1.md` từ một hay nhiều bản làm đều ghi vào `tong-hop.md` hai dòng: `- Lớp 1 · gộp từ · <ban-a> · mã <mã bản làm trong sổ của lần làm hiện tại>` và mã của bản gộp đầu tiên, theo `mau/tong-hop.md`. Chép nguyên một bản thì hai mã phải trùng nhau. Lệnh từ chối lớp 1 khi bản gộp không rõ nguồn. Tiêu chí nào cần phiếu hay hồ sơ nằm trong thư mục việc để kiểm thì liệt kê các file đó ở `bang-chung.txt`, lệnh gửi kèm cho lớp 1.
+Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức Gợi ý để lớp sau xử lý. **Mọi lớp luôn chạy**, kể cả việc nhỏ, trừ một trường hợp: lớp 3 được bỏ khi việc không thuộc nghề nào có file tri thức. Khi đó bếp trưởng ghi dòng `- Lớp 3 · không áp dụng · <lý do>` vào `tong-hop.md`, và Minh thấy dòng này khi duyệt. Việc chỉ có một bản làm thì chép bản đó thành `ban-gop-1.md`, lớp 1 chấm bản này theo tiêu chí nghiệm thu. Bản có sẵn từ trước, không qua bước `lam`, thì ghi dòng `- Lớp 1 · chấm bù · <nguồn>` vào `tong-hop.md`; việc đó không được tính là chạy đúng thứ tự (phần H), và sổ chạy ghi “chấm bù”. Dòng này thay cho dòng “gộp từ” nêu dưới; mã bản gộp đầu tiên vẫn ghi. Lập `ban-gop-1.md` từ một hay nhiều bản làm đều ghi vào `tong-hop.md` hai dòng: `- Lớp 1 · gộp từ · <ban-a> · mã <mã bản làm trong sổ của lần làm hiện tại>` và mã của bản gộp đầu tiên, theo `mau/tong-hop.md`. Chép nguyên một bản thì hai mã phải trùng nhau. Lệnh từ chối lớp 1 khi bản gộp không rõ nguồn. Tiêu chí nào cần phiếu hay hồ sơ nằm trong thư mục việc để kiểm thì liệt kê các file đó ở `bang-chung.txt`, file trong repo ghi `repo:<đường dẫn>`, lệnh gửi kèm cho lớp 1.
 
 | Lớp | Câu hỏi | Căn cứ chấm | Phụ bếp chấm mặc định | Lỗi Chặn điển hình |
 |---|---|---|---|---|
 | **0 · Đề** | Đề có đúng việc Minh cần, đủ để làm mà không phải đoán không? | `de-tho.md` (lời gốc của Minh), `quy-trinh/ra-de.md`, nhất là năm câu ở phần B, `mau/de-bai.md` | ChatGPT | Đề hỏi sai việc, thiếu dữ kiện quyết định, tiêu chí nghiệm thu không kiểm được |
-| **1 · Đúng đề** | Bản làm có đúng đề và đủ đầu ra không? | Mục 7 của `de-bai.md` | Lượt 1: Claude và ChatGPT chấm chéo các bản làm. Từ lượt 2: ChatGPT chấm `ban-gop-1.md` | Sai đề, thiếu đầu ra, bịa số liệu, giả định không ghi là giả định |
+| **1 · Đúng đề** | Bản làm có đúng đề và đủ đầu ra không? | Mục 7 của `de-bai.md` | Nhiều bản làm: lượt 1 Claude và ChatGPT chấm chéo, từ lượt 2 ChatGPT chấm `ban-gop-1.md`. Một bản làm: Claude và ChatGPT chấm `ban-gop-1.md` từ lượt 1 | Sai đề, thiếu đầu ra, bịa số liệu, giả định không ghi là giả định |
 | **2 · Logic** | Lập luận có đứng vững trước người phản biện giỏi nhất không? | `tieu-chuan/logic.md` | Claude và ChatGPT. Luôn ít nhất hai hãng | Kết luận không căn cứ, tự mâu thuẫn, thứ tự sai phụ thuộc |
 | **3 · Chuyên môn** | Chuyên gia của nghề này có chấp nhận không? | File tri thức của loại việc, ví dụ `tri-thuc/van-hanh.md` | ChatGPT | Trái chuẩn nghề, bỏ sót phần nghề nào cũng cần |
 | **4 · Nhất quán** | Có khớp tên gọi, số liệu, quyết định đã chốt của cả hệ thống không? | `tieu-chuan/nhat-quan.md`, tài liệu gốc ghi ở mục 8 của đề | ChatGPT | Đi ngược quyết định đã chốt mà không nói, một thứ hai tên |
@@ -91,7 +91,7 @@ Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức G
 
 ## C. Bảy luật giữ cho bản cuối thật sự qua đủ các lớp
 
-1. **Mỗi phiếu gắn đúng phiên bản của bản và của đề.** Lệnh chụp lại bản và đề trước khi gửi, rồi ghi mã `<mã bản>-<mã đề>` vào đầu phiếu. Mã đề gồm cả nội dung các file nguồn nêu ở mục 8 của đề, `AGENTS.md`, mọi file trong `tieu-chuan/`, quy trình này và mẫu phiếu chấm, nên SOP, tài liệu gốc, tiêu chuẩn hay luật chấm đổi thì mã cũng đổi. Người chấm cùng lượt đọc nguồn từ một bản chụp chung. Lớp 0 dùng mã của `de-bai.md` và mã các căn cứ của nó: lời gốc của Minh, `quy-trinh/ra-de.md`, `mau/de-bai.md`. Nguyên tắc chung cho mọi lớp: căn cứ đổi thì kết quả cũ phải được xét lại. Riêng bộ bằng chứng kèm lớp 1 (`bang-chung.txt`) không nằm trong mã, vì hồ sơ việc đổi sau mỗi lượt; lệnh chụp bộ này khi mở lượt, người bù phiếu nhận đúng bộ đó, và mã của bộ ghi trong sổ chạy. Bằng chứng đã dùng để kết luận một tiêu chí Đạt mà sau đó bị sửa hoặc rút, ví dụ kết quả bài thử chạy trên bản lệnh cũ, thì chấm lại lớp 1; thêm ghi chép vào `tong-hop.md` thì không. Mã lớp 0 không gồm quy trình này và mẫu phiếu, vì câu hỏi của lớp 0 là đề có đúng lời Minh không, và luật chấm đổi không làm câu trả lời đó sai. Lớp 6 thêm mã của ảnh chụp. Bản hoặc đề đổi thì phiếu cũ không còn tính cho bản mới.
+1. **Mỗi phiếu gắn đúng phiên bản của bản và của đề.** Lệnh chụp lại bản và đề trước khi gửi, rồi ghi mã `<mã bản>-<mã đề>` vào đầu phiếu. Mã đề gồm cả nội dung các file nguồn nêu ở mục 8 của đề, `AGENTS.md`, mọi file trong `tieu-chuan/`, quy trình này và mẫu phiếu chấm, nên SOP, tài liệu gốc, tiêu chuẩn hay luật chấm đổi thì mã cũng đổi. Người chấm cùng lượt đọc nguồn từ một bản chụp chung. Lớp 0 dùng mã của `de-bai.md` và mã các căn cứ của nó: lời gốc của Minh, `quy-trinh/ra-de.md`, `mau/de-bai.md`. Nguyên tắc chung cho mọi lớp: căn cứ đổi thì kết quả cũ phải được xét lại. Lớp 1 thêm mã của bằng chứng cố định trong `bang-chung.txt`, ví dụ kết quả bài thử và file lệnh: sửa lệnh hay thay kết quả thử thì kết quả lớp 1 hết dùng được cho tới khi chấm lại. `tong-hop.md`, `so-chay.txt` và phiếu trong `cham/` được gửi kèm nhưng không vào mã, vì chúng đổi sau mỗi lượt. Người bù phiếu nhận đúng bộ đã chụp khi mở lượt. Lớp 6 thêm mã của ảnh chụp. Một chỗ lệnh chưa tự nhận ra: dòng lớp 0 ở phần B hay luật chấm ở phần D đổi sau khi lớp 0 đóng; khi đó bếp trưởng tự chạy thêm một lượt lớp 0.
 2. **Bản hoặc đề đổi thì mọi lớp đã đóng phải có kết quả cho phiên bản mới.** Có hai cách: chấm lại trên bản mới (`BAN=<tên bản>`), hoặc phiếu đối chiếu (lệnh `doi-chieu`). Khi đối chiếu, một hãng khác Claude đọc phần khác nhau giữa hai phiên bản và kết luận từng lớp là **Giữ** hay **Chấm lại**. Người đối chiếu ghi số dòng của bảng dưới mà phần đổi gặp phải; lớp mà bảng bắt chấm lại thì lệnh tự đổi thành Chấm lại, dù người đối chiếu ghi Giữ. Lớp 0 không đối chiếu: bất cứ thứ gì trong mã lớp 0 ở luật 1 đổi (đề, lời gốc, luật ra đề, mẫu đề) thì chạy thêm lượt lớp 0 và đóng lại. Bếp trưởng không tự khai là được giữ. Mỗi lớp chỉ đối chiếu từ lần chấm sạch gần nhất của nó. Đã có kết luận Chấm lại thì lớp đó không đối chiếu được nữa, kể cả khi bản đổi thêm, cho tới khi có phiếu chấm lại hết Chặn. Bản nào bị chấm lại mà còn Chặn thì kết quả cũ của nó cũng hết dùng được. Lớp 6 luôn chụp ảnh mới và chấm lại. *Vì người vừa sửa là người dễ tin nhất rằng sửa của mình vô hại.*
 
    | Sửa gì | Lớp phải chấm lại |
@@ -108,7 +108,7 @@ Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức G
 4. **Chấm trái nhau thì theo căn cứ, không theo số đông.** Bếp trưởng ghi lý do chọn vào `tong-hop.md`.
 5. **Còn lỗi Chặn sau lượt 3** thì ghi vào `tong-hop.md` cách đổi (sửa bản, đổi người chấm, hay bổ sung căn cứ) rồi chạy lượt 4, 5. Đổi người hay đổi căn cứ mà bản không đổi thì ghi dòng `- Lớp <số> · mở lượt <số> · <đã đổi gì>` để lệnh cho chạy. **Còn Chặn 5 lượt liền thì phải thu hẹp phạm vi:** tách phần kẹt thành việc sau, ghi vào `viec-sau.md` của việc đó, rồi ghi dòng `- Lớp <số> · thu hẹp · lượt <số> · <phần đã tách>`. Phần tách ra mà đề có nêu thì sửa đề theo luật 7. Chỉ dòng thu hẹp hoặc một lượt sạch mới đếm lại từ đầu. Minh thấy `viec-sau.md` khi duyệt. Chỉ hỏi Minh khi đó là quyết định kinh doanh, dữ kiện chỉ Minh biết, hoặc bước khó đảo ngược.
 6. **Minh duyệt đúng bản mà mọi lớp còn giá trị trên đó.** Trước khi trình, chạy lệnh `kiem`: lệnh đối chiếu từng lớp với mã của `ban-cuoi.md` và in ra lớp được bỏ, lớp được giữ kết quả để Minh thấy. `ket-qua.md` ghi mã của bản được duyệt. Sửa sau khi duyệt thì chấm lại lớp bị ảnh hưởng theo luật 2 trước khi dùng.
-7. **Phần mới thêm giữa lớp thì tính lượt lại từ đầu cho phần đó**, dù do Minh nói thêm, do đề đổi hay do bếp trưởng thêm khi sửa lỗi. Phần mới là một luật, một mục hay một kết luận chưa từng có trong bản; sửa đúng chỗ phiếu nêu thì không tính. Bếp trưởng ghi `- Lớp <số> · tính lượt từ <số> · <phần mới>`, lệnh đòi đủ 3 lượt kể từ lượt đó. Minh nói thêm thì ghi lời mới vào `de-tho.md`, sửa đề, chạy thêm lượt lớp 0 và đóng lại, rồi theo luật 2. Lời mới là một đầu ra khác thì tách thành việc riêng.
+7. **Phần mới thêm giữa lớp thì tính lượt lại từ đầu cho phần đó**, dù do Minh nói thêm, do đề đổi hay do bếp trưởng thêm khi sửa lỗi. Phần mới là một luật, một mục hay một kết luận chưa từng có trong bản; sửa đúng chỗ phiếu nêu, kể cả bằng một luật mới để lấp khoảng trống phiếu chỉ ra, thì không tính, vì người nêu kiểm chỗ đó ở lượt sau. Bếp trưởng ghi `- Lớp <số> · tính lượt từ <số> · <phần mới>`, lệnh đòi đủ 3 lượt kể từ lượt đó. Minh nói thêm thì ghi lời mới vào `de-tho.md`, sửa đề, chạy thêm lượt lớp 0 và đóng lại, rồi theo luật 2. Lời mới là một đầu ra khác thì tách thành việc riêng.
 
 ## D. Luật chấm
 
@@ -140,7 +140,7 @@ cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 0      # lớp 0, phản b
 cong-cu/chay-viec.sh lam  viec/2026-12-18-pham-vi-erp        # tầng 2, mặc định claude và codex
 cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 1      # lớp 1; chạy lại lệnh này cho lượt sau
 cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 2      # lớp 2, lượt 1 chấm ban-gop-1.md, lượt sau chấm ban-gop-2.md
-cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 6      # lớp 6 và 7 cùng lượt, lượt 1 chấm ban-gop-5.md, lượt sau chấm ban-cuoi.md
+cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 6      # lớp 6 và 7 cùng lượt, chấm ban-cuoi.md; lượt 1 lệnh tự chép từ ban-gop-5.md
 BAN=ban-cuoi cong-cu/chay-viec.sh cham viec/... 3            # chấm lại lớp 3 trên bản đã sửa (luật C2)
 BAN=ban-gop-2.cai-loi cong-cu/chay-viec.sh cham viec/... 3   # lượt chấm riêng trên bản có lỗi cài
 AI_LOP_6="claude codex" cong-cu/chay-viec.sh cham viec/... 6 # đổi phụ bếp riêng lớp 6, lớp 7 giữ mặc định
@@ -187,6 +187,7 @@ Bếp trưởng lập bảng bốn điều, ChatGPT đối chiếu từng bằng
 
 ## Nhật ký
 
+- 18/12/2026 · 5.10 · Theo lượt 7 lớp Đúng đề và lượt 11, 12 lớp Logic: bằng chứng cố định của lớp 1 nằm trong mã; `ban-cuoi.md` lập ngay khi mở lớp 6, 7; phân rõ nhánh một bản làm và nhiều bản làm; C7 nói rõ luật vá theo phiếu không tính lại lượt.
 - 18/12/2026 · 5.9 · Theo lượt 6 lớp Đúng đề và lượt 10 lớp Logic: điều 4 phần H tính mọi lỗi Minh chỉ ra; luật chấm và mẫu phiếu nằm trong mã; bộ bằng chứng chụp theo lượt; cách xử lý khi thiếu hãng chấm; ghi rõ mã lệnh chưa được soi riêng.
 - 18/12/2026 · 5.8 · Theo lượt 9 lớp Logic: luật ra đề và mẫu đề nằm trong mã lớp 0, bỏ ngoại lệ ở bản 5.7; bản gộp phải ghi nguồn; phần F nói rõ giới hạn khi máy bị ngắt.
 - 18/12/2026 · 5.7 · Theo lượt 5 lớp Đúng đề và lượt 8 lớp Logic: bỏ câu định mức Chặn riêng cho lệnh chạy; miễn lớp 3 chỉ xét dòng Tri thức nghề; làm lại thì phải lập lại bản gộp; sổ chạy ghi rõ chấm bù; lệnh chạy được khi máy đặt ngôn ngữ C.
@@ -331,7 +332,7 @@ Chọn người chấm:
 - Lỗi người chấm báo "đóng sai" ở lượt sau: không được bỏ lần nữa. Sửa, hoặc ghi căn cứ mới.
 - Hai phiếu chấm trái nhau: chọn theo căn cứ, ghi lý do. Không chọn theo số đông.
 - Lớp 1 đi theo thứ tự riêng. **Một bản làm:** chép thành `ban-gop-1.md`, ghi nguồn, rồi lượt 1 chấm bản này. **Nhiều bản làm:** lượt 1 chấm chéo, gộp ngay sau đó thành `ban-gop-1.md`, từ lượt 2 chấm bản gộp; trước lượt 2, mở từng bản làm theo mã trong sổ và so khung cùng các phần đã ghép, để không gộp nhầm bản lưu cũ. Khi gộp được lấy ý từ nhiều bản: chọn bản tốt nhất làm khung, ghép điểm đáng giữ của bản khác. Ghi vào `tong-hop.md` khung lấy từ bản nào, mã nào, ghép gì từ bản khác, và mã của bản gộp vừa lập. Từ lớp 2, chỉ sửa đúng chỗ phiếu chấm nêu, không thêm ý mới. Buộc phải thêm thì theo luật C7 của quy trình. *Vì ý mới thêm sau khi lớp nội dung đã soi xong sẽ không ai kiểm.*
-- Từ lớp 2, lượt 1 của mỗi lớp chấm bản gộp mới nhất của các lớp trước, thường là `ban-gop-<N-1>.md`. Lớp 3 được miễn thì không tạo bản nào, nên lớp 4 nhận `ban-gop-2.md`. Bếp trưởng sửa thành `ban-gop-<N>.md`, từ lượt 2 chấm và sửa tại chỗ trên file này. Đầu ra là chính các file trong repo thì sửa file gốc rồi tạo lại bản gộp bằng `cong-cu/gop-file.sh`. Tầng 4 sửa vào `ban-cuoi.md`.
+- Từ lớp 2, lượt 1 của mỗi lớp chấm bản gộp mới nhất của các lớp trước, thường là `ban-gop-<N-1>.md`. Lớp 3 được miễn thì không tạo bản nào, nên lớp 4 nhận `ban-gop-2.md`. Bếp trưởng sửa thành `ban-gop-<N>.md`, từ lượt 2 chấm và sửa tại chỗ trên file này. Đầu ra là chính các file trong repo thì sửa file gốc rồi tạo lại bản gộp bằng `cong-cu/gop-file.sh`. Tầng 4 làm việc trên `ban-cuoi.md` ngay từ lượt 1: chép từ bản Nội dung đã đóng, chụp ảnh từ bản này, sửa tại chỗ. Không phải sửa gì thì chính bản này đem trình.
 - Mỗi lần sửa ghi lớp bị ảnh hưởng theo luật C2 của quy trình. Lớp đã đóng thì chạy lệnh `doi-chieu`; lớp nào phiếu đối chiếu ghi Chấm lại thì chấm lại bằng `BAN=<tên bản>`.
 - Đóng lớp bằng một dòng trong `tong-hop.md` theo `mau/tong-hop.md`, chỉ khi lượt cuối không còn Chặn, với đúng mã của bản được chấm ở lượt cuối. Muốn sửa thêm thì chạy thêm một lượt.
 - Trước khi trình Minh, chạy `cong-cu/chay-viec.sh kiem viec/<việc>`. Lệnh chưa báo đủ điều kiện thì chưa trình.
@@ -705,6 +706,11 @@ Xếp Chặn trước, rồi Nên sửa, rồi Gợi ý. Không có lỗi Chặn
 # Tổng hợp: <tên việc>
 
 Bếp trưởng ghi sau mỗi lượt chấm. Lệnh chạy đọc các dòng bắt đầu bằng "- Lớp", nên giữ đúng dạng.
+
+Dòng ghi một lần ở đầu việc, khi có:
+
+- Lớp 3 · không áp dụng · <việc không thuộc nghề nào có file tri thức>
+- Lớp 1 · chấm bù · <nguồn của ban-gop-1.md, khi bản có sẵn từ trước bước lam>
 
 ## Lớp <số> · <tên lớp> · lượt <số>
 

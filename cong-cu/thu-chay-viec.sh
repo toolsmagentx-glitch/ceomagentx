@@ -128,7 +128,7 @@ duoc "chấm lại lớp 1" env BAN=ban-gop-2 "$R" cham "$V" 1
 duoc "lớp 4 lượt 1" cham 4; ghi 4 1; cp "$V/ban-gop-2.md" "$V/ban-gop-4.md"
 duoc "lớp 4 lượt 2" cham 4; ghi 4 2; duoc "lớp 4 lượt 3" cham 4; ghi 4 3; dong 4 ban-gop-4
 cp "$V/ban-gop-4.md" "$V/ban-gop-5.md"; qua 5 ban-gop-5
-cp "$V/ban-gop-5.md" "$V/ban-cuoi.md"; export AI_LOP_6="claude codex"
+export AI_LOP_6="claude codex"
 
 echo "4. Lớp 6, 7 và bước kiểm"
 tu_choi "lớp 7 chạy riêng" "cùng lớp 6" cham 7
@@ -144,9 +144,9 @@ dung "mở lại đủ cặp sau khi bị ngắt" test -f "$V/cham/lop-7/luot-1.
 tu_choi "phiếu lớp 6 chỉ trích mẫu ở mục khác" "chưa xong" env SOT=1 AI_LOP_6="codex" "$R" cham "$V" 6
 tu_choi "phiếu lớp 6 chỉ nêu ví dụ trong mục ảnh" "chưa xong" env VIDU=dien-thoai.png AI_LOP_6="codex" "$R" cham "$V" 6
 tu_choi "phiếu lớp 6 báo không mở được một ảnh" "chưa xong" env QUEN=dien-thoai.png AI_LOP_6="codex" "$R" cham "$V" 6
-P7="$V/cham/lop-7/luot-1-ban-gop-5-boi-codex.md"; echo "<!-- dấu -->" >> "$P7"; rm -f "$GHI"/*
+P7="$V/cham/lop-7/luot-1-ban-cuoi-boi-codex.md"; echo "<!-- dấu -->" >> "$P7"; rm -f "$GHI"/*
 duoc "lớp 6 thay Gemini" env AI_LOP_6="claude codex" "$R" cham "$V" 6; ghi 6 1; ghi 7 1
-dung "thay ở lớp 6: phiếu mới đúng lượt 1, lớp 7 giữ phiếu cũ, không gọi Gemini" test -f "$V/cham/lop-6/luot-1-ban-gop-5-boi-claude.md" -a "$(tail -1 "$P7")" = "<!-- dấu -->" -a ! -f "$V/cham/lop-7/luot-2.can" -a -z "$(ls "$GHI" | grep gemini)"
+dung "thay ở lớp 6: phiếu mới đúng lượt 1, lớp 7 giữ phiếu cũ, không gọi Gemini" test -f "$V/cham/lop-6/luot-1-ban-cuoi-boi-claude.md" -a "$(tail -1 "$P7")" = "<!-- dấu -->" -a ! -f "$V/cham/lop-7/luot-2.can" -a -z "$(ls "$GHI" | grep gemini)"
 duoc "lớp 6, 7 lượt 2" cham 6; ghi 6 2; ghi 7 2; duoc "lớp 6, 7 lượt 3" cham 6; ghi 6 3; ghi 7 3
 chup_anh ban-cuoi; duoc "chỉ đổi ảnh: chỉ lớp 6 chạy thêm" cham 6; ghi 6 4
 dung "lớp 7 đã xong thì không chạy thêm" test ! -f "$V/cham/lop-7/luot-4.can"
@@ -193,6 +193,12 @@ tu_choi "chuỗi giống khoá bí mật" "giống khoá bí mật" env BAN=ban-
 moi_viec b; qua 0 de-bai; duoc "một phụ bếp làm" env AI=codex "$R" lam "$V"; cp "$V/ban-lam/ban-a.md" "$V/ban-gop-1.md"
 duoc "một bản làm: lớp 1 chấm ban-gop-1" cham 1
 dung "một bản làm: có người chấm khác người làm" test -f "$V/cham/lop-1/luot-1-ban-gop-1-boi-claude.md"
+moi_viec p; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"; echo "đạt" > "$V/kq.txt"; printf 'kq.txt\ntong-hop.md\nrepo:cong-cu/gop-file.sh\n' > "$V/bang-chung.txt"
+for i in 1 2 3; do duoc "lớp 1 có bằng chứng, lượt $i" cham 1; ghi 1 "$i"; done; echo "- Lớp 1 · đóng · x · mã $(awk 'NR==1{print $2}' "$V/cham/lop-1/luot-3.can")" >> "$V/tong-hop.md"
+duoc "ghi thêm tong-hop không làm lớp 1 mất giá trị" cham 2; ghi 2 1; cp "$V/ban-gop-1.md" "$V/ban-gop-2.md"; duoc "lớp 2 lượt 2" cham 2; ghi 2 2; duoc "lớp 2 lượt 3" cham 2; ghi 2 3; dong 2 ban-gop-2; echo "- Lớp 3 · không áp dụng · x" >> "$V/tong-hop.md"
+cp cong-cu/gop-file.sh "$T/gf"; echo "# đổi" >> cong-cu/gop-file.sh; tu_choi "bằng chứng trong repo đổi, bản giữ nguyên" "lớp 1 chưa đóng" cham 4
+rm -f "$GHI"/*; "$R" doi-chieu "$V" ban-gop-2 >/dev/null 2>&1; dung "bằng chứng đổi thì không đối chiếu được" test -z "$(ls "$GHI")"
+duoc "chấm lại lớp 1 trên bằng chứng mới" env BAN=ban-gop-2 "$R" cham "$V" 1; duoc "mở được lớp 4, nhận ban-gop-2 khi miễn lớp 3" cham 4; dung "lớp 4 chấm ban-gop-2" test -f "$V/cham/lop-4/luot-1-ban-gop-2-boi-codex.md"; cp "$T/gf" cong-cu/gop-file.sh
 moi_viec n; qua 0 de-bai; cp quy-trinh/ra-de.md "$T/rd"; echo "luật mới" >> quy-trinh/ra-de.md; tu_choi "luật ra đề đổi sau khi lớp 0 đóng" "lớp 0 chưa đóng" "$R" lam "$V"; cp "$T/rd" quy-trinh/ra-de.md
 echo x > "$V/ban-tu-do.md"; tu_choi "chấm lại lớp 1 khi chưa có bước làm" "chưa có bản làm nào" env BAN=ban-tu-do "$R" cham "$V" 1
 moi_viec h; qua 0 de-bai; duoc "làm theo đề cũ" "$R" lam "$V"; echo "thêm" >> "$V/de-bai.md"; duoc "lớp 0 trên đề mới" cham 0; ghi 0 4; dong 0 de-bai

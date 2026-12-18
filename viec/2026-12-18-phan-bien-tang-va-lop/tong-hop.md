@@ -442,3 +442,16 @@ Cả hai hãng không còn Chặn. ChatGPT kết luận "Dùng được". Lớp 
 | Claude: mã lớp 0 chưa gồm luật chấm và mẫu phiếu | Nên sửa | Đã ghi ngoại lệ kèm lý do | Theo cách hai trong phiếu | — |
 | Claude: vế kết ở phần F; nhánh chấm bù; hai chỗ còn nói "mã đề" | Gợi ý | Đã sửa | — | — |
 | Claude: sửa một khoảng trống bằng luật mới cũng nên tính lại lượt | Gợi ý | Không sửa | Người nêu khoảng trống sẽ đọc chỗ sửa ở lượt sau, và lớp chỉ đóng khi họ không còn Chặn. Tính lại từ đầu cho mỗi chỗ vá thì không lớp nào đóng được | — |
+
+## Lớp 2 · Logic · lượt 12
+
+**Phiếu:** `luot-12-ban-gop-2-boi-claude.md`, `luot-12-ban-gop-2-boi-codex.md` · **Sau khi sửa:** quy trình 5.10
+
+Claude: không còn Chặn, và ghi lớp đóng được. ChatGPT: 2 Chặn.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Bằng chứng nghiệm thu mất hiệu lực mà kết quả lớp 1 cũ vẫn dùng được (ChatGPT: Chặn, Claude: Nên sửa) | Chặn | Đã sửa bằng lệnh | Đúng. Bằng chứng cố định vào mã lớp 1, gồm cả ba file lệnh, nên sửa lệnh là lớp 1 phải chấm lại. Có ca thử | 1 |
+| ChatGPT: không có bước lập `ban-cuoi.md` khi lớp 6, 7 không yêu cầu sửa | Chặn | Đã sửa | Đúng. Lệnh tự chép khi mở lượt 1, tài liệu ghi theo, có ca thử | 1 |
+| Ngoại lệ mã lớp 0 bỏ sót dòng lớp 0 và luật D (ChatGPT: Nên sửa, Claude: Gợi ý) | Nên sửa | Đã sửa | Ghi rõ chỗ lệnh chưa tự nhận ra và việc bếp trưởng phải làm. Ở việc này, hai phần đó không đổi từ khi lớp 0 đóng ở lượt 10 | — |
+| C7 đọc được hai cách; dòng lớp 1 thiếu nhánh một bản; phiên bản chưa nâng; mẫu thiếu hai dạng dòng | Gợi ý | Đã sửa | — | — |

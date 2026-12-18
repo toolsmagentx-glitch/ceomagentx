@@ -16,7 +16,8 @@
 # bản của nhau, danh tính, lỗi cài hay file trong .gitignore. Đây không phải hàng rào: AI vẫn có
 # thể đọc ngoài bản sao nếu cố tìm, nên dữ liệu nhạy cảm thật không để trên máy chạy lệnh này.
 #
-# Mã phiên bản của một phiếu là <mã bản>-<mã đề>; lớp 0 là <mã đề>-<mã lời gốc kèm luật ra đề và mẫu đề>; lớp 6 thêm mã ảnh chụp.
+# Mã phiên bản của một phiếu là <mã bản>-<mã đề>; lớp 0 là <mã đề>-<mã lời gốc kèm luật ra đề và mẫu đề>; lớp 6 thêm mã ảnh chụp,
+# lớp 1 thêm mã bằng chứng cố định khi có bang-chung.txt.
 set -euo pipefail
 
 GOC="$(cd "$(dirname "$0")/.." && pwd)"
@@ -60,6 +61,13 @@ nguon_cua_de() {
 ma_nguon() { local f; { nguon_cua_de; (cd "$GOC" && git ls-files tieu-chuan AGENTS.md quy-trinh/ra-de-va-cham-cheo.md mau/phieu-cham.md); } | LC_ALL=C sort -u | while IFS= read -r f; do if [ -f "$GOC/$f" ]; then echo "nguồn: $f $(chup "$GOC/$f")"; fi; done; }
 # Bản chụp đề của lớp 1 đến 7 kèm mã từng nguồn, nên nguồn đổi nội dung thì phiên bản cũng đổi.
 chup_de() { { cat "$VIEC/de-bai.md"; ma_nguon; } > "$TAM/de-kem-nguon.md"; chup "$TAM/de-kem-nguon.md"; }
+# bang-chung.txt: mỗi dòng một file trong thư mục việc, hoặc "repo:<đường dẫn>" cho file trong repo.
+duong_bc() { case "$1" in repo:*) echo "$GOC/${1#repo:}" ;; *) echo "$VIEC/$1" ;; esac; }
+# Mã bằng chứng cố định: bỏ tong-hop.md, so-chay.txt và phiếu trong cham/, vì chúng đổi sau mỗi lượt.
+ma_bang_chung() {
+  local f; while IFS= read -r f; do case "$f" in ""|tong-hop.md|so-chay.txt|cham/*) ;; *) echo "$f"; cat "$(duong_bc "$f")" ;; esac; done < "$VIEC/bang-chung.txt" > "$TAM/bc.gop"
+  ma "$TAM/bc.gop"
+}
 # Căn cứ của lớp 0: lời gốc của Minh, kèm mã của luật ra đề và mẫu đề.
 chup_can_cu_0() {
   local f; { cat "$VIEC/de-tho.md"; for f in quy-trinh/ra-de.md mau/de-bai.md; do echo "nguồn: $f $(chup "$GOC/$f")"; done; } > "$TAM/can-cu-0.md"
@@ -69,6 +77,7 @@ chup_can_cu_0() {
 khoa() {
   local k; [ "$1" = 0 ] && { echo "$(chup "$VIEC/de-bai.md")-$(chup_can_cu_0)"; return; }
   k="$(chup "$2")-$(chup_de)"
+  if [ "$1" = 1 ] && [ -f "$VIEC/bang-chung.txt" ]; then k="$k-$(ma_bang_chung)"; fi
   if [ "$1" = 6 ]; then if [ -d "$VIEC/anh" ]; then k="$k-$(chup_anh)"; else k="$k-thieuanh"; fi; fi
   echo "$k"
 }
@@ -260,6 +269,8 @@ moc() {
   bi_bac "$1" "$m" || echo "$m"
 }
 
+khoa_goc3() { moc "$1" | cut -d- -f3; }
+
 # dong_dc <lớp> <Giữ | Chấm lại> <phiếu>: phiếu đối chiếu có dòng kết luận này, kèm căn cứ.
 dong_dc() { grep -Eq "^\| *\**(Lớp )?$1\** *\| *\**$2\** *\| *[^ |]" "$3"; }
 
@@ -330,7 +341,7 @@ cham_mot() {
   if [ "$lop" = 1 ] && [ -f "$VIEC/bang-chung.txt" ]; then
     # Chụp một lần khi mở lượt; người bù phiếu trong cùng lượt nhận đúng bộ đó.
     local bo="$TAM/bang-chung-${ten%-boi-*}"
-    if [ ! -d "$bo" ]; then mkdir -p "$bo"; while IFS= read -r cu; do [ -z "$cu" ] || cp "$VIEC/$cu" "$bo/"; done < "$VIEC/bang-chung.txt"; fi
+    if [ ! -d "$bo" ]; then mkdir -p "$bo"; while IFS= read -r cu; do [ -z "$cu" ] || cp "$(duong_bc "$cu")" "$bo/"; done < "$VIEC/bang-chung.txt"; fi
     cp -R "$bo" "$noi/bang-chung"; co_bc=1
     so_chay "bằng chứng gửi lớp 1 · $(cat "$noi"/bang-chung/* | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-8) · $ai"
   fi
@@ -453,8 +464,12 @@ ban_dang_sua() {
 }
 # Bản mà lớp chấm ở lượt 1: bản gộp mới nhất của các lớp trước (bỏ qua lớp không áp dụng).
 ban_dau_vao() {
-  case "$1" in 0) echo "de-bai"; return ;; 1) echo "ban-gop-1"; return ;; esac
-  local k=$(( $1 - 1 )); [ "$1" = 7 ] && k=5
+  case "$1" in
+    0) echo "de-bai"; return ;; 1) echo "ban-gop-1"; return ;;
+    6|7) # Tầng 4 làm việc trên ban-cuoi.md ngay từ lượt 1.
+      if [ ! -f "$VIEC/ban-cuoi.md" ]; then cp "$VIEC/$(ban_dau_vao 5x).md" "$VIEC/ban-cuoi.md"; fi; echo "ban-cuoi"; return ;;
+  esac
+  local k; if [ "$1" = 5x ]; then k=5; else k=$(( $1 - 1 )); fi
   while [ "$k" -ge 1 ]; do [ -f "$VIEC/ban-gop-$k.md" ] && { echo "ban-gop-$k"; return; }; k=$((k-1)); done
   loi "chưa có ban-gop nào làm đầu vào."
 }
@@ -675,6 +690,7 @@ buoc_doi_chieu() {
   for l in 1 2 3 4 5 6 7; do
     { duoc_bo "$l" || ! lop_da_dong "$l"; } && continue
     k="$(khoa "$l" "$file")"; con_gia_tri "$l" "$k" && continue
+    if [ "$l" = 1 ] && [ "$(echo "$k" | cut -d- -f3)" != "$(khoa_goc3 1)" ]; then echo "  Lớp 1: bằng chứng nghiệm thu đã đổi, phải chấm lại."; continue; fi
     if [ "$l" = 6 ]; then echo "  Lớp 6: chụp ảnh mới rồi chấm lại, không đối chiếu."; continue; fi
     # So với gốc duy nhất của lớp (luật C2).
     cu="$(moc "$l")"; if [ -n "$cu" ] && ! { [ -f "$LUU/${cu%%-*}.md" ] && [ -f "$(de_cua "$cu")" ]; }; then cu=""; fi

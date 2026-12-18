@@ -2,6 +2,11 @@
 
 Bếp trưởng ghi sau mỗi lượt chấm. Lệnh chạy đọc các dòng bắt đầu bằng "- Lớp", nên giữ đúng dạng.
 
+Dòng ghi một lần ở đầu việc, khi có:
+
+- Lớp 3 · không áp dụng · <việc không thuộc nghề nào có file tri thức>
+- Lớp 1 · chấm bù · <nguồn của ban-gop-1.md, khi bản có sẵn từ trước bước lam>
+
 ## Lớp <số> · <tên lớp> · lượt <số>
 
 **Bản được chấm:** <tên bản> · mã <mã phiên bản> · **Phiếu:** <danh sách file>
