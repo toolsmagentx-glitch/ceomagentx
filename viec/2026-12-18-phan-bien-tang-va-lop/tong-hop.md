@@ -249,3 +249,36 @@ Claude: không còn Chặn. ChatGPT: 6 Chặn, đều ở lệnh chạy.
 | Claude: lời khai về `de-tho.md`; phạm vi phần H hẹp hơn đề | Gợi ý | Đã sửa | Ghi commit; ghi lý do ở phần H | — |
 
 - Lớp 1 · chấm bù · ban-gop-1.md lập bằng gop-file.sh từ các file hiện tại trong repo; việc này không được tính là chạy đúng thứ tự
+
+Phiếu có trước khi lệnh đặt khung chặt (quy trình 5.5) được đánh dấu `khung-cu` trong danh sách phiếu: `lop-2/luot-1-ban-gop-1-boi-codex.md`. Không phiếu nào trong số này là lượt cuối dùng để đóng lớp.
+
+## Lớp 1 · Đúng đề · lượt 3
+
+**Bản được chấm:** ban-gop-1 · mã xem đầu phiếu · **Phiếu:** `luot-3-ban-gop-1-boi-codex.md`
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Dòng Giữ thừa trong phiếu đối chiếu được tính cho lớp không giao | Chặn | Đã sửa | Đúng. Chỉ lưu dòng của lớp được giao, có ca thử | 2 |
+| Phiếu báo không mở được ảnh vẫn đạt | Chặn | Đã sửa | Đúng. Phiếu phải ghi "đã mở" cho từng ảnh, có ca thử | 2 |
+| `lam` đọc lại đề sau khi đã kiểm | Chặn | Đã sửa | Đúng. Chụp một lần, dùng cùng bản chụp để kiểm, gửi và ghi sổ | 2 |
+| Ca thử chưa kiểm phiếu Giữ lưu trước khi bản gốc bị bác | Nên sửa | Đã sửa | Đúng trình tự phiếu nêu: giữ được, rồi bác bản gốc, `kiem` từ chối | — |
+
+## Lớp 2 · Logic · lượt 6
+
+**Phiếu:** `luot-6-ban-gop-2-boi-claude.md`, `luot-6-ban-gop-2-boi-codex.md` (quy trình 5.4) · **Sau khi sửa:** quy trình 5.5
+
+Claude: không còn Chặn, lượt thứ ba liên tiếp. ChatGPT: 5 Chặn, đều ở lệnh chạy.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Lớp 1 nhận bản làm theo đề cũ | Chặn | Đã sửa | Đúng. `lam` ghi đề đã dùng; khác đề hiện tại thì làm lại hoặc ghi chấm bù | 1 |
+| Cả hai: nhiều gốc đối chiếu nên lách được kết luận Chấm lại | Chặn | Đã sửa tận gốc | Đúng. Mỗi lớp chỉ còn một gốc là lần chấm sạch gần nhất, và kết luận Chấm lại khoá theo lớp | 1 |
+| Nguồn đổi giữa lượt; người đối chiếu không thấy nội dung nguồn đổi | Chặn | Đã sửa | Đúng. Nguồn chụp theo mã, gửi kèm phần khác nhau của từng nguồn | 1 |
+| Phiếu báo chưa mở ảnh vẫn đạt; lỗi cài lớp 6 dùng ảnh bản sạch | Chặn | Đã sửa | Đúng | 1 |
+| Lệch số cột; lượt cũ chưa kiểm khung | Chặn | Đã sửa | Đúng. Đúng năm cột; mọi lượt đều kiểm khung, phiếu cũ đánh dấu ngoại lệ | 1 |
+| `lam` đọc lại đề | Nên sửa | Đã sửa | Như lớp 1 | — |
+| Đo lại ghi đè phiếu lỗi cài | Nên sửa | Đã sửa | Phiếu theo mã bản | — |
+| Claude: trần 5 lượt không xét còn Chặn | Nên sửa | Đã sửa | Đúng cả hai chiều, có ca thử | 1 |
+| Claude: C1 nói mã lớp 0 chưa rõ; ca thử có vế thừa | Gợi ý | Đã sửa | — | — |
+
+- Lớp 2 · mở lượt 7 · thu hẹp phạm vi bảo đảm của lệnh: một bếp trưởng, mỗi lúc một lệnh, không sửa file khi lệnh đang chạy (quy trình phần F)

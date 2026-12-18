@@ -7,7 +7,7 @@
 ## Kết luận
 <Dùng được | Sửa rồi dùng | Làm lại>. <Một câu lý do.>
 
-**Ảnh đã xem:** <chỉ lớp 6: tên từng ảnh đã mở xem>
+**Ảnh đã xem:** <chỉ lớp 6, ghi từng ảnh: may-tinh.png · đã mở>
 
 ## Lỗi lượt trước
 *Từ lượt 2. Mỗi lỗi trong phiếu lượt trước được gửi kèm.*
@@ -23,7 +23,7 @@
 |---|---|---|
 
 ## Lỗi của bản này
-*Gồm lỗi mới, và lỗi cũ chưa đóng hoặc đóng sai. Lệnh đọc bảng này và loại phiếu sai khung: giữ nguyên tên mục và dòng tiêu đề, cột Mức chỉ ghi đúng Chặn, Nên sửa hoặc Gợi ý.*
+*Gồm lỗi mới, và lỗi cũ chưa đóng hoặc đóng sai. Lệnh đọc bảng này và loại phiếu sai khung: giữ nguyên tên mục và dòng tiêu đề, cột Mức chỉ ghi đúng Chặn, Nên sửa hoặc Gợi ý, mọi dòng đủ năm cột, dấu gạch đứng trong ô viết là `\|`.*
 
 | Mức | Vị trí | Lỗi | Căn cứ | Cách sửa |
 |---|---|---|---|---|
