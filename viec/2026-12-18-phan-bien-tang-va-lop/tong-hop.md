@@ -161,3 +161,15 @@ Thứ tự chấm bù: lớp 0 và lớp 2 chạy xen kẽ, lớp 1 chạy khi l
 | Tên ca thử nói quá điều nó kiểm | Gợi ý | Đã sửa | — | — |
 
 - Lớp 0 · mở lượt 8 · đổi căn cứ: ghi giả định hồ sơ chống nhầm, không chống cố ý làm giả
+
+## Lớp 0 · Đề · lượt 8
+
+**Bản được chấm:** de-bai · mã e8fa55b6 · **Phiếu:** `luot-8-de-bai-boi-codex.md` · không còn lỗi Chặn
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Mở nhầm bản nháp cũ cùng tên mà không biết | Nên sửa | Đã sửa trong quy trình, đề giữ nguyên | Ghi thêm mã của bản gộp vừa lập | 1, 2 |
+| Áp dụng rộng cho tài liệu vận hành hay mọi tài liệu | Nên sửa | Đã sửa trong quy trình, đề giữ nguyên | Phần H ghi chỉ gồm tài liệu vận hành; đề trỏ về phần H | 1, 2 |
+| Tiêu chí luật ra đề mới kiểm sự có mặt | Nên sửa | Không sửa đề | Hồ sơ đề của việc này đã có đủ các thứ phiếu nêu (mục 1, 5, 7) và lớp 1 đọc được. Ví dụ từ việc thật sẽ thành đề mẫu theo bước 8 của luật ra đề | — |
+
+- Lớp 0 · đóng · de-bai · mã e8fa55b6
