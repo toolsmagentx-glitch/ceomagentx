@@ -34,10 +34,12 @@ Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, d�
 | `CLAUDE.md`, `GEMINI.md` | Trỏ về `AGENTS.md` cho Claude Code và Gemini CLI |
 | `tieu-chuan/ui-ux.md` | Tiêu chuẩn UI/UX: bố cục, màu, bảng, biểu đồ, sơ đồ |
 | `tieu-chuan/ngon-ngu.md` | Tiêu chuẩn ngôn ngữ: câu chữ, văn phong, chữ trên giao diện, đề bài cho AI |
-| `quy-trinh/ra-de-va-cham-cheo.md` | Quy trình Claude ra đề, nhiều AI làm, chấm mù chéo, Minh duyệt cuối |
+| `quy-trinh/ra-de-va-cham-cheo.md` | Quy trình bếp trưởng ra đề, phụ bếp làm, ba vòng chấm mù (Đúng, Sâu, Rõ), Minh duyệt cuối |
+| `quy-trinh/bep-truong.md` | Luật bếp trưởng: ra đề sắc, chọn phụ bếp, gộp sau mỗi vòng, khi nào hỏi Minh |
 | `quy-trinh/bang-diem-ai.md` | Kết quả từng AI qua mỗi việc, căn cứ để đổi phân vai |
+| `tri-thuc/van-hanh.md` | Tri thức nghề vận hành: bản đồ Hệ điều hành, chuẩn chấm vòng 2 cho ERP |
 | `mau/de-bai.md`, `mau/phieu-cham.md` | Mẫu đề bài và phiếu chấm |
-| `cong-cu/chay-viec.sh` | Lệnh chạy bước làm và bước chấm mù |
+| `cong-cu/chay-viec.sh` | Lệnh chạy bước làm và từng vòng chấm mù |
 | `viec/` | Mỗi việc một thư mục: đề, các bản làm, phiếu chấm, bản cuối, kết quả |
 | `.claude/skills/tieu-chuan-ui-ux/` | Skill để Claude Code tự áp dụng tiêu chuẩn UI/UX |
 | `.claude/skills/tieu-chuan-ngon-ngu/` | Skill để Claude Code tự áp dụng tiêu chuẩn ngôn ngữ |

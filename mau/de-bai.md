@@ -1,8 +1,8 @@
 # Đề bài: <tên việc>
 
-**Ra đề:** Claude điều phối · **Ngày:** <dd/mm/yyyy> · **Loại việc:** <tài liệu | giao diện | dữ liệu | code | câu chữ>
+**Ra đề:** bếp trưởng · **Ngày:** <dd/mm/yyyy> · **Loại việc:** <tài liệu | giao diện | dữ liệu | code | câu chữ>
 
-Viết theo mục C6 của `tieu-chuan/ngon-ngu.md`. Xoá dòng hướng dẫn in nghiêng khi điền.
+Viết theo `quy-trinh/bep-truong.md` phần A và mục C6 của `tieu-chuan/ngon-ngu.md`. Xoá dòng hướng dẫn in nghiêng khi điền.
 
 ## 1. Mục tiêu và lý do
 *Làm ra cái gì, để ai quyết định hoặc làm gì tiếp theo. Một đến ba câu.*
@@ -23,11 +23,12 @@ Viết theo mục C6 của `tieu-chuan/ngon-ngu.md`. Xoá dòng hướng dẫn i
 *Mỗi giới hạn kèm lý do một vế.*
 
 ## 7. Tiêu chí nghiệm thu
-*Câu kiểm được, đúng hoặc sai. Người chấm dùng đúng danh sách này.*
+*Câu kiểm được, đúng hoặc sai. Người chấm vòng 1 dùng đúng danh sách này. Ít nhất một tiêu chí lấy từ file tri thức nghề.*
 
 - [ ] 
 - [ ] 
 
-## 8. Tiêu chuẩn áp dụng
+## 8. Tiêu chuẩn và tri thức áp dụng
+- `tri-thuc/<loại việc>.md`: căn cứ chấm vòng 2
 - `tieu-chuan/ngon-ngu.md`: phần A, B và mục <C?>
 - `tieu-chuan/ui-ux.md`: phần A, B và mục <C?> (nếu có hình thức trình bày)
