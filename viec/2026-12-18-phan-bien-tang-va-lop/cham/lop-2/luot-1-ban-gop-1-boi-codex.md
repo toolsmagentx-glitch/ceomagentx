@@ -1,3 +1,4 @@
+<!-- Bản được chấm: ban-gop-1 (quy trình 4.0, commit f98452d) · lớp 2 · lượt 1 · codex -->
 **Sửa rồi dùng.** Giữ năm tầng và các lớp chấm riêng, nhưng trước khi áp dụng cho ERP, cần ràng buộc kết quả chấm với đúng phiên bản Minh duyệt, đưa dữ liệu an toàn vào quy trình ngay từ đầu và kiểm luồng ERP chạy được.
 
 ## Bảng lỗi

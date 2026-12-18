@@ -1,6 +1,6 @@
 # Luật bếp trưởng · MagentX
 
-**Phiên bản 2.1 · Cập nhật gần nhất: 18/12/2026**
+**Phiên bản 2.2 · Cập nhật gần nhất: 18/12/2026**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
@@ -31,10 +31,11 @@ Bếp trưởng là Claude điều phối trong `quy-trinh/ra-de-va-cham-cheo.md
 
 ## C. Gộp và sửa sau mỗi lớp
 
-- Đọc hết phiếu chấm. Với từng lỗi: sửa, hoặc bỏ kèm một câu lý do. Ghi cả hai vào `tong-hop.md` theo lớp.
+- Mỗi lớp 3 lượt. Sau mỗi lượt: đọc hết phiếu chấm, với từng lỗi sửa hoặc bỏ kèm một câu lý do, ghi vào `tong-hop.md` theo lớp và lượt. Lượt sau người chấm đọc chính phần ghi này, nên ghi đủ để họ kiểm được.
+- Lỗi người chấm báo "đóng sai" ở lượt sau: không được bỏ lần nữa. Sửa, hoặc ghi căn cứ mới.
 - Hai phiếu chấm trái nhau: chọn theo căn cứ, ghi lý do. Không chọn theo số đông.
 - Sau lớp 1 được lấy ý từ nhiều bản: chọn bản tốt nhất làm khung, ghép điểm đáng giữ của bản khác. Từ lớp 2, chỉ sửa đúng chỗ phiếu chấm nêu, không thêm ý mới. *Vì ý mới thêm sau khi lớp nội dung đã soi xong sẽ không ai kiểm.*
-- Bản sau mỗi lớp lưu riêng: `ban-gop-1.md` đến `ban-gop-6.md`, sau lớp 7 là `ban-cuoi.md`.
+- Lượt 1 của lớp N chấm `ban-gop-<N-1>.md`. Bếp trưởng sửa thành `ban-gop-<N>.md`, lượt 2 và 3 chấm và sửa tại chỗ trên file này. Tầng 4 sửa vào `ban-cuoi.md`.
 - Mỗi lần sửa ghi lớp bị ảnh hưởng theo bảng ở luật C2 của quy trình, và chấm lại các lớp đó trên bản đã sửa, dùng `BAN=<tên bản>`.
 - Đóng lớp bằng một dòng trong `tong-hop.md` theo `mau/tong-hop.md`, chỉ khi không còn lỗi Chặn trên bản sạch.
 - Trước lớp 6 · Giao diện: đầu ra là trang, màn hình hay slide thì chụp bản hiển thị thật ở khổ máy tính và điện thoại vào `anh/`.
@@ -66,6 +67,7 @@ Mỗi câu hỏi trả lời được bằng đúng hoặc sai, một lựa ch�
 
 ## Nhật ký
 
+- 18/12/2026 · 2.2 · Gộp và sửa theo 3 lượt mỗi lớp; lỗi bị báo "đóng sai" không được bỏ lần nữa.
 - 18/12/2026 · 2.1 · Theo phản biện của ChatGPT: cổng dữ liệu, ghi lớp bị ảnh hưởng và đóng lớp, lỗi kỹ thuật không đẩy cho Minh, tìm nguyên nhân lỗi lọt trước khi sửa.
 - 18/12/2026 · 2.0 · Theo quy trình 4.0: lớp 0 phản biện đề, tự phản biện trước khi trình Minh, đổi phụ bếp khi để lọt, tầng 4 chỉ sửa hình thức, cài lỗi kiểm người chấm, truy lớp để lọt.
 - 18/12/2026 · 1.1 · Đổi từ ba vòng sang năm lớp chấm theo quy trình 3.0: chọn phụ bếp theo lớp, chụp bản hiển thị trước lớp Giao diện.
