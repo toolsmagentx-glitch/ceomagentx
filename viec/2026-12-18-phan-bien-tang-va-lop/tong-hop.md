@@ -480,3 +480,16 @@ Claude: "Dùng được", không còn Chặn hay Nên sửa. ChatGPT: 1 Chặn.
 | ChatGPT: đóng lại trên cùng mã thì phiếu Giữ cũ sống lại | Chặn | Đã sửa | Đúng. Phiếu Giữ ghi số lần mở lại của từng lớp, lệch số là hết giá trị; phiếu chấm lại cũ được cất riêng. Có ca thử đúng trình tự phiếu nêu | 1 |
 | ChatGPT: "mở lại" có đủ để chạy thêm lượt không | Nên sửa | Đã sửa | Đủ. Ghi ở C1 và mẫu, có ca thử | — |
 | Claude: danh sách từ chối thiếu "mở lại"; `bang-chung.txt` chưa nói loại nào vào mã | Gợi ý | Đã sửa | — | — |
+
+## Lớp 2 · Logic · lượt 15
+
+**Phiếu:** `luot-15-ban-gop-2-boi-claude.md`, `luot-15-ban-gop-2-boi-codex.md` (quy trình 5.12) · **Sau khi sửa:** quy trình 5.13
+
+Claude: "Dùng được". ChatGPT: 1 Chặn.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| ChatGPT: bản sửa phạm vi sau khi Minh duyệt có thể được dùng mà Minh chưa duyệt lại | Chặn | Đã sửa | Đúng, và là lỗi thiết kế quan trọng nhất lớp này tìm ra ở các lượt sau: quyền duyệt là của Minh. Mọi sửa đổi nghĩa đều trình lại; sửa câu chữ thì báo | 1 |
+| ChatGPT: tiêu chuẩn chấm đổi mà bản giữ nguyên thì lớp liên quan có thể được Giữ | Nên sửa | Đã sửa bằng lệnh | Đúng. Lệnh tự nhận file tiêu chuẩn nào đổi và buộc lớp đó chấm lại, có ca thử | — |
+| Cả hai: F và C1 nói khác nhau về dòng "mở lại" | Nên sửa | Đã sửa | — | — |
+| Claude: "phiếu chấm lại" đọc được hai cách; chạy thêm lượt trên bản nào | Gợi ý | Đã sửa | — | — |

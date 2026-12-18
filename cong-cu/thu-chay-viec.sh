@@ -180,7 +180,10 @@ duoc "đối chiếu cho giữ" "$R" doi-chieu "$V" ban-cuoi; duoc "chấm lại
 cp "$V/ban-cuoi.md" "$T/moi"; cp "$T/bc2" "$V/ban-a-cu.md"; cp "$V/ban-gop-5.md" "$V/ban-goc5.md"
 duoc "chấm lại bản gốc ra Chặn" env CHAN=1 BAN=ban-goc5 "$R" cham "$V" 5; dung "phiếu bác có Chặn" grep -q "^| \*\*Chặn" "$V"/cham/lop-5/cham-lai-*.md; tu_choi "phiếu Giữ mất giá trị khi bản gốc bị bác sau đó" "lớp 5 chưa đóng" "$R" kiem "$V"
 rm "$V"/cham/lop-5/cham-lai-*; duoc "bỏ phiếu bác thì trình được" "$R" kiem "$V"
-cp "$V/tong-hop.md" "$T/thm"; cp -R "$V/cham" "$T/cham-m"
+cp "$V/tong-hop.md" "$T/thm"; cp -R "$V/cham" "$T/cham-m"; cp tieu-chuan/logic.md "$T/lgc"
+echo "quy tắc mới" >> tieu-chuan/logic.md; duoc "tiêu chuẩn logic đổi, bản giữ nguyên" "$R" doi-chieu "$V" ban-cuoi
+dung "lớp 2 bị buộc chấm lại, lớp 4 vẫn giữ" test "$(grep -hE '^\| (2|4) \|' "$V"/cham/doi-chieu/*_"$(khoa ban-cuoi)"-lop-*-boi-codex.md | cut -d'|' -f2,3 | tr -d ' \n')" = "2|Chấmlại4|Giữ"
+cp "$T/lgc" tieu-chuan/logic.md; rm -r "$V/cham"; cp -R "$T/cham-m" "$V/cham"
 echo "- Lớp 5 · mở lại · phiếu sai" >> "$V/tong-hop.md"; tu_choi "mở lại thì phiếu Giữ bị khoá" "lớp 5 chưa đóng" "$R" kiem "$V"
 tu_choi "đang mở lại thì không dùng BAN" "đang mở lại" env BAN=ban-cuoi "$R" cham "$V" 5
 duoc "chạy thêm lượt trên đúng bản cũ, không cần dòng mở lượt" cham 5; ghi 5 4; dong 5 ban-gop-5

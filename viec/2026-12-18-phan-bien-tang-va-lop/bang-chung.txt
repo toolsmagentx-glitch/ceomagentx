@@ -13,6 +13,7 @@ cham/lop-2/luot-11-ban-gop-2-boi-codex.md
 cham/lop-2/luot-12-ban-gop-2-boi-codex.md
 cham/lop-2/luot-13-ban-gop-2-boi-codex.md
 cham/lop-2/luot-14-ban-gop-2-boi-codex.md
+cham/lop-2/luot-15-ban-gop-2-boi-codex.md
 ket-qua-bai-thu.txt
 viec-sau.md
 so-chay.txt

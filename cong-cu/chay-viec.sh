@@ -657,6 +657,13 @@ khac_nguon() {
   done <<< "$(cat "$a" "$b" | awk '$1=="nguồn:"{print $2}' | LC_ALL=C sort -u)"
 }
 
+# Lớp có tiêu chuẩn riêng bị đổi giữa hai phiên bản thì luôn phải chấm lại (dòng 7 của bảng C2).
+lop_doi_can_cu() {
+  diff <(grep '^nguồn: ' "$(de_cua "$1")") <(grep '^nguồn: ' "$(de_cua "$2")") | sed -n 's/^[<>] nguồn: \([^ ]*\) .*/\1/p' | sort -u | while read -r f; do
+    case "$f" in tieu-chuan/logic.md) echo 2 ;; tri-thuc/*) echo 3 ;; tieu-chuan/nhat-quan.md) echo 4 ;; tieu-chuan/an-toan.md) echo 5 ;; tieu-chuan/ui-ux.md) echo 6 ;; tieu-chuan/ngon-ngu.md) echo 7 ;; esac
+  done; true
+}
+
 # Các lớp bắt buộc chấm lại khi gặp dòng <số> của bảng ở luật C2.
 lop_bat_buoc() { sed -n '/^## C\./,/^## D\./p' "$QT" | sed -n "s/^ *| $1 · [^|]*| *\([0-9, ]*\).*/\1/p" | tr ',' ' '; }
 
@@ -669,7 +676,7 @@ mot_doi_chieu() { # <mã cũ> <mã mới> <các lớp> <ai>
     echo "Các lớp sau đã chấm xong phiên bản cũ: $lops. Với từng lớp, đọc phần khác nhau và quyết định: kết quả cũ còn dùng được cho phiên bản mới, hay lớp đó phải chấm lại."
     echo "Chỉ ghi Giữ khi phần khác nhau không chứa gì thuộc câu hỏi và căn cứ của lớp đó. Nghi ngờ thì ghi Chấm lại. Không tìm lỗi khác."
     echo "Dòng đầu ghi số của mọi dòng trong bảng ở luật C2 mà phần khác nhau gặp phải. Sau đó là đúng một bảng Markdown, mỗi lớp một dòng. Không lời dẫn:"
-    echo "Dòng thay đổi: <các số từ 1 đến 6, cách nhau bằng dấu phẩy; không gặp dòng nào thì ghi 0>"
+    echo "Dòng thay đổi: <các số từ 1 đến 7, cách nhau bằng dấu phẩy; không gặp dòng nào thì ghi 0>"
     echo "| Lớp | Kết luận | Căn cứ |"; echo "|---|---|---|"; echo "| <số> | Giữ hoặc Chấm lại | <phần nào đổi, vì sao> |"
     echo; echo "<tam-lop>"; sed -n '/^| Lớp | Câu hỏi/,/^$/p' "$QT"; echo "</tam-lop>"
     echo; echo "<luat-cham-lai>"; sed -n '/^## C\./,/^## D\./p' "$QT" | sed '$d'; echo "</luat-cham-lai>"
@@ -677,12 +684,13 @@ mot_doi_chieu() { # <mã cũ> <mã mới> <các lớp> <ai>
     echo; echo "<khac-nhau-cua-de-va-nguon>"; cat "$TAM/khac-de-$ten"; echo "</khac-nhau-cua-de-va-nguon>"
   } > "$de"
   goi_ai "$ai" "$noi" "$de" "$tho" || return 1
-  dong="$(sed -nE 's/^[* ]*Dòng thay đổi:[* ]*(0|[1-6]( *, *[1-6])*)[*. ]*$/\1/p' "$tho" | head -1 | tr ',' ' ')"
+  dong="$(sed -nE 's/^[* ]*Dòng thay đổi:[* ]*(0|[1-7]( *, *[1-7])*)[*. ]*$/\1/p' "$tho" | head -1 | tr ',' ' ')"
   [ -n "$dong" ] || { echo "  ✗ phiếu đối chiếu thiếu dòng \"Dòng thay đổi\", hoặc dòng này không chỉ gồm số và dấu phẩy: $tho" >&2; return 1; }
   for l in $lops; do
     [ "$(grep -Ec "^\| *\**(Lớp )?$l\** *\| *\**(Giữ|Chấm lại)\** *\| *[^ |]" "$tho")" = 1 ] || { echo "  ✗ phiếu đối chiếu thiếu lớp $l, thiếu căn cứ, hoặc sai khung: $tho" >&2; return 1; }
   done
   for d in $dong; do [ "$d" = 0 ] || buoc="$buoc $(lop_bat_buoc "$d")"; done
+  buoc="$buoc $(lop_doi_can_cu "$cu" "$moi" | tr '\n' ' ')"
   # Lớp mà bảng C2 bắt chấm lại thì không được Giữ, dù người đối chiếu ghi Giữ.
   for l in $buoc; do
     sed -E "s/^\| *\**(Lớp )?$l\** *\| *\**Giữ\** *\|/| $l | Chấm lại | (Lệnh đổi theo bảng C2, người đối chiếu ghi Giữ)/" "$tho" > "$tho.tmp" && mv "$tho.tmp" "$tho"
