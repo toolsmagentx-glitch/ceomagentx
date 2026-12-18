@@ -416,3 +416,29 @@ Cả hai hãng không còn Chặn. ChatGPT kết luận "Dùng được". Lớp 
 | ChatGPT: luật bếp trưởng nói sai thời điểm gộp ở lớp 1 | Nên sửa | Đã sửa | Đúng | — |
 | ChatGPT: thiếu hãng chấm thì làm gì | Nên sửa | Đã sửa | Phần F | — |
 | Claude: một bản làm; "thấy lạ" chưa rõ dấu hiệu | Gợi ý | Đã sửa | — | — |
+
+## Lớp 1 · Đúng đề · lượt 7
+
+**Phiếu:** `luot-7-ban-gop-1-boi-codex.md` (quy trình 5.9) · kết luận "Dùng được", không còn lỗi Chặn
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Lời dẫn `mau/ket-qua.md` chỉ nhắc lỗi lớp bỏ lọt | Gợi ý | Đã sửa | — | — |
+| Luật bếp trưởng chưa nói nhánh một bản làm | Gợi ý | Đã sửa | Cùng lỗi ChatGPT nêu ở lớp 2 lượt 11 | 2 |
+
+- Lớp 1 · bản gộp đầu tiên · mã 8e34c3f1, lập từ các file trong repo ở commit eb03f1c
+- Lớp 1 · đóng · ban-gop-1 · mã 52f3accf-6fe178de
+
+## Lớp 2 · Logic · lượt 11
+
+**Phiếu:** `luot-11-ban-gop-2-boi-claude.md`, `luot-11-ban-gop-2-boi-codex.md` (quy trình 5.9)
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| ChatGPT: công thức tên bản sai khi lớp 3 được miễn | Chặn | Đã sửa | Đúng ở câu chữ. Lệnh vốn đã lấy bản gộp mới nhất và có ca thử, chỉ luật bếp trưởng viết sai | 1 |
+| ChatGPT: nhiều bản làm có thể gộp nhầm bản lưu cũ, tới phần H mới phát hiện | Nên sửa | Đã sửa | Đúng. So khung trước lượt 2 lớp 1 | 1 |
+| Cả hai: bằng chứng sai bị thay sau khi lớp 1 đóng thì chưa rõ làm gì | Nên sửa | Đã sửa | Bằng chứng dùng để kết luận Đạt bị sửa hoặc rút thì chấm lại lớp 1 | 1 |
+| ChatGPT: hai chỉ dẫn khác nhau cho nhánh một bản làm | Nên sửa | Đã sửa | Tách hai nhánh | 1 |
+| Claude: mã lớp 0 chưa gồm luật chấm và mẫu phiếu | Nên sửa | Đã ghi ngoại lệ kèm lý do | Theo cách hai trong phiếu | — |
+| Claude: vế kết ở phần F; nhánh chấm bù; hai chỗ còn nói "mã đề" | Gợi ý | Đã sửa | — | — |
+| Claude: sửa một khoảng trống bằng luật mới cũng nên tính lại lượt | Gợi ý | Không sửa | Người nêu khoảng trống sẽ đọc chỗ sửa ở lượt sau, và lớp chỉ đóng khi họ không còn Chặn. Tính lại từ đầu cho mỗi chỗ vá thì không lớp nào đóng được | — |

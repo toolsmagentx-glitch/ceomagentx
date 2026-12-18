@@ -10,7 +10,7 @@ Sửa sau khi duyệt thì chấm lại lớp bị ảnh hưởng theo luật C2
 > <chép nguyên văn>
 
 ## Lỗi Minh chỉ ra
-Mỗi lỗi Minh thấy mà tám lớp không bắt được là một lỗ hổng của hệ thống, không chỉ của bản này. Tìm nguyên nhân trước khi đổi người chấm hay sửa tiêu chuẩn.
+Ghi mọi lỗi Minh chỉ ra, kèm nguyên nhân và kết quả thử lại. Mỗi lỗi Minh thấy mà tám lớp không bắt được là một lỗ hổng của hệ thống, không chỉ của bản này. Tìm nguyên nhân trước khi đổi người chấm hay sửa tiêu chuẩn.
 
 | Lỗi | Phát sinh ở bản | Nguyên nhân | Lớp liên quan | Đã sửa ở | Thử lại |
 |---|---|---|---|---|---|
