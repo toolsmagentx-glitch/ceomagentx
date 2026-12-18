@@ -49,7 +49,7 @@ Một đề chỉ một đầu ra, một lượt làm đọc xong. Việc lớn 
 - Chia phase và việc con. Mỗi việc con là một đề riêng, đi riêng qua tám lớp.
 - Thứ tự theo phụ thuộc: việc sau không cần đầu ra của việc chưa làm.
 - Đánh dấu **điểm Minh duyệt**: chỗ quyết định khó đảo ngược, trước khi việc sau xây lên.
-- Ghi việc là **khám phá** (nhiều phương án đáng xét) hay **thực thi** (đã rõ cách). Số phụ bếp làm theo `quy-trinh/bep-truong.md` phần B: khám phá luôn nhiều phụ bếp; thực thi giao một phụ bếp, nhưng chỉ khi loại việc đó đã đủ 5 việc trong bảng điểm.
+- Ghi việc là **khám phá** (nhiều phương án đáng xét) hay **thực thi** (đã rõ cách). Số phụ bếp làm theo `quy-trinh/bep-truong.md` phần B.
 - Ước lượng số lượt gọi AI để Minh thấy chi phí trước.
 
 ### 6. Đặt tiêu chí đạt

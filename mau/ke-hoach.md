@@ -11,7 +11,7 @@ Dùng khi việc quá lớn cho một đề, theo `quy-trinh/ra-de.md` bước 5
 | 1 | | | — | | | Có / Không |
 
 ## Chi phí ước lượng
-<số việc con> việc × khoảng 30 lượt gọi AI = <tổng> lượt.
+<số việc con> việc × 40 đến 50 lượt gọi AI = <khoảng> lượt.
 
 ## Tiền nghiệm thất bại
 Giả sử một tháng sau kế hoạch này bị bỏ dở, ba lý do khả dĩ nhất và cách kế hoạch đã chặn:

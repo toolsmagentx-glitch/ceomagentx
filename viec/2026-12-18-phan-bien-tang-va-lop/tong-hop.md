@@ -172,4 +172,45 @@ Thứ tự chấm bù: lớp 0 và lớp 2 chạy xen kẽ, lớp 1 chạy khi l
 | Áp dụng rộng cho tài liệu vận hành hay mọi tài liệu | Nên sửa | Đã sửa trong quy trình, đề giữ nguyên | Phần H ghi chỉ gồm tài liệu vận hành; đề trỏ về phần H | 1, 2 |
 | Tiêu chí luật ra đề mới kiểm sự có mặt | Nên sửa | Không sửa đề | Hồ sơ đề của việc này đã có đủ các thứ phiếu nêu (mục 1, 5, 7) và lớp 1 đọc được. Ví dụ từ việc thật sẽ thành đề mẫu theo bước 8 của luật ra đề | — |
 
-- Lớp 0 · đóng · de-bai · mã e8fa55b6
+- Lớp 0 · đóng · de-bai · mã e8fa55b6-23e1df5b
+
+Từ quy trình 5.3, mã lớp 0 thêm mã của lời gốc. `de-tho.md` không đổi trong cả 8 lượt, nên mã 23e1df5b được thêm vào đầu các phiếu và danh sách phiếu của lớp 0; nội dung phiếu giữ nguyên.
+
+## Lớp 1 · Đúng đề · lượt 1
+
+**Bản được chấm:** ban-gop-1 · mã ccb620aa-e8fa55b6 · **Phiếu:** `luot-1-ban-gop-1-boi-codex.md`
+
+`ban-gop-1.md` của lần chấm bù lập bằng `gop-file.sh` từ các file hiện tại, cùng nội dung với `ban-gop-2.md`. Không dùng bản 4.0, vì ba lượt phải rơi vào bản sẽ trình.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Một phiếu chấm lại lớp 0 đủ để `lam` giao việc | Chặn | Đã sửa | Đúng theo đề. `lam` đòi lớp 0 đóng trên đúng đề và đúng lời gốc, có ca thử | 2 |
+| Chấm lại trên đúng mã đã đóng ra Chặn mà `kiem` bỏ qua | Chặn | Đã sửa | Đúng. Xét phiếu chấm lại trước, có ca thử | 2 |
+| Dòng miễn lớp 3 còn sót cho qua dù đề có tri thức nghề | Chặn | Đã sửa | Đúng. Đối chiếu mục 8 của đề hiện tại, có ca thử | 2 |
+| Chưa thấy ba phiếu của ChatGPT ở lớp 2 | Chặn | Không sửa bản, chỉ ra bằng chứng | Phiếu có sẵn, lượt 1 không gửi kèm: `cham/lop-2/luot-1-ban-gop-1-boi-codex.md` (bản 4.0), `luot-2-ban-gop-2-boi-codex.md` (mã 92ef086a, bản 5.0), `luot-3-ban-gop-2-boi-codex.md` (mã c745d180, bản 5.1), `luot-4-ban-gop-2-boi-codex.md` (mã ccb620aa, bản 5.2). Bốn bản khác nhau, xử lý từng lượt ghi ở các mục Lớp 2 trong file này | — |
+| Ca thử bản cuối đổi làm lệch nhiều lớp cùng lúc | Nên sửa | Đã sửa | Thêm ca chỉ một lớp đóng trên mã khác. Bài thử in "Đạt 99 · trượt 0" | — |
+
+## Lớp 2 · Logic · lượt 4
+
+**Bản được chấm:** ban-gop-2 · mã ccb620aa-e8fa55b6 (quy trình 5.2) · **Phiếu:** `luot-4-ban-gop-2-boi-claude.md`, `luot-4-ban-gop-2-boi-codex.md` · **Sau khi sửa:** quy trình 5.3
+
+Claude: không còn Chặn. ChatGPT: 6 Chặn. Theo luật C4, xét từng lỗi theo căn cứ, không theo việc hãng kia không thấy.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Bảng cụt được tính là 0 Chặn | Chặn | Đã sửa | Đúng, đã tái hiện. Đòi đúng tiêu đề, đủ cột, có dòng Chặn. Phiếu chỉ vào `cham/` sau khi qua kiểm này, nên lúc đóng lớp không kiểm khung lại từng lượt cũ | 1 |
+| Lời gốc đổi mà mã lớp 0 giữ nguyên; chấm lại chạy khi lớp 0 chưa có kết quả | Chặn | Đã sửa | Đúng | 1 |
+| Ảnh thay giữa lượt; đối chiếu lớp 6 chỉ trên chữ. Claude: ảnh không gắn với bản được chụp; Markdown chấm chữ thô | Chặn | Đã sửa | Đúng. Chụp ảnh theo mã, `anh/nguon.txt`, lớp 6 luôn cần ảnh và luôn chấm lại | 1 |
+| Đối chiếu dừng khi đề đổi; nhãn Giữ không cần căn cứ; thay đổi bắt buộc vẫn được Giữ. Claude: đối chiếu lại để xin kết luận khác | Chặn | Đã sửa, trừ một ý | Lỗi dừng là lỗi thật, đã thử. Bắt có căn cứ, và Chấm lại thì không đối chiếu nữa. Không để máy tự phân loại thay đổi: người đối chiếu nhận bảng C2 và là người ngoài, máy không phân biệt được đổi quyền với đổi chữ | 1 |
+| Từ lượt 2 chỉ kiểm lớp 0; phần mới muộn tính cả lượt cũ. Claude: cùng ý ở C7 | Chặn | Sửa phần tính lượt, giữ phần kiểm | C7 áp cho mọi phần mới, lệnh đòi đủ 3 lượt từ mốc. Các lớp trước vẫn được kiểm khi mở lớp sau và ở `kiem`, nên không bản nào tới Minh mà thiếu; kiểm ở từng lượt chỉ tốn thêm | 1 |
+| Lớp 6, 7 lệch lượt khi bị ngắt; bù trên bản đã đổi. Claude: lớp 6 kẹt khi lớp 7 đã xong | Chặn | Đã sửa | Đúng. Mở sổ cả hai trước khi gọi, bù trên bản chụp của lượt, lớp đã xong thì không chạy thêm | 1 |
+| Chấm chéo chỉ có Claude | Nên sửa | Đã sửa | Đúng | — |
+| Miễn lớp 3 không theo đề mới | Nên sửa | Đã sửa | Như lớp 1 | — |
+| Số phụ bếp cho việc khám phá sau mốc 5 việc | Nên sửa | Đã sửa | Luật ở `bep-truong.md` B xếp theo thứ tự xét, `ra-de.md` chỉ trỏ về | — |
+| Claude: lớp 1 chấm bù trên bản nào | Nên sửa | Đã sửa | Ghi ở mục Lớp 1 lượt 1 phía trên | — |
+| Claude: chi phí 30 lượt thấp hơn thực tế | Nên sửa | Đã sửa | Dự trù 40 đến 50 | 1 |
+| Claude: sơ đồ ghi lượt 5 là trần | Nên sửa | Đã sửa | — | 6 |
+| Đường dẫn có đuôi lạ; file sửa dở trên máy chưa qua cổng | Gợi ý | Đã sửa | Nhận mọi đuôi file; tên file trong repo không có dấu cách theo `AGENTS.md` mục 3; quét khoá cả bản sao | 5 |
+| Claude: câu ở F nói quá; mã ảnh theo đường dẫn tuyệt đối | Gợi ý | Đã sửa | — | — |
+
+- Lớp 2 · tính lượt từ 4 · phần H, sổ chạy, câu định nghĩa lỗi Chặn ở luật D (vào bản ở lượt 4)

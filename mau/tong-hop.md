@@ -14,6 +14,10 @@ Sau lượt cuối (từ lượt 3) không còn Chặn và không sửa thêm. M
 
 - Lớp <số> · đóng · <tên bản> · mã <mã phiên bản>
 
+Thêm phần mới giữa lớp (luật C7), tính đủ 3 lượt kể từ lượt đầu tiên chấm phần mới:
+
+- Lớp <số> · tính lượt từ <số> · <phần mới>
+
 Chạy thêm lượt mà bản không đổi, hoặc quá lượt 5 (luật C5):
 
 - Lớp <số> · mở lượt <số> · <đã đổi người, đổi căn cứ, hay thu hẹp phần nào>
