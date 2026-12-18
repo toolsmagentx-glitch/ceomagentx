@@ -73,6 +73,10 @@ tu_choi "một AI lỗi" "chưa xong" env HONG=claude "$R" cham "$V" 2
 rm -f "$GHI"/*; duoc "thay AI hết lượt" env AI="codex gemini" "$R" cham "$V" 2
 dung "thay người: chỉ gọi AI còn thiếu, không tăng lượt" test "$(ls "$GHI")" = "$(ls "$GHI" | grep gemini)" -a ! -f "$V/cham/lop-2/luot-2.can"
 dung "đề chấm không lẫn hàng của bảng tầng" test "$(cat "$GHI"/* | grep -c '2 · Làm')" = 0
+moi_cu="$V"; moi_viec g; tu_choi "Gemini hết lượt giữa chừng" "chưa xong" env AI="codex gemini" HONG=gemini "$R" cham "$V" 0
+rm -f "$GHI"/*; duoc "AI khác thay Gemini" env AI="codex claude" "$R" cham "$V" 0
+dung "thay Gemini: chỉ gọi Claude, vẫn lượt 1" test "$(ls "$GHI" | cut -d- -f1)" = claude -a ! -f "$V/cham/lop-0/luot-2.can" -a ! -f "$V/cham/lop-0/luot-1-de-bai-boi-gemini.md"
+V="$moi_cu"
 ghi 2 1; echo "sửa 2" > "$V/ban-gop-2.md"
 rm -f "$GHI"/*; duoc "lớp 2 lượt 2, người chấm mới" cham 2; ghi 2 2
 dung "người chấm mới nhận phiếu bàn giao" grep -q 'bàn giao cho bạn' "$GHI"/claude-*

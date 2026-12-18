@@ -7,13 +7,8 @@
 - **Thành công trông thế nào:** ở lần trình này, Minh có một bản thử đủ chắc để đem chạy một việc thật. Về sau, việc thật đó đi trọn từ lời thô tới bản trình, và lỗi Minh còn phải chỉ ra không phải lỗi mà một lớp đáng lẽ bắt được.
 - **Minh quyết định ở lần trình này:** cho dùng **bản thử** cho đúng một việc kế tiếp, hay trả lại. Chưa phải duyệt để áp dụng cho mọi việc.
 - **Việc kế tiếp phải là:** một tài liệu vận hành thật mà Minh sẽ dùng, ví dụ phạm vi ERP. Chưa phải phần mềm chạy được, vì lệnh `lam` chưa thu được mã.
-- **Hết bản thử khi đủ bốn điều**, lúc đó bếp trưởng mới trình Minh quyết định áp dụng rộng:
-  1. Việc kế tiếp đi đúng thứ tự từ lớp 0 tới `kiem` bằng AI thật.
-  2. Minh duyệt kết quả của việc đó.
-  3. Lớp nào từng để lọt lỗi cài thì đã thử lại với lỗi khác cùng loại và bắt được hết.
-  4. Lỗi Minh chỉ ra mà một lớp đáng lẽ bắt được thì đã sửa đúng nguyên nhân, và lớp đó bắt được lỗi cùng loại khi cài thử.
-
-  Thiếu điều nào thì vẫn là bản thử, và chạy thêm một việc nữa. Lượt gọi Gemini thật không nằm trong bốn điều này: đã có người thay, nên kiểm khi Gemini có lại lượt.
+- **Hết bản thử khi** đủ bốn điều ở phần H của `quy-trinh/ra-de-va-cham-cheo.md`. Thiếu điều nào thì vẫn là bản thử, và chạy thêm việc nào cũng hỏi Minh. Áp dụng rộng ở mốc đó chỉ gồm việc ra tài liệu. Phần mềm ERP có mốc thử riêng, ngoài phạm vi việc này.
+- Lượt gọi Gemini thật không phải điều kiện: đã có người thay, kiểm khi Gemini có lại lượt.
 
 ## 2. Đầu ra
 Các file trong repo, gộp thành một bản để chấm:
@@ -69,9 +64,10 @@ Cách đặt đề khác đã xét: mỗi lượt hai hãng chấm gộp mọi t
 - [ ] Lớp 2 có ít nhất ba phiếu của ChatGPT trên ba bản khác nhau, và `tong-hop.md` ghi xử lý giữa các lượt
 - [ ] Lệnh `kiem` từ chối trình khi có một trong ba: lớp chưa đủ 3 lượt, kết quả không thuộc đúng bản cuối, phiếu cuối còn Chặn; và cho qua khi lớp 3 được miễn đúng cách. Bài thử `cong-cu/thu-chay-viec.sh` gọi thẳng `kiem` cho từng điều kiện, mỗi ca chỉ hỏng đúng một điều, kèm một ca được trình. Chạy bài thử in ra “trượt 0”
 - [ ] Thứ tự được lệnh ép: chưa đóng lớp 0 trên đúng đề hiện tại thì không giao làm được, có ca thử
-- [ ] Mỗi phụ bếp có vai mặc định theo lớp và cách thay khi hết lượt. Bài thử có ca gọi Gemini giả đúng cú pháp `gemini -p`, và ca một AI hết lượt giữa chừng thì đổi sang AI khác mà lượt không tăng
+- [ ] Mỗi phụ bếp có vai mặc định theo lớp và cách thay khi hết lượt. Bài thử có ca gọi Gemini giả đúng cú pháp `gemini -p`, và ca chính Gemini hết lượt giữa chừng thì AI khác bù đúng phiếu thiếu mà lượt không tăng
 - [ ] Phần trước mục A của quy trình cho thấy đủ: ai làm gì, 5 tầng, 8 lớp, lặp mấy lượt, Minh duyệt lúc nào
 - [ ] Quy trình ghi chi phí ước tính cho một việc
+- [ ] Quy trình ghi đủ điều kiện hết bản thử: việc thật đi đúng thứ tự, Minh duyệt kết quả, lỗi cài bị lọt đã thử lại và bắt được hết, lỗi Minh chỉ ra đã sửa đúng nguyên nhân và thử lại. Mỗi điều có bằng chứng, có người đối chiếu, và Minh là người quyết định áp dụng rộng
 
 Hai tiêu chí bếp trưởng kiểm lúc trình, vì chỉ có kết quả khi việc xong:
 - [ ] Việc này qua được lệnh `kiem` bằng lượt gọi thật tới Claude Code và Codex CLI, phiếu lưu ở `cham/`

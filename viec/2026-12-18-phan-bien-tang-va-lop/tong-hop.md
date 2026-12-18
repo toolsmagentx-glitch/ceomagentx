@@ -125,3 +125,16 @@ Thứ tự chấm bù: lớp 0 và lớp 2 chạy xen kẽ, lớp 1 chạy khi l
 | Việc kế tiếp chưa có điều kiện chọn; Gemini có giữ trạng thái bản thử không | Nên sửa | Đã sửa | Tài liệu vận hành thật, chưa phải phần mềm. Gemini là phép kiểm bổ sung | 1 |
 | Bài thử chưa gọi thẳng `kiem` cho từng điều kiện | Nên sửa | Đã sửa | Thêm ca thiếu lượt và ca còn Chặn, mỗi ca hỏng đúng một điều | 1, 2 |
 | Danh sách đầu ra chung chung; bằng chứng Gemini giả không có ở mục 7 | Nên sửa | Đã sửa | Liệt kê 18 file; AI giả từ chối khi không được gọi bằng `-p` | 1 |
+
+## Lớp 0 · Đề · lượt 5
+
+**Bản được chấm:** de-bai · mã 53adb09a · **Phiếu:** `luot-5-de-bai-boi-codex.md`
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Điều kiện hết bản thử có trong đề, chưa có trong quy trình bàn giao | Chặn | Đã sửa | Đúng. Thêm phần H vào quy trình, đề trỏ về đó, thêm tiêu chí | 1, 2 |
+| Không rõ ai cho chạy việc thử tiếp theo | Nên sửa | Đã sửa | Minh, ghi ở `de-tho.md` của việc đó | 1, 2 |
+| Một ca tài liệu không đủ để áp dụng cho phần mềm | Nên sửa | Đã sửa, thu hẹp phạm vi | Đúng. Tách mốc thử phần mềm ra ngoài | 1, 2 |
+| Chưa thử chiều chính Gemini hết lượt | Nên sửa | Đã sửa | Thêm ca thử | 1 |
+
+- Lớp 0 · mở lượt 6 · thu hẹp phạm vi: áp dụng rộng chỉ gồm việc ra tài liệu, phần mềm ERP tách thành mốc thử riêng
