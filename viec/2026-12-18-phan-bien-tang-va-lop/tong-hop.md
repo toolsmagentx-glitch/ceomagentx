@@ -493,3 +493,7 @@ Claude: "Dùng được". ChatGPT: 1 Chặn.
 | ChatGPT: tiêu chuẩn chấm đổi mà bản giữ nguyên thì lớp liên quan có thể được Giữ | Nên sửa | Đã sửa bằng lệnh | Đúng. Lệnh tự nhận file tiêu chuẩn nào đổi và buộc lớp đó chấm lại, có ca thử | — |
 | Cả hai: F và C1 nói khác nhau về dòng "mở lại" | Nên sửa | Đã sửa | — | — |
 | Claude: "phiếu chấm lại" đọc được hai cách; chạy thêm lượt trên bản nào | Gợi ý | Đã sửa | — | — |
+
+ChatGPT còn Chặn 5 lượt liền (11 tới 15), nên theo luật C5 phải thu hẹp. Lỗi của năm lượt này: tên bản khi miễn lớp 3, bằng chứng bị rút, thứ tự lập bản cuối, phiếu Giữ sau khi mở lại, sửa sau khi Minh duyệt. Tất cả đã sửa. Phần tách là việc liệt kê cho hết các tình huống hồ sơ hỏng (`viec-sau.md` mục 4); thay vào đó quy trình có luật C8: chưa có luật thì chọn cách chặt hơn.
+
+- Lớp 2 · thu hẹp · lượt 16 · tách việc liệt kê hết tình huống hồ sơ hỏng sau khi đóng, ghi ở viec-sau.md mục 4; luật C8 làm mặc định
