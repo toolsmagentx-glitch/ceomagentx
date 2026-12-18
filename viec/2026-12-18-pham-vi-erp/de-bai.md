@@ -36,5 +36,6 @@ Tên **Studio**, **Academy**, **MagentX**, **ERP** như trên. Thuật ngữ đ�
 
 ## 8. Tiêu chuẩn và tri thức áp dụng
 - `tri-thuc/van-hanh.md`: phần A và B
+- `tieu-chuan/logic.md`
 - `tieu-chuan/ngon-ngu.md`: phần A, B và mục C2
 - `tieu-chuan/ui-ux.md`: phần A, B và mục C2, C5

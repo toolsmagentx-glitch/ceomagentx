@@ -1,10 +1,10 @@
 # Tri thức nghề: vận hành · MagentX
 
-**Phiên bản 1.0 · Cập nhật gần nhất: 18/12/2026**
+**Phiên bản 1.1 · Cập nhật gần nhất: 18/12/2026**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
-Loại việc đầu tiên Superthinking tập trung làm giỏi: hệ điều hành của công ty, đích là ERP MagentX. Bếp trưởng đọc file này khi ra đề, phụ bếp đọc khi chấm vòng 2.
+Loại việc đầu tiên Superthinking tập trung làm giỏi: hệ điều hành của công ty, đích là ERP MagentX. Bếp trưởng đọc file này khi ra đề, phụ bếp đọc khi chấm lớp 3 · Chuyên môn.
 
 ## A. Bản đồ tầng Hệ điều hành
 
@@ -34,7 +34,7 @@ Bản đồ có 5 tầng: Hướng đi, Dòng tạo giá trị, Nguồn lực, H
 
 **Cách đọc cho ERP:** ba nhóm đầu là *việc* công ty phải chạy, nhóm Công cụ quản trị là *nơi* việc đó chạy. ERP tốt là nơi ba nhóm đầu chạy được trên cùng một dữ liệu, không phải một phần mềm đứng riêng.
 
-## B. Chuẩn chuyên môn khi chấm vòng 2
+## B. Chuẩn chuyên môn khi chấm lớp 3
 
 Bản khởi đầu do Claude soạn từ thực hành quản trị phổ biến. Chưa phải chuẩn riêng của MagentX: Minh duyệt và bổ sung từ tài liệu của mình.
 
@@ -54,8 +54,9 @@ Bản khởi đầu do Claude soạn từ thực hành quản trị phổ biến
 
 | Ngày | Minh góp ý | Quy tắc rút ra | Kiểm ở |
 |---|---|---|---|
-| 18/12/2026 | “phát triển cái luồng này thông minh, và tập trung làm 1 loại việc tốt nhất … phần vận hành … làm ra một ERP chất lượng nhất” | Loại việc đầu tiên là vận hành. Có file tri thức nghề riêng làm chuẩn cho ra đề và chấm vòng 2 | Cả file |
+| 18/12/2026 | “phát triển cái luồng này thông minh, và tập trung làm 1 loại việc tốt nhất … phần vận hành … làm ra một ERP chất lượng nhất” | Loại việc đầu tiên là vận hành. Có file tri thức nghề riêng làm chuẩn cho ra đề và chấm lớp Chuyên môn | Cả file |
 
 ## Nhật ký
 
+- 18/12/2026 · 1.1 · Đổi "vòng 2" thành lớp 3 · Chuyên môn theo quy trình 3.0.
 - 18/12/2026 · 1.0 · Bản đầu: bản đồ tầng Hệ điều hành từ ảnh Minh gửi, 11 chuẩn chuyên môn khởi đầu cho vòng 2.

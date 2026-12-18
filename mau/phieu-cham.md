@@ -1,6 +1,6 @@
 # Phiếu chấm: <ban-a>
 
-**Người chấm:** <ai> · **Ngày:** <dd/mm/yyyy> · **Vòng:** <1 Đúng | 2 Sâu | 3 Rõ>
+**Người chấm:** <ai> · **Ngày:** <dd/mm/yyyy> · **Lớp:** <1 Đúng đề | 2 Logic | 3 Chuyên môn | 4 Giao diện | 5 Văn phong>
 
 ## Kết luận
 <Dùng được | Sửa rồi dùng | Làm lại>. <Một câu lý do.>

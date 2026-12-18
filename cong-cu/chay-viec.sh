@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Chạy bước làm và các vòng chấm mù của quy-trinh/ra-de-va-cham-cheo.md.
+# Chạy bước làm và các lớp chấm mù của quy-trinh/ra-de-va-cham-cheo.md.
 #
 #   cong-cu/chay-viec.sh lam  viec/<ngày>-<tên-việc>
-#   cong-cu/chay-viec.sh cham viec/<ngày>-<tên-việc> <vòng 1|2|3>
-#   AI="claude codex gemini" cong-cu/chay-viec.sh lam viec/...
+#   cong-cu/chay-viec.sh cham viec/<ngày>-<tên-việc> <lớp 1-5>
+#   AI="claude codex gemini" cong-cu/chay-viec.sh lam viec/...   # AI đổi danh sách phụ bếp
 #
 # Cần: thư mục việc có de-bai.md. Các AI chạy song song, mỗi AI trong một bản sao tạm
 # của repo không có thư mục viec/, nên không thấy bản của nhau.
@@ -13,7 +13,7 @@ GOC="$(cd "$(dirname "$0")/.." && pwd)"
 BUOC="${1:-}"
 VIEC="${2:-}"
 AI_LIST="${AI:-claude codex}"
-VONG="${3:-}"
+LOP="${3:-}"
 
 loi() { echo "Lỗi: $*" >&2; exit 1; }
 
@@ -21,9 +21,6 @@ loi() { echo "Lỗi: $*" >&2; exit 1; }
 [ -n "$VIEC" ] || loi "thiếu thư mục việc, ví dụ viec/2026-12-18-pham-vi-erp"
 VIEC="$(cd "$VIEC" && pwd)"
 [ -f "$VIEC/de-bai.md" ] || loi "chưa có $VIEC/de-bai.md"
-for ai in $AI_LIST; do
-  command -v "$ai" >/dev/null || loi "máy chưa có lệnh $ai"
-done
 
 NHAT_KY="$VIEC/nhat-ky"
 mkdir -p "$NHAT_KY"
@@ -58,6 +55,7 @@ goi_ai() {
 }
 
 buoc_lam() {
+  local ai; for ai in $AI_LIST; do command -v "$ai" >/dev/null || loi "máy chưa có lệnh $ai"; done
   local tam="$VIEC/.tam"; mkdir -p "$tam" "$VIEC/ban-lam"
   [ -f "$VIEC/danh-tinh.txt" ] && loi "việc này đã làm rồi (có danh-tinh.txt). Xoá ban-lam/ và danh-tinh.txt nếu muốn làm lại."
   local de="$tam/de-lam.md"
@@ -90,53 +88,70 @@ buoc_lam() {
   echo "Xong. Bản làm ở ban-lam/, danh tính ở danh-tinh.txt (chưa mở cho người chấm)."
 }
 
-# cham_mot <tên bản> <file bản> <ai> <vòng> <thư mục phiếu>
+# Phụ bếp chấm mặc định cho từng lớp, theo phần B của quy trình. Đổi bằng biến AI.
+lop_ai_mac_dinh() {
+  case "$1" in
+    1) echo "claude codex" ;;   # Đúng đề: chấm chéo các bản làm
+    2) echo "claude codex" ;;   # Logic: luôn ít nhất hai hãng
+    3) echo "codex" ;;          # Chuyên môn
+    4) echo "gemini" ;;         # Giao diện. Gemini hết lượt thì chạy AI="claude"
+    5) echo "codex" ;;          # Văn phong
+  esac
+}
+
+# cham_mot <tên bản> <file bản> <ai> <lớp> <thư mục phiếu>
 cham_mot() {
-  local ban="$1" file="$2" ai="$3" vong="$4" ra="$5" ngay; ngay="$(date +%d/%m/%Y)"
-  local de="$VIEC/.tam/de-cham-v$vong-$ban-$ai.md"
+  local ban="$1" file="$2" ai="$3" lop="$4" ra="$5" ngay; ngay="$(date +%d/%m/%Y)"
+  local de="$VIEC/.tam/de-cham-lop$lop-$ban-$ai.md" noi; noi="$(tao_ban_sao "$ai" tieu-chuan)"
+  local co_anh=""
+  if [ "$lop" = 4 ] && [ -d "$VIEC/anh" ]; then cp -R "$VIEC/anh" "$noi/anh"; co_anh=1; fi
   {
     echo "Bạn chấm một bản làm trong quy trình ra đề và chấm chéo của MagentX. Bạn không biết bản này do ai làm."
-    echo "Đây là vòng $vong. Chỉ soi trọng tâm của vòng này. Lỗi ngoài trọng tâm ghi ở mức Gợi ý."
-    echo "Đọc AGENTS.md, luật chấm dưới đây, và các file tiêu chuẩn, tri thức mà đề và trọng tâm vòng nêu, trong thư mục hiện tại."
-    echo "Viết phiếu chấm đúng khung mau/phieu-cham.md. Điền Người chấm: $ai, Ngày: $ngay, Vòng: $vong, tên bản: $ban."
+    echo "Đây là lớp $lop. Chỉ soi thứ của lớp này, theo căn cứ của lớp. Lỗi ngoài lớp ghi ở mức Gợi ý."
+    echo "Đọc AGENTS.md, luật chấm dưới đây, và file căn cứ của lớp, trong thư mục hiện tại."
+    [ -n "$co_anh" ] && echo "Thư mục anh/ có ảnh chụp bản hiển thị thật. Xem ảnh trước khi chấm."
+    echo "Viết phiếu chấm đúng khung mau/phieu-cham.md. Điền Người chấm: $ai, Ngày: $ngay, Lớp: $lop, tên bản: $ban."
     echo "Chỉ trả về phiếu chấm dạng Markdown, không lời dẫn."
-    echo; echo "<trong-tam-vong>"
-    echo "| Vòng | Câu hỏi | Căn cứ chấm | Lỗi Chặn điển hình |"; echo "|---|---|---|---|"
-    grep "^| \*\*$vong · " "$GOC/quy-trinh/ra-de-va-cham-cheo.md"
-    echo "</trong-tam-vong>"
+    echo; echo "<lop-cham>"
+    echo "| Lớp | Câu hỏi | Căn cứ chấm | Phụ bếp chấm mặc định | Lỗi Chặn điển hình |"
+    echo "|---|---|---|---|---|"
+    grep "^| \*\*$lop · " "$GOC/quy-trinh/ra-de-va-cham-cheo.md"
+    echo "</lop-cham>"
     echo; echo "<luat-cham>"
     sed -n '/^## D\. Luật chấm/,/^## E\./p' "$GOC/quy-trinh/ra-de-va-cham-cheo.md" | sed '$d'
     echo "</luat-cham>"
     echo; echo "<de-bai>"; cat "$VIEC/de-bai.md"; echo "</de-bai>"
     echo; echo "<ban-can-cham ten=\"$ban\">"; cat "$file"; echo "</ban-can-cham>"
   } > "$de"
-  goi_ai "$ai" "$(tao_ban_sao "$ai" tieu-chuan)" "$de" "$ra/$ban-boi-$ai.md"
+  goi_ai "$ai" "$noi" "$de" "$ra/$ban-boi-$ai.md"
 }
 
 buoc_cham() {
-  local vong="${VONG:-}"
-  case "$vong" in 1|2|3|4|5) ;; *) loi "thiếu số vòng, ví dụ: cong-cu/chay-viec.sh cham $2 1" ;; esac
+  local lop="${LOP:-}"
+  case "$lop" in 1|2|3|4|5) ;; *) loi "thiếu số lớp 1 đến 5, ví dụ: cong-cu/chay-viec.sh cham viec/... 1" ;; esac
   [ -f "$VIEC/danh-tinh.txt" ] || loi "chưa có bản làm. Chạy bước lam trước."
-  local ra="$VIEC/cham/vong-$vong"; mkdir -p "$VIEC/.tam" "$ra"
-  echo "Vòng $vong · chấm mù"
-  local pids="" ban chu_ban ai
-  if [ "$vong" = 1 ]; then
+  local ds_ai="${AI:-$(lop_ai_mac_dinh "$lop")}" ai
+  for ai in $ds_ai; do command -v "$ai" >/dev/null || loi "máy chưa có lệnh $ai"; done
+  local ra="$VIEC/cham/lop-$lop"; mkdir -p "$VIEC/.tam" "$ra"
+  echo "Lớp $lop · chấm mù: $ds_ai"
+  local pids="" ban chu_ban
+  if [ "$lop" = 1 ]; then
     while read -r ban chu_ban; do
-      for ai in $AI_LIST; do
+      for ai in $ds_ai; do
         [ "$ai" = "$chu_ban" ] && continue
         cham_mot "$ban" "$VIEC/ban-lam/$ban.md" "$ai" 1 "$ra" & pids="$pids $!"
       done
     done < "$VIEC/danh-tinh.txt"
   else
-    ban="ban-gop-$((vong-1))"
-    [ -f "$VIEC/$ban.md" ] || loi "chưa có $ban.md. Bếp trưởng gộp xong vòng $((vong-1)) rồi mới chấm vòng $vong."
-    for ai in $AI_LIST; do
-      cham_mot "$ban" "$VIEC/$ban.md" "$ai" "$vong" "$ra" & pids="$pids $!"
+    ban="ban-gop-$((lop-1))"
+    [ -f "$VIEC/$ban.md" ] || loi "chưa có $ban.md. Bếp trưởng sửa xong lớp $((lop-1)) rồi mới chấm lớp $lop."
+    for ai in $ds_ai; do
+      cham_mot "$ban" "$VIEC/$ban.md" "$ai" "$lop" "$ra" & pids="$pids $!"
     done
   fi
   local hong=0; for p in $pids; do wait "$p" || hong=1; done
   [ "$hong" = 0 ] || loi "có phiếu chấm chưa xong, xem nhat-ky/."
-  echo "Xong. Phiếu chấm ở cham/vong-$vong/. Bước tiếp: bếp trưởng sửa theo quy-trinh/bep-truong.md phần C."
+  echo "Xong. Phiếu chấm ở cham/lop-$lop/. Bước tiếp: bếp trưởng sửa theo quy-trinh/bep-truong.md phần C."
 }
 
 "buoc_$BUOC"

@@ -23,12 +23,13 @@ Viết theo `quy-trinh/bep-truong.md` phần A và mục C6 của `tieu-chuan/ng
 *Mỗi giới hạn kèm lý do một vế.*
 
 ## 7. Tiêu chí nghiệm thu
-*Câu kiểm được, đúng hoặc sai. Người chấm vòng 1 dùng đúng danh sách này. Ít nhất một tiêu chí lấy từ file tri thức nghề.*
+*Câu kiểm được, đúng hoặc sai. Người chấm lớp 1 dùng đúng danh sách này. Ít nhất một tiêu chí lấy từ file tri thức nghề.*
 
 - [ ] 
 - [ ] 
 
 ## 8. Tiêu chuẩn và tri thức áp dụng
-- `tri-thuc/<loại việc>.md`: căn cứ chấm vòng 2
+- `tri-thuc/<loại việc>.md`: căn cứ chấm lớp 3 · Chuyên môn
+- `tieu-chuan/logic.md`: căn cứ chấm lớp 2 · Logic
 - `tieu-chuan/ngon-ngu.md`: phần A, B và mục <C?>
 - `tieu-chuan/ui-ux.md`: phần A, B và mục <C?> (nếu có hình thức trình bày)
