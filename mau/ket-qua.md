@@ -1,6 +1,6 @@
 # Kết quả: <tên việc>
 
-**Minh duyệt ngày:** <dd/mm/yyyy> · **Kết luận:** <Duyệt | Trả lại> · **Bản được duyệt:** ban-cuoi.md · mã <8 ký tự>
+**Minh duyệt ngày:** <dd/mm/yyyy> · **Kết luận:** <Duyệt | Trả lại> · **Bản được duyệt:** ban-cuoi.md · mã <mã phiên bản mà lệnh `kiem` in ra>
 
 Sửa sau khi duyệt thì chấm lại lớp bị ảnh hưởng theo luật C2 của quy trình trước khi dùng.
 

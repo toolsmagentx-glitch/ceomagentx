@@ -4,7 +4,7 @@ Việc này chấm chính quy trình. Theo quy trình 5.0, lớp 0 và 1 từng 
 
 - Lớp 3 · không áp dụng · chưa có file tri thức nghề cho thiết kế quy trình; chuẩn nghề vận hành không áp cho tài liệu này
 
-Bản chấm tạo bằng: `cong-cu/gop-file.sh viec/2026-12-18-phan-bien-tang-va-lop/ban-gop-<số>.md quy-trinh/ra-de-va-cham-cheo.md quy-trinh/ra-de.md quy-trinh/bep-truong.md quy-trinh/bang-diem-ai.md tieu-chuan/logic.md tieu-chuan/nhat-quan.md tieu-chuan/an-toan.md tri-thuc/van-hanh.md mau/ke-hoach.md mau/de-bai.md mau/phieu-cham.md mau/tong-hop.md mau/ket-qua.md cong-cu/chay-viec.sh cong-cu/thu-chay-viec.sh cong-cu/gop-file.sh AGENTS.md`
+Bản chấm tạo bằng: `cong-cu/gop-file.sh viec/2026-12-18-phan-bien-tang-va-lop/ban-gop-<số>.md quy-trinh/ra-de-va-cham-cheo.md quy-trinh/ra-de.md quy-trinh/bep-truong.md quy-trinh/bang-diem-ai.md tieu-chuan/logic.md tieu-chuan/nhat-quan.md tieu-chuan/an-toan.md tri-thuc/van-hanh.md mau/ke-hoach.md mau/de-bai.md mau/ban-giao.md mau/phieu-cham.md mau/tong-hop.md mau/ket-qua.md cong-cu/chay-viec.sh cong-cu/thu-chay-viec.sh cong-cu/gop-file.sh AGENTS.md`
 
 ## Lớp 2 · Logic · lượt 1
 
@@ -68,3 +68,38 @@ Ngoài phiếu, theo lời mới của Minh về ra đề: thêm `quy-trinh/ra-d
 | Lựa chọn thiết kế lẫn với quyết định của Minh; chưa ghi Mun soi ở đâu | Nên sửa | Đã sửa | Đúng. Thêm hai dòng ở mục 4, một dòng ở mục 5 | — |
 
 Ngoài phiếu: bộ quét khoá bí mật của lệnh đã dừng lượt 3 lớp Logic vì bài thử chứa một khoá giả viết liền. Đã tách chuỗi khoá giả, không nới bộ quét.
+
+## Lớp 0 · Đề · lượt 2
+
+**Bản được chấm:** de-bai · mã ccff4a84 · **Phiếu:** `luot-2-de-bai-boi-codex.md`
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Chấm bù không chứng minh được thứ tự từ đầu; chưa đo khả năng bắt lỗi | Chặn | Đã sửa, không chạy lại từ đầu | Đúng. Đề nói rõ giới hạn của bằng chứng: thứ tự do lệnh ép, có ca thử; ca thật đúng thứ tự là việc kế tiếp, quy trình ghi trạng thái bản thử. Thêm tiêu chí kiểm người chấm bằng lỗi cài. Chạy lại từ đầu cho chính tài liệu này tốn khoảng 30 lượt mà bản làm sẽ trùng bản đang có | 1 |
+| Tiêu chí bắt đủ 3 lượt ở mọi lớp trong khi lớp 3 được miễn | Chặn | Đã sửa | Đúng. Ghi rõ điều kiện miễn và ca thử | 1 |
+| Ghi Mun chấm mọi lớp như lời Minh đã chốt; chưa nói năm tầng bàn giao gì | Nên sửa | Đã sửa | Đúng. Lời Minh ứng với ba lượt lớp 2, phần còn lại là lựa chọn thiết kế | — |
+| Muốn kết luận "tốt hơn" phải so hai cách | Nên sửa | Đã sửa | Đúng. Bỏ kết luận so sánh, chỉ theo dõi | — |
+| Dòng rơi ra ngoài bảng | Gợi ý | Đã sửa | — | — |
+
+## Lớp 2 · Logic · lượt 3
+
+**Bản được chấm:** ban-gop-2 · mã c745d180 (quy trình 5.1, lần đầu có phần ra đề) · **Phiếu:** `luot-3-ban-gop-2-boi-claude.md`, `luot-3-ban-gop-2-boi-codex.md` · **Sau khi sửa:** quy trình 5.2
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Cả hai: dòng "giữ kết quả" là lời khai của bếp trưởng | Chặn | Đã sửa | Đúng. Bỏ hẳn lời khai. Thay bằng phiếu đối chiếu do hãng khác Claude đọc phần khác nhau rồi kết luận từng lớp. Đề nghị của Claude bắt lớp 7 chấm lại mọi lần được thay bằng cách này, vì phiếu đối chiếu đã là một người ngoài đọc đúng phần đổi | Chưa lớp nào đóng |
+| Cả hai: đề đổi mà phiếu các lớp sau vẫn còn giá trị | Chặn | Đã sửa | Đúng. Mã phiên bản gồm cả mã đề. `lam` và mọi lượt kiểm lớp 0 trên đề hiện tại | — |
+| ChatGPT: phiếu thiếu bảng được đếm là 0 Chặn. Claude: "Chặn (cũ)" không được đếm | Chặn | Đã sửa | Đúng. Phiếu sai khung hoặc có mức lạ bị loại; mọi ô bắt đầu bằng Chặn đều đếm | — |
+| ChatGPT: file đổi giữa lúc chấm, ảnh không nằm trong mã | Chặn | Đã sửa | Đúng. Gửi từ bản chụp theo mã; lớp 6 thêm mã ảnh; `kiem` so bản gộp với file gốc | — |
+| ChatGPT: AI hết lượt giữa chừng thì không đổi được người; lớp 6, 7 lệch lượt | Chặn | Đã sửa | Đúng. Đổi người ngay trong lượt; kiểm điều kiện cả hai lớp trước khi gọi | — |
+| ChatGPT: một bản làm do `lam` tạo bị rẽ vào chấm chéo | Chặn | Đã sửa | Đúng. Chọn nhánh theo số bản làm; luôn có người chấm khác người làm | — |
+| Cả hai: sau lượt 5 không có lối ra; đổi người mà bản không đổi thì bị từ chối | Chặn | Đã sửa | Đúng. Dòng "mở lượt" kèm điều đã đổi | — |
+| Cả hai: luật ra đề bước 5 trái luật bếp trưởng B; "5 dòng" và "5 việc" | Nên sửa | Đã sửa | Một luật ở `bep-truong.md` B, mốc là 5 việc cùng loại | — |
+| Cả hai: kiểm nguồn bỏ qua file ở thư mục gốc | Nên sửa | Đã sửa | Đúng | — |
+| ChatGPT: chưa có đường đưa bản chạy tới người chấm | Nên sửa | Sửa một phần | Hồ sơ bàn giao `mau/ban-giao.md` là bản được chấm, commit nằm trong hồ sơ nên gắn được phiên bản. Phần lệnh chờ Minh chốt nền tảng ERP; lệnh từ chối loại việc này tới lúc đó | — |
+| ChatGPT: kiểm lỗi cài không qua kiểm hai hãng | Nên sửa | Không sửa | Đây là phép đo từng người chấm, hai hãng không có nghĩa. Đã ghi rõ ngoại lệ ở phần E | — |
+| Claude: lệnh không chặn lớp chỉ có Claude chấm | Nên sửa | Đã sửa | Đúng | — |
+| Claude: thêm file luật mới giữa lớp 2, chưa có luật cho lời Minh nói thêm | Nên sửa | Đã sửa | Luật C7. Ở việc này phần ra đề được tính lượt 1 là lượt 3 của lớp 2, nên lớp 2 chỉ đóng sớm nhất sau lượt 5 | — |
+| ChatGPT: bản sao chứa mọi file Git | Gợi ý | Không sửa | File đã lên Git nằm ở repo công khai, nên không có gì cần giấu người chấm; cắt bớt lại dễ thiếu căn cứ | — |
+
+Thứ tự chấm bù: lớp 0 và lớp 2 chạy xen kẽ, lớp 1 chạy khi lớp 0 đã đóng. Trước khi mở lớp 4, cả ba lớp phải có kết quả cho cùng một bản và một đề. Bài thử lệnh: 71 phép thử đạt.

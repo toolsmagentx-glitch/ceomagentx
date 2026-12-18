@@ -10,7 +10,7 @@ Viết theo `quy-trinh/ra-de.md`. Việc con của việc lớn thì ghi đườ
 - **Dùng để:** *ai quyết định hoặc làm gì tiếp theo*
 
 ## 2. Đầu ra
-*Hình thức, nơi lưu, độ dài ước chừng nếu đã biết. Phần mềm chạy được thì thêm: nơi đặt mã, lệnh mở, tài khoản thử cho từng vai, dữ liệu thử, các ca nghiệm thu theo vai.*
+*Hình thức, nơi lưu, độ dài ước chừng nếu đã biết. Phần mềm chạy được thì thêm các ca nghiệm thu theo vai, và đầu ra kèm hồ sơ theo `mau/ban-giao.md`.*
 
 ## 3. Người dùng đầu ra
 *Ai đọc hoặc dùng, họ đang biết gì, chờ gì.*

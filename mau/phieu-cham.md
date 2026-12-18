@@ -1,6 +1,6 @@
 # Phiếu chấm: <ban-a>
 
-**Bản được chấm:** <tên bản> · mã <8 ký tự, lệnh chạy điền> · **Lượt:** <số | lai>
+**Bản được chấm:** <tên bản> · mã <lệnh chạy điền> · **Lượt:** <số | lai>
 
 **Người chấm:** <ai> · **Ngày:** <dd/mm/yyyy> · **Lớp:** <0 Đề | 1 Đúng đề | 2 Logic | 3 Chuyên môn | 4 Nhất quán | 5 An toàn | 6 Giao diện | 7 Văn phong>
 
@@ -21,7 +21,7 @@
 |---|---|---|
 
 ## Lỗi của bản này
-*Gồm lỗi mới, và lỗi cũ chưa đóng hoặc đóng sai. Giữ nguyên tên mục và tên ba mức, lệnh đọc bảng này.*
+*Gồm lỗi mới, và lỗi cũ chưa đóng hoặc đóng sai. Lệnh đọc bảng này và loại phiếu sai khung: giữ nguyên tên mục và dòng tiêu đề, cột Mức chỉ ghi đúng Chặn, Nên sửa hoặc Gợi ý.*
 
 | Mức | Vị trí | Lỗi | Căn cứ | Cách sửa |
 |---|---|---|---|---|

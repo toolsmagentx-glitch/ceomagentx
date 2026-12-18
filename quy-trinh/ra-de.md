@@ -1,6 +1,6 @@
 # Luật ra đề · MagentX
 
-**Phiên bản 1.1 · Cập nhật gần nhất: 18/12/2026**
+**Phiên bản 1.2 · Cập nhật gần nhất: 18/12/2026**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
@@ -30,7 +30,7 @@ Liệt kê mọi điều chưa biết có thể đổi kết quả, rồi xếp 
 |---|---|
 | Tra được | Bếp trưởng tự tra: repo, tri thức, việc cũ, nguồn ngoài. Không hỏi Minh |
 | Giả định an toàn | Sai cũng không hỏng việc, sửa sau được. Ghi rõ là giả định trong đề |
-| Phải hỏi Minh | Đổi kết luận, chỉ Minh biết. Gom một lần, mỗi câu kèm phương án mặc định. Làm tiếp trên phương án mặc định trong lúc chờ, trừ quyết định khó đảo ngược thì dừng đúng phần đó |
+| Phải hỏi Minh | Đổi kết luận, chỉ Minh biết. Gom một lần, mỗi câu kèm phương án mặc định. Làm tiếp trên phương án mặc định trong lúc chờ, trừ quyết định khó đảo ngược thì dừng đúng phần đó. Minh trả lời khác phương án mặc định thì sửa đề và theo luật C7 của quy trình |
 
 Tách bốn thứ khi ghi vào đề: **thực tế** (có nguồn), **mục tiêu**, **giả định**, **quyết định đã chốt**.
 
@@ -49,7 +49,7 @@ Một đề chỉ một đầu ra, một lượt làm đọc xong. Việc lớn 
 - Chia phase và việc con. Mỗi việc con là một đề riêng, đi riêng qua tám lớp.
 - Thứ tự theo phụ thuộc: việc sau không cần đầu ra của việc chưa làm.
 - Đánh dấu **điểm Minh duyệt**: chỗ quyết định khó đảo ngược, trước khi việc sau xây lên.
-- Chọn cách giao: việc **khám phá** (nhiều phương án đáng xét) cho nhiều phụ bếp cùng làm; việc **thực thi** (đã rõ cách) giao một phụ bếp hợp nhất.
+- Ghi việc là **khám phá** (nhiều phương án đáng xét) hay **thực thi** (đã rõ cách). Số phụ bếp làm theo `quy-trinh/bep-truong.md` phần B: khám phá luôn nhiều phụ bếp; thực thi giao một phụ bếp, nhưng chỉ khi loại việc đó đã đủ 5 việc trong bảng điểm.
 - Ước lượng số lượt gọi AI để Minh thấy chi phí trước.
 
 ### 6. Đặt tiêu chí đạt
@@ -85,5 +85,6 @@ Sau khi Minh duyệt, bếp trưởng nhìn lại đề:
 
 ## Nhật ký
 
+- 18/12/2026 · 1.2 · Cách chọn số phụ bếp trỏ về luật bếp trưởng; Minh trả lời sau thì sửa đề và chấm lại theo luật C7.
 - 18/12/2026 · 1.1 · Nối với cổng dữ liệu và số lượt của quy trình 5.1; phương án mặc định không áp cho quyết định khó đảo ngược.
 - 18/12/2026 · 1.0 · Bản đầu: tám bước ra đề, năm câu kiểm đề tốt, đề mẫu và bảng chất lượng đề.
