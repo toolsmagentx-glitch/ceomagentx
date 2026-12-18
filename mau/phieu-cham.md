@@ -7,6 +7,8 @@
 ## Kết luận
 <Dùng được | Sửa rồi dùng | Làm lại>. <Một câu lý do.>
 
+**Ảnh đã xem:** <chỉ lớp 6: tên từng ảnh đã mở xem>
+
 ## Lỗi lượt trước
 *Từ lượt 2. Mỗi lỗi trong phiếu lượt trước được gửi kèm.*
 

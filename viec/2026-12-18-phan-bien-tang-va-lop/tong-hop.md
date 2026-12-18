@@ -174,7 +174,7 @@ Thứ tự chấm bù: lớp 0 và lớp 2 chạy xen kẽ, lớp 1 chạy khi l
 
 - Lớp 0 · đóng · de-bai · mã e8fa55b6-23e1df5b
 
-Từ quy trình 5.3, mã lớp 0 thêm mã của lời gốc. `de-tho.md` không đổi trong cả 8 lượt, nên mã 23e1df5b được thêm vào đầu các phiếu và danh sách phiếu của lớp 0; nội dung phiếu giữ nguyên.
+Từ quy trình 5.3, mã lớp 0 thêm mã của lời gốc. `de-tho.md` không đổi trong cả 8 lượt, nên mã 23e1df5b được thêm vào đầu các phiếu và danh sách phiếu của lớp 0; nội dung phiếu giữ nguyên. Kiểm được bằng Git: `de-tho.md` sửa lần cuối ở commit 7bc8c9b, trước khi lượt 1 lớp 0 chạy.
 
 ## Lớp 1 · Đúng đề · lượt 1
 
@@ -214,3 +214,38 @@ Claude: không còn Chặn. ChatGPT: 6 Chặn. Theo luật C4, xét từng lỗi
 | Claude: câu ở F nói quá; mã ảnh theo đường dẫn tuyệt đối | Gợi ý | Đã sửa | — | — |
 
 - Lớp 2 · tính lượt từ 4 · phần H, sổ chạy, câu định nghĩa lỗi Chặn ở luật D (vào bản ở lượt 4)
+
+## Lớp 1 · Đúng đề · lượt 2
+
+**Bản được chấm:** ban-gop-1 · mã d6a66de4-e8fa55b6 · **Phiếu:** `luot-2-ban-gop-1-boi-codex.md`
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Chấm lại đúng đề đã đóng ra Chặn mà `lam` vẫn giao | Chặn | Đã sửa | Đúng. `lam` và mọi bước khác dùng chung một điều kiện cho lớp 0, có ca thử | 2 |
+| Kết quả đã bị bác ở bản A vẫn được đối chiếu sang bản B | Chặn | Đã sửa | Đúng. Mã bị bác không còn làm gốc đối chiếu, có ca thử | 2 |
+| Không mở được ba phiếu của ChatGPT ở lớp 2 | Chặn | Đã sửa | Đúng, người chấm không có file. `bang-chung.txt` gửi kèm phiếu và file này cho lớp 1 | — |
+| Ca thử lời gốc chạy trên đề đã đổi | Nên sửa | Đã sửa | Đúng | — |
+
+## Lớp 2 · Logic · lượt 5
+
+**Bản được chấm:** ban-gop-2 · mã d6a66de4-e8fa55b6 (quy trình 5.3) · **Phiếu:** `luot-5-ban-gop-2-boi-claude.md`, `luot-5-ban-gop-2-boi-codex.md` · **Sau khi sửa:** quy trình 5.4
+
+Claude: không còn Chặn. ChatGPT: 6 Chặn, đều ở lệnh chạy.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Lớp 0 có hai điều kiện khác nhau ở hai đường | Chặn | Đã sửa | Đúng. Lớp 0 phải đóng lại trên đúng đề và lời gốc mới | 1 |
+| Mốc đã bị bác vẫn dùng; Giữ trái bảng C2 | Chặn | Đã sửa | Đúng. Lượt 4 em không nhận ý "máy áp bảng C2"; nay nhận, vì người đối chiếu chỉ cần ghi số dòng gặp phải, phần còn lại máy áp được | 1 |
+| Bảng thiếu dòng phân cách | Chặn | Đã sửa | Đúng. Khung được kiểm trước khi phiếu vào `cham/`, nên không kiểm lại từng lượt cũ; phiếu lượt 1 lớp 2 có trước khi có khung | 1 |
+| Quên chép ảnh; người chấm chưa xem ảnh mà vẫn đạt; kiểm và chụp ảnh ở hai thời điểm | Chặn | Đã sửa | Đúng. Kiểm trên bộ đã chụp, đủ hai khổ, phiếu ghi tên từng ảnh | 1 |
+| Ngắt giữa hai lần mở sổ lớp 6, 7 | Chặn | Đã sửa | Đúng. Ghi cặp lượt vào một file trước khi mở sổ, có ca thử ngắt thật | 1 |
+| Lớp 1 chạy khi chưa có bước Làm | Chặn | Đã sửa | Đúng. Phải có bản làm từ `lam`, hoặc ghi rõ là chấm bù | 1 |
+| C3 và lệnh mô tả thời điểm kiểm khác nhau (cả hai hãng) | Nên sửa | Đã sửa | Viết theo đúng điều lệnh làm | — |
+| `diff` hỏng thật bị nuốt lỗi | Nên sửa | Đã sửa | Đúng | — |
+| Nguồn đổi nội dung mà mã giữ nguyên | Nên sửa | Đã sửa | Đúng. Mã đề gồm mã từng nguồn | 1 |
+| Claude: C5 trái C7 khi đếm lượt | Nên sửa | Đã sửa | Đếm từ phần mới nhất | — |
+| Claude: khoá Chấm lại chỉ theo mã mới | Nên sửa | Đã sửa | Khoá theo lớp và bản gốc | — |
+| Nguồn không đuôi; dữ liệu khách trong file sửa dở | Gợi ý | Sửa ý đầu | Dòng Tài liệu gốc, Tri thức nghề nhận mọi tên. Dữ liệu khách không có mẫu để máy bắt, nên thuộc cổng dữ liệu do bếp trưởng kiểm | 5 |
+| Claude: lời khai về `de-tho.md`; phạm vi phần H hẹp hơn đề | Gợi ý | Đã sửa | Ghi commit; ghi lý do ở phần H | — |
+
+- Lớp 1 · chấm bù · ban-gop-1.md lập bằng gop-file.sh từ các file hiện tại trong repo; việc này không được tính là chạy đúng thứ tự

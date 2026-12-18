@@ -1,0 +1,65 @@
+<!-- Bản được chấm: ban-gop-2 · mã d6a66de4-e8fa55b6 · lớp 2 · lượt 5 · codex -->
+# Phiếu chấm: ban-gop-2
+
+**Bản được chấm:** ban-gop-2 · mã d6a66de4-e8fa55b6 · **Lượt:** 5
+
+**Người chấm:** codex · **Ngày:** 18/12/2026 · **Lớp:** 2 Logic
+
+## Kết luận
+
+**Sửa rồi dùng.** Một phiếu chấm lại có thể mở đường nghiệm thu trên đề chưa đóng, kết quả đã mất hiệu lực vẫn có thể được mang sang bản cuối, và lượt Giao diện–Văn phong vẫn có thể lệch sau khi lệnh bị ngắt.
+
+## Lỗi lượt trước
+
+| Lỗi lượt trước | Bếp trưởng xử lý | Trạng thái | Ghi chú |
+|---|---|---|---|
+| Bản gộp hoặc bản sửa có thể làm mất kết quả đã đạt ở lớp trước | Sửa phép so khi đề đổi, yêu cầu căn cứ đối chiếu và tách lớp 6 khỏi đường Giữ. | Đóng sai | Đề đổi không còn làm lệnh dừng vì `diff` trả mã 1. Lệnh cũng nuốt mã lỗi thật của `diff`, và vẫn có thể dùng mốc đã có phiếu chấm lại báo Chặn. |
+| AI nhận dữ liệu trước bước kiểm, bản sao lấy cả tệp bí mật bị Git bỏ qua | Giữ cổng dữ liệu, giới hạn bản sao theo Git và thêm quét mẫu khóa. | Chưa đóng | Bản sao đã bỏ tệp không được Git theo dõi. Nội dung sửa cục bộ vẫn có thể chứa dữ liệu nhạy cảm ngoài các mẫu khóa. Ghi ở mức Gợi ý cho lớp An toàn. |
+| Các lớp thiếu trách nhiệm chứng minh luồng ERP chạy đúng | Giữ hồ sơ bàn giao, phân trách nhiệm chạy thử và hoãn đường chạy phần mềm. | Đã đóng | Đã có ca theo vai và commit của bản chạy. Bản thử hiện tại giới hạn ở tài liệu vận hành. |
+| Lớp 0 thiếu lời Minh và luật ra đề, lớp 4 có thể thiếu tài liệu gốc | Ghép mã lời gốc vào mã lớp 0 và mở rộng kiểm nguồn. | Chưa đóng | Lời gốc đã vào bản chụp gửi lớp 0. Tên tệp ở thư mục gốc không có đuôi vẫn có thể bị bỏ qua. |
+| Số người làm lệch mặc định, lớp 1 có thể thiếu phiếu, lớp 2 có thể thiếu hãng, lỗi kỹ thuật bị đẩy sang Minh | Đưa nhánh chấm chéo qua `kiem_nguoi_cham` và giữ cách xử lý lỗi kỹ thuật ở C5. | Đã đóng | Nhánh chấm chéo đã từ chối Claude là người chấm duy nhất và vẫn đòi người ngoài tác giả cho từng bản. |
+| Lỗi cài thay bản sạch, lỗi lọt bị quy ngay về lớp | Giữ lượt đo riêng và tìm nguyên nhân trước khi sửa. | Đã đóng | Phiếu lỗi cài nằm ngoài hồ sơ đóng lớp. Phần E và G đều yêu cầu tìm nguyên nhân. |
+| Chưa có đối chiếu hai cách tổ chức chấm trên cùng một luồng | Giữ hiệu quả ở mức giả định, hoãn phép so sánh đến khi có dữ liệu. | Đã đóng | Đề nêu phép so trên cùng bản có lỗi đã biết là điều kiện để kết luận cách nào hơn. |
+| Các lớp ngoài lớp 1 phải chép tiêu chí nghiệm thu | Giữ mẫu phiếu theo lớp. | Đã đóng | Lớp 2 dùng phần căn cứ đã kiểm và bằng chứng. |
+| Giao diện và Văn phong có thể chấm song song | Mở hai sổ trước khi gọi và cho bù riêng lớp thiếu. | Đã đóng | Hai lớp có thể chạy song song. Việc khôi phục khi bị ngắt giữa hai lần mở sổ được kiểm riêng bên dưới. |
+| Nhiều hãng cùng làm cả khi phạm vi đã rõ | Sắp thứ tự xét trong luật bếp trưởng và cho luật ra đề trỏ về đó. | Đã đóng | Sau 5 việc cùng loại, việc khám phá và việc thực thi có quy tắc phân vai riêng. |
+| Ước tính khoảng 12 lượt chưa tính đủ | Giữ mốc khoảng 30 lượt cơ bản và dự trù 40 đến 50 lượt. | Đã đóng | Bản nêu điều kiện của mốc cơ bản, phần phát sinh và nguồn để cập nhật sau việc thật. |
+| Sửa sau lượt 3 vẫn đóng được, lớp tiếp theo có thể mở khi kết quả cũ hết hiệu lực, bảng C2 thiếu lớp khi đổi quyền | Thêm mốc C7 và giữ cổng kiểm ở lúc mở lớp sau và `kiem`. | Chưa đóng | C2 đã đủ lớp cho ca đổi quyền và lệnh đếm đủ ba lượt từ mốc đã ghi. C3 còn nói đối chiếu lớp trước khi đóng lớp hiện tại, trong khi `lop_da_dong` chưa kiểm điều kiện đó. |
+| Một hãng lỗi vẫn tăng lượt, lớp 6 và 7 có thể lệch lượt | Mở cả hai sổ trước khi gọi và bù theo bản chụp của lượt dở. | Đóng sai | Đã xử lý ca Gemini hết lượt sau khi hai sổ được mở. Nếu dừng giữa hai lần mở sổ, lần chạy lại chỉ bù lớp đã có sổ. |
+| Bỏ lớp 1 làm lớp 2 thiếu đầu vào, C6 chưa rõ bằng chứng của lớp bị bỏ | Chỉ cho miễn lớp 3 và kiểm tri thức nghề trên đề hiện tại. | Đã đóng | Một bản làm vẫn đi qua lớp 1. Dòng miễn lớp 3 hết hiệu lực khi mục 8 có đường dẫn tri thức nghề. |
+| Đề chấm lẫn hàng “2 · Làm” và “2 · Logic” | Giữ cách trích hàng từ phần B. | Đã đóng | Lời giao lớp 2 lấy đúng hàng Logic. |
+| Tên `.cai-loi` lộ cho người chấm | Giữ tên trung tính trong lời giao và lưu phiếu riêng. | Đã đóng | Tên gửi và thẻ bản cần chấm đều bỏ hậu tố. |
+| Phiếu thiếu bảng hợp lệ hoặc lượt cũ thiếu phiếu vẫn được tính | Kiểm tiêu đề, số cột và dòng Chặn khi nhận phiếu. | Đóng sai | Bảng cụt cũ đã bị loại. Bảng thiếu dòng phân cách vẫn trả `0` và được lưu như phiếu hết Chặn. |
+| Nội dung hoặc ảnh có thể lệch mã giữa lúc chấm | Chụp trước khi băm, lưu ảnh theo mã và kiểm `anh/nguon.txt`. | Đóng sai | Nội dung gửi đã lấy từ bản chụp. Phép kiểm nguồn ảnh vẫn đọc thư mục sống, và một thư mục chỉ có `nguon.txt` vẫn qua điều kiện vào lớp 6. |
+| Đề mới có thể được giao hoặc dùng để nghiệm thu trước khi lớp 0 đóng | Ghép mã lời gốc vào lớp 0 và thêm cổng cho nhánh `BAN`. | Đóng sai | Đổi lời gốc làm `lam` từ chối. Nhánh `BAN` dùng `con_gia_tri`, nên một phiếu chấm lại hết Chặn trên đề mới vẫn đủ để gọi lớp 1 trước khi lớp 0 đóng trên đề đó. |
+| Sau lượt 5 không có lối ra, đổi người hoặc căn cứ mà bản giữ nguyên bị từ chối | Giữ dòng mở lượt và bổ sung mốc tính ba lượt cho phần mới. | Đã đóng | Lượt chính có đường tiếp tục sau khi thu hẹp, và C7 có cách tính lượt kể từ khi phần mới xuất hiện. |
+
+## Căn cứ đã kiểm và bằng chứng
+
+- Đối chiếu tám câu ở `tieu-chuan/logic.md` phần A với đề mục 1 và 7, quy trình 5.3 phần B, C, F, H, cùng các nhánh `lam`, `cham`, `doi-chieu` và `kiem`. Lần theo ca Minh đổi tiêu chí giữa việc và ca lệnh bị ngắt khi mở lượt Hình thức.
+- Kiểm trực tiếp `chan_trong` bằng ba đầu vào. Bảng cụt của lượt 4 bị từ chối. Bảng thiếu dòng phân cách và bảng có cột thừa đều trả `0`.
+- Đã kiểm cú pháp Bash của lệnh và bộ thử. Các ca còn lại được đối chiếu theo mã. Chưa chạy trọn bộ thử, gọi AI thật hoặc xem bản hiển thị GitHub.
+
+## Lỗi của bản này
+
+| Mức | Vị trí | Lỗi | Căn cứ | Cách sửa |
+|---|---|---|---|---|
+| Chặn | `cong-cu/chay-viec.sh`, `buoc_lam`, `buoc_cham`, `con_gia_tri` | Khi Minh đổi tiêu chí giữa việc, lớp 0 còn dòng đóng của đề cũ. Chạy `BAN=de-bai` một lần trên đề mới có thể cho lớp 1 nghiệm thu và cho `kiem` tính lớp 0 đã đạt, dù lớp 0 chưa đóng trên đề mới. Ở chiều ngược lại, `lam` vẫn giao việc nếu bản chấm lại trên chính đề đã đóng vừa báo Chặn, vì `lam` chỉ so mã lượt chính. | Logic A.1, A.8. Quy trình C3, C7 và đề mục 7. Hai đường dùng hai điều kiện khác nhau cho cùng một bước phụ thuộc. | Dùng chung điều kiện lớp 0 đã đóng trên đúng cặp mã đề và lời gốc, đồng thời xét phiếu chấm lại còn Chặn. Dùng chính bản chụp đã qua điều kiện để tạo đề giao làm và ghi sổ. |
+| Chặn | `cong-cu/chay-viec.sh`, `moc`, `doi_chieu_giu`, `mot_doi_chieu` và quy trình C2 | Lớp 5 chấm lại bản A và phát hiện Chặn. Sau đó bếp trưởng chỉ sửa câu chữ thành bản B. `moc` vẫn lấy bản A từ lượt đóng chính, nên phiếu đối chiếu có thể cho Giữ vì phần đổi không thuộc lớp 5. `kiem` có thể chấp nhận bản B dù lỗi Chặn vẫn ở đó. Phiếu Giữ cũng chỉ cần một ô căn cứ có chữ, kể cả khi phần đổi thuộc diện phải chấm lại theo C2. | Logic A.1, A.5. Quy trình C2 và C6. Trong `con_gia_tri`, phiếu chấm lại được ưu tiên trên bản A, nhưng `moc` không áp dụng cùng quy tắc khi dùng A để xét bản B. | Loại mọi mốc có phiếu chấm lại còn Chặn hoặc còn dở. Ghi loại thay đổi và lớp bắt buộc chấm lại trong phiếu đối chiếu, rồi chỉ nhận Giữ khi kết luận phù hợp C2. |
+| Chặn | `cong-cu/chay-viec.sh`, `chan_trong`, `du_phieu`, `lop_da_dong` | AI có thể trả đúng dòng tiêu đề và dòng “Không có” nhưng quên dòng phân cách. Lệnh vẫn tính `0` Chặn, dù khi hiển thị đó chưa thành bảng theo mẫu. Nếu các điều kiện khác đủ, `kiem` có thể cho trình từ phiếu sai khung. | Logic A.1, A.5. Quy trình C3 và `mau/phieu-cham.md`. Phép kiểm trực tiếp trả `0` cho ca này. | Kiểm đủ tiêu đề, dòng phân cách, đúng năm cột và mức hợp lệ. Khi đọc lại hồ sơ, áp cùng kiểm tra cho các phiếu được tính vào số lượt. |
+| Chặn | `cong-cu/chay-viec.sh`, `kiem_anh`, `chup_anh`, `cham_mot`, `buoc_kiem` | Khi bếp trưởng đã ghi mã vào `anh/nguon.txt` nhưng quên chép ảnh, lệnh vẫn mở lớp 6. Người chấm có thể báo chưa xem được ảnh, nhưng lệnh chỉ đếm Chặn nên vẫn có thể tính là đạt. Kiểm nguồn và chụp ảnh ở hai thời điểm cũng khiến mã nguồn được kiểm có thể thuộc bộ ảnh khác với bộ đã gửi. | Logic A.1, A.5, A.8. Quy trình B và C1 yêu cầu ảnh máy tính và điện thoại của đúng bản hiển thị. | Kiểm ảnh và `nguon.txt` trên chính bộ ảnh đã chụp cùng văn bản. Yêu cầu phiếu xác nhận đã mở đủ ảnh và đối chiếu mã với bộ bằng chứng trước khi tính lớp 6 đạt. |
+| Chặn | `cong-cu/chay-viec.sh`, `buoc_cham` lớp 6–7, `dang_do`, `mo_lop` | Nếu lệnh bị ngắt sau khi mở sổ lớp 6 và trước khi mở sổ lớp 7, lần chạy lại chỉ bù lớp 6. Khi bếp trưởng ghi xử lý và chạy tiếp, lớp 6 có thể mở lượt 2 trên `ban-cuoi.md` trong khi lớp 7 mới mở lượt 1 trên `ban-gop-5.md`. Hai phiếu dùng để sửa Hình thức khi đó xét hai bản khác nhau. | Logic A.2, A.8. Quy trình A và F. Ca thay Gemini chỉ thử sau khi cả hai sổ đã có. | Lưu một bản ghi cho cả đợt chấm, gồm bản chụp và số lượt của từng lớp cần chạy, trước khi tạo sổ riêng. Khi chạy lại, khôi phục sổ còn thiếu từ bản ghi đó. |
+| Chặn | `cong-cu/chay-viec.sh`, `chuan_bi` và `ban_dau_vao` | Khi chỉ có một bản làm, lệnh yêu cầu chép thành `ban-gop-1.md`. Nếu bếp trưởng làm theo phần C của luật bếp trưởng và ghép nội dung ở bước sau lượt 1, `chuan_bi` vẫn chấp nhận lượt 1 trên bất kỳ `ban-gop-1.md` nào có sẵn, kể cả khi `lam` chưa chạy và chưa có bản làm. Các lớp sau có thể tiến tiếp với tài liệu nằm sẵn trong hồ sơ. | Logic A.8. Quy trình A, B và H đặt bước Làm trước lớp 1. Nhánh một bản và nhánh không có bản làm hiện đi chung đường. | Phân biệt rõ một bản làm với chưa có bản làm. Trước lượt 1, đối chiếu hồ sơ bước `lam` và nguồn bản gộp. Nếu cần chấm bù, ghi rõ đường chấm bù để phần H nhận diện. |
+| Nên sửa | Quy trình C3 và `cong-cu/chay-viec.sh`, `lop_da_dong` | C3 nói lớp trước được đối chiếu khi lớp hiện tại đóng. Lệnh chỉ kiểm số lượt, phiếu và dòng đóng của lớp hiện tại. Bếp trưởng có thể ghi đã đóng rồi mới phát hiện lớp trước đã mất hiệu lực khi mở lớp sau. Cổng mở lớp sau và `kiem` vẫn chặn trường hợp còn thiếu bằng chứng. | Logic A.2, A.8. Quy trình C3 và đoạn ngay trước phần A cần mô tả cùng một thứ tự. | Chọn thời điểm đối chiếu làm điều kiện chuyển lớp và ghi thống nhất trong quy trình, mẫu tổng hợp và lệnh. |
+| Nên sửa | `cong-cu/chay-viec.sh`, `buoc_doi_chieu`, `mot_doi_chieu` | Khi bản chụp cũ mất hoặc không đọc được sau khi chọn mốc, lệnh có thể gửi phần khác nhau rỗng cho người đối chiếu. Người chấm có thể kết luận Giữ vì không thấy thay đổi, dù phép so thực ra thất bại. | Logic A.1, A.5. C2 yêu cầu người đối chiếu đọc phần khác nhau. Hai chỗ gọi `diff` đều bỏ qua mã lỗi. | Chỉ chấp nhận mã `0` hoặc `1` của `diff`. Nếu lỗi đọc tệp thì dừng đối chiếu và yêu cầu khôi phục bản chụp hoặc chấm lại. |
+| Nên sửa | `cong-cu/chay-viec.sh`, `khoa`, `tao_ban_sao`, quy trình C1–C2 | SOP hoặc tài liệu gốc có thể đổi nội dung ở cùng đường dẫn trong lúc chấm tài liệu vận hành. Hai người khi đó có thể chấm theo hai nguồn khác nhau dưới cùng một mã. Phiếu cũ vẫn được tính vì mã chỉ gồm bản, đề và ảnh ở lớp 6. | Logic A.1, A.3. Phần B đặt tài liệu gốc và tri thức nghề làm căn cứ để kết luận ở lớp 3 và 4. | Lưu phiên bản của nguồn bắt buộc theo lượt và dùng lại khi bù phiếu. Khi nguồn đổi, đánh giá lại các lớp dùng nguồn đó theo C2. |
+| Nên sửa | `cong-cu/thu-chay-viec.sh`, ca “lời gốc đổi sau khi lớp 0 đóng” | Ca này thêm lời mới khi `de-bai.md` vẫn đang mang sửa đổi của ca trước. Nếu bỏ mã lời gốc khỏi điều kiện, ca vẫn có thể qua nhờ đề đã đổi. | Logic A.1, A.6. Tên ca thử khẳng định chính lời gốc làm `lam` từ chối. | Khôi phục đề đúng mã đã đóng trước khi đổi riêng `de-tho.md`. Thêm ca chấm lại lớp 0 một lần rồi thử mở lớp 1 khi đề mới chưa đóng. |
+| Gợi ý | `cong-cu/chay-viec.sh`, `kiem_nguon` | Tên tệp ở thư mục gốc không có phần mở rộng vẫn có thể lọt qua, khiến lớp 4 thiếu nguồn đã khai. | Thuộc lớp Nhất quán. `tieu-chuan/nhat-quan.md` phần B yêu cầu mở được nguồn đã khai. | Dùng cách ghi đường dẫn thống nhất ở mục 8 và kiểm từng đường dẫn có trong bản sao. |
+| Gợi ý | Quy trình A, F và `cong-cu/chay-viec.sh`, `tao_ban_sao` | Lệnh quét mẫu khóa trên bản sao, nhưng dữ liệu khách hàng hoặc số liệu nội bộ trong tệp Git đang sửa có thể không khớp mẫu nào. | Thuộc lớp An toàn. `tieu-chuan/an-toan.md` A.1 áp cho nội dung thực tế được gửi. | Đưa chính nội dung các nguồn sẽ sao chép qua cổng dữ liệu trước khi gọi AI. |
+
+## Điểm đáng giữ
+
+- Bản 5.3 đã ghép lời gốc với mã lớp 0, chuyển sang băm văn bản sau khi chụp và bỏ đường dùng phiếu đối chiếu để giữ lớp 6.
+- Bộ thử có ca gọi Gemini giả, thay Gemini ở lớp 6 và giữ phiếu lớp 7 đã xong. Đây là ca riêng cần giữ khi bổ sung kiểm tra gián đoạn giữa hai lần mở sổ.
+- C7 có mốc đếm riêng cho phần mới. Với mốc 4 đã ghi cho phần H và sổ chạy, lớp 2 sớm nhất đủ số lượt ở lượt 6.
+- Phần H giới hạn quyết định áp dụng rộng ở tài liệu vận hành và yêu cầu bằng chứng Minh đã dùng tài liệu vào việc cụ thể.
