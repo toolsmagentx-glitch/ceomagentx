@@ -368,3 +368,14 @@ Claude: không còn Chặn, lượt thứ sáu liên tiếp. ChatGPT: 3 Chặn.
 - Lớp 2 · thu hẹp · lượt 10 · tách soi mã lệnh chạy thành việc riêng, ghi ở viec-sau.md mục 1
 
 Đề đổi và căn cứ lớp 0 nay gồm luật ra đề, nên lớp 0 chạy thêm lượt 9 trên đề mới rồi đóng lại, trước khi lớp 1 và 2 chạy tiếp.
+
+## Lớp 0 · Đề · lượt 9
+
+**Phiếu:** `luot-9-de-bai-boi-codex.md`
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Kết quả bài thử có thể thuộc bản lệnh cũ | Chặn | Đã sửa | Đúng. Bài thử in mã ba file lệnh, đề đòi khớp mã file đang giao | 1 |
+| Phần H chưa so mã bản gộp với lần đầu đem chấm | Nên sửa | Đã sửa | Đúng. Phần H và mẫu tổng hợp | 1, 2 |
+| Mục 1 vẫn ghi "việc ra tài liệu" | Nên sửa | Đã sửa | Lượt 8 em giữ nguyên đề là sai, vì đề và phần H nói hai phạm vi | 1 |
+| Tiêu chí luật ra đề chỉ kiểm sự có mặt | Nên sửa | Đã sửa | Đúng. Tiêu chí bắt lần hồ sơ của chính việc này; đề thêm thứ tự làm | 1 |

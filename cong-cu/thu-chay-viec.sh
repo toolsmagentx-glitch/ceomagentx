@@ -50,6 +50,7 @@ chup_anh() { mkdir -p "$V/anh"; echo "ảnh $RANDOM" > "$V/anh/may-tinh.png"; ec
 qua() { local i; for i in 1 2 3; do duoc "lớp $1 lượt $i" cham "$1"; ghi "$1" "$i"; done; dong "$1" "$2"; }
 moi_viec() { V="viec/$1"; mkdir -p "$V"; printf '**Loại việc:** tài liệu\n## 8. X\n- Tài liệu gốc: chưa có\n' > "$V/de-bai.md"; echo "lời gốc" > "$V/de-tho.md"; : > "$V/tong-hop.md"; }
 
+for f in chay-viec.sh gop-file.sh thu-chay-viec.sh; do echo "Bản lệnh được thử: cong-cu/$f · mã $(ma "$GOC/cong-cu/$f")"; done
 echo "1. Đề và bước làm"
 moi_viec a
 printf '## 8. X\n' > "$V/de-bai.md"; tu_choi "đề thiếu dòng tài liệu gốc" "Tài liệu gốc" cham 0

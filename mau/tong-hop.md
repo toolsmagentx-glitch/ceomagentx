@@ -17,6 +17,7 @@ Sau lượt cuối (từ lượt 3) không còn Chặn và không sửa thêm. M
 Gộp nhiều bản làm thành `ban-gop-1.md` thì ghi nguồn, mỗi bản được lấy ý một dòng:
 
 - Lớp 1 · gộp từ · <ban-a> · mã <mã bản làm trong so-chay.txt>
+- Lớp 1 · bản gộp đầu tiên · mã <8 ký tự đầu của sha256 ban-gop-1.md lúc vừa lập>
 
 Thêm phần mới giữa lớp (luật C7), tính đủ 3 lượt kể từ lượt đầu tiên chấm phần mới:
 

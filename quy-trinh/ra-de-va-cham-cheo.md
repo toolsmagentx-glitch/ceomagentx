@@ -168,7 +168,7 @@ Quy trình này đang là **bản thử**. Minh cho chạy thử từng việc m
 
 | # | Điều kiện | Bằng chứng |
 |---|---|---|
-| 1 | Một việc ra tài liệu vận hành Minh dùng thật, đi đúng thứ tự từ lớp 0 tới `kiem` bằng AI thật | `so-chay.txt` do lệnh tự ghi giờ: lớp 0 đóng trên đúng mã đề, rồi `lam`, rồi các lượt chấm, rồi `kiem`; mã trong sổ khớp phiếu ở `cham/`, và sổ không có dòng “chấm bù”. `tong-hop.md` ghi bản gộp đầu tiên lấy khung từ bản làm nào, mã nào trong sổ, và mã của bản gộp vừa lập. Lời Minh xác nhận đã dùng tài liệu vào việc gì |
+| 1 | Một việc ra tài liệu vận hành Minh dùng thật, đi đúng thứ tự từ lớp 0 tới `kiem` bằng AI thật | `so-chay.txt` do lệnh tự ghi giờ: lớp 0 đóng trên đúng mã đề, rồi `lam`, rồi các lượt chấm, rồi `kiem`; mã trong sổ khớp phiếu ở `cham/`, và sổ không có dòng “chấm bù”. `tong-hop.md` ghi bản gộp đầu tiên lấy khung từ bản làm nào, mã nào trong sổ, và mã của bản gộp vừa lập; mã này khớp phiếu đầu tiên chấm bản gộp, rồi lần được qua các bản sửa tới mã `kiem`. Lời Minh xác nhận đã dùng tài liệu vào việc gì |
 | 2 | Minh duyệt kết quả của việc đó | `ket-qua.md` |
 | 3 | Lớp nào từng để lọt lỗi cài đã thử lại với lỗi khác cùng loại và bắt được hết | `loi-cai.md` |
 | 4 | Lỗi Minh chỉ ra mà một lớp đáng lẽ bắt được: đã sửa đúng nguyên nhân, và lớp đó bắt được lỗi cùng loại khi cài thử | `ket-qua.md`, `loi-cai.md` |

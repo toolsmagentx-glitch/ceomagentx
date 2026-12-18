@@ -7,7 +7,7 @@
 - **Thành công trông thế nào:** ở lần trình này, Minh có một bản thử đủ chắc để đem chạy một việc thật. Về sau, việc thật đó đi trọn từ lời thô tới bản trình, và lỗi Minh còn phải chỉ ra không phải lỗi mà một lớp đáng lẽ bắt được.
 - **Minh quyết định ở lần trình này:** cho dùng **bản thử** cho đúng một việc kế tiếp, hay trả lại. Chưa phải duyệt để áp dụng cho mọi việc.
 - **Việc kế tiếp phải là:** một tài liệu vận hành thật, ví dụ phạm vi ERP. `de-tho.md` của việc đó ghi Minh sẽ dùng tài liệu cho quyết định hay việc nào. Chưa phải phần mềm chạy được, vì lệnh `lam` chưa thu được mã.
-- **Hết bản thử khi** đủ bốn điều ở phần H của `quy-trinh/ra-de-va-cham-cheo.md`. Thiếu điều nào thì vẫn là bản thử, và chạy thêm việc nào cũng hỏi Minh. Áp dụng rộng ở mốc đó chỉ gồm việc ra tài liệu. Phần mềm ERP có mốc thử riêng, ngoài phạm vi việc này.
+- **Hết bản thử khi** đủ bốn điều ở phần H của `quy-trinh/ra-de-va-cham-cheo.md`. Thiếu điều nào thì vẫn là bản thử, và chạy thêm việc nào cũng hỏi Minh. Áp dụng rộng ở mốc đó chỉ gồm việc ra tài liệu vận hành. Phần mềm ERP có mốc thử riêng, ngoài phạm vi việc này.
 - Lượt gọi Gemini thật không phải điều kiện: đã có người thay, kiểm khi Gemini có lại lượt.
 
 ## 2. Đầu ra
@@ -48,6 +48,8 @@ Không có dữ liệu nhạy cảm.
 
 Cách đặt đề khác đã xét: mỗi lượt hai hãng chấm gộp mọi thứ, lặp 3 lần. Tốn khoảng 6 lượt gọi AI để chấm, so với khoảng 28 lượt của tám lớp. Không chọn vì trái lời Minh muốn mỗi thứ soi riêng.
 
+Thứ tự làm: luật ra đề và luật bếp trưởng trước, vì mọi lớp chấm dựa vào đề đúng; rồi các lớp chấm và căn cứ từng lớp; rồi lệnh chạy; cuối cùng là điều kiện hết bản thử. Việc một đầu ra nên không cần `ke-hoach.md`.
+
 ## 6. Phần phải giữ và giới hạn
 - Tên gọi đã dùng với Minh: bếp trưởng, phụ bếp, tầng, lớp, lượt. Hai tiêu chuẩn đã duyệt: `tieu-chuan/ui-ux.md`, `tieu-chuan/ngon-ngu.md`.
 - Không đưa dữ liệu nhạy cảm vào repo, vì repo công khai.
@@ -56,19 +58,19 @@ Cách đặt đề khác đã xét: mỗi lượt hai hãng chấm gộp mọi t
 ## 7. Tiêu chí nghiệm thu
 - [ ] Bản gộp có đủ 15 file liệt kê ở mục 2
 - [ ] Bếp trưởng có luật riêng: chọn phụ bếp, sửa, khi nào hỏi Minh, cách học
-- [ ] Có luật ra đề đi từ lời thô tới mục tiêu thật, nâng đề, hoạch định, và thử đề trước khi giao
+- [ ] Có luật ra đề đi từ lời thô tới mục tiêu thật, nâng đề, hoạch định, và thử đề trước khi giao. Luật dùng được: lấy hồ sơ của chính việc này (`de-tho.md`, đề này) lần được từ lời thô tới mục tiêu thật, các cách đặt đề đã xét, lý do chọn, thứ tự làm, và ít nhất một tiêu chí phân biệt bản dùng được với bản chỉ đủ hình thức
 - [ ] Tập trung một loại việc trước: vận hành, có file tri thức nghề làm căn cứ chấm
 - [ ] Mỗi thứ cần soi là một lớp riêng, có căn cứ riêng
 - [ ] Logic, giao diện, văn phong không bao giờ được bỏ
 - [ ] Mỗi lớp được chấm qua ít nhất 3 lượt, giữa các lượt có sửa và kiểm lại lỗi cũ. Chỉ lớp 3 được miễn, khi việc không có file tri thức nghề, và có ghi lý do. Việc này được miễn lớp 3
 - [ ] Mỗi lớp được chấm có hãng khác Claude; Minh chỉ duyệt bản cuối
 - [ ] Lớp 2 có ít nhất ba phiếu của ChatGPT trên ba bản khác nhau, và `tong-hop.md` ghi xử lý giữa các lượt
-- [ ] Lệnh `kiem` từ chối trình khi có một trong ba: lớp chưa đủ 3 lượt, kết quả không thuộc đúng bản cuối, phiếu cuối còn Chặn; và cho qua khi lớp 3 được miễn đúng cách. Bài thử `cong-cu/thu-chay-viec.sh` gọi thẳng `kiem` cho từng điều kiện, mỗi ca chỉ hỏng đúng một điều, kèm một ca được trình. Kết quả chạy bài thử in ra “trượt 0”, lưu ở `ket-qua-bai-thu.txt`. Tiêu chí này chấm theo các ca thử và kết quả chạy, không soi thêm mã lệnh
+- [ ] Lệnh `kiem` từ chối trình khi có một trong ba: lớp chưa đủ 3 lượt, kết quả không thuộc đúng bản cuối, phiếu cuối còn Chặn; và cho qua khi lớp 3 được miễn đúng cách. Bài thử `cong-cu/thu-chay-viec.sh` gọi thẳng `kiem` cho từng điều kiện, mỗi ca chỉ hỏng đúng một điều, kèm một ca được trình. Kết quả chạy bài thử in ra “trượt 0”, lưu ở `ket-qua-bai-thu.txt`, chạy sau lần sửa lệnh cuối: mã ba file lệnh ghi đầu kết quả khớp mã các file đang giao. Tiêu chí này chấm theo các ca thử và kết quả chạy, không soi thêm mã lệnh
 - [ ] Thứ tự được lệnh ép: chưa đóng lớp 0 trên đúng đề hiện tại thì không giao làm được, có ca thử
 - [ ] Mỗi phụ bếp có vai mặc định theo lớp và cách thay khi hết lượt. Bài thử có ca gọi Gemini giả đúng cú pháp `gemini -p`, và ca Gemini hết lượt ở lớp 6, vai mặc định của nó: AI khác bù đúng phiếu thiếu trong cùng lượt, lớp 7 chạy kèm giữ phiếu cũ
 - [ ] Phần trước mục A của quy trình cho thấy đủ: ai làm gì, 5 tầng, 8 lớp, lặp mấy lượt, Minh duyệt lúc nào
 - [ ] Quy trình ghi chi phí ước tính cho một việc
-- [ ] Quy trình ghi đủ điều kiện hết bản thử: việc thật đi đúng thứ tự, Minh duyệt kết quả, lỗi cài bị lọt đã thử lại và bắt được hết, lỗi Minh chỉ ra đã sửa đúng nguyên nhân và thử lại. Mỗi điều có bằng chứng; riêng thứ tự chứng minh bằng sổ do lệnh tự ghi giờ, để việc chấm bù không qua được như việc chạy đúng từ đầu, và có ghi nguồn của bản gộp đầu tiên. Hồ sơ chống nhầm lẫn, không chống người cố ý làm giả. Có người đối chiếu, và Minh là người quyết định áp dụng rộng
+- [ ] Quy trình ghi đủ điều kiện hết bản thử: việc thật đi đúng thứ tự, Minh duyệt kết quả, lỗi cài bị lọt đã thử lại và bắt được hết, lỗi Minh chỉ ra đã sửa đúng nguyên nhân và thử lại. Mỗi điều có bằng chứng; riêng thứ tự chứng minh bằng sổ do lệnh tự ghi giờ, để việc chấm bù không qua được như việc chạy đúng từ đầu, và có ghi nguồn của bản gộp đầu tiên. Hồ sơ chống nhầm lẫn, không chống người cố ý làm giả. Có người đối chiếu, và Minh là người quyết định áp dụng rộng, trong phạm vi tài liệu vận hành theo phần H
 
 Hai tiêu chí bếp trưởng kiểm lúc trình, vì chỉ có kết quả khi việc xong:
 - [ ] Việc này qua được lệnh `kiem` bằng lượt gọi thật tới Claude Code và Codex CLI, phiếu lưu ở `cham/`

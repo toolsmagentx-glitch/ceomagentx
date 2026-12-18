@@ -1,5 +1,6 @@
-2026-12-18 18:02
-mã cong-cu/chay-viec.sh: 8902becb
+Bản lệnh được thử: cong-cu/chay-viec.sh · mã 8902becb
+Bản lệnh được thử: cong-cu/gop-file.sh · mã 5246a8c8
+Bản lệnh được thử: cong-cu/thu-chay-viec.sh · mã 1e900e4f
 1. Đề và bước làm
 2. Lượt, phiếu, người chấm
 3. Bản đổi sau khi lớp đã đóng
