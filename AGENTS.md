@@ -25,6 +25,7 @@ Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, d�
 - Viết bằng tiếng Việt. Giờ Việt Nam, tiền VND.
 - Đưa bản chốt, không đưa danh sách câu hỏi. Chỉ hỏi điều chỉ Minh trả lời được.
 - Chỉ làm trong repo này. Không đọc hay sửa thư mục bên ngoài trừ khi Minh yêu cầu đích danh.
+- Việc giao qua nhiều AI (ra đề, làm, chấm chéo): theo `quy-trinh/ra-de-va-cham-cheo.md`.
 
 ## 6. Bản đồ repo
 | Đường dẫn | Là gì |
@@ -33,5 +34,10 @@ Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, d�
 | `CLAUDE.md`, `GEMINI.md` | Trỏ về `AGENTS.md` cho Claude Code và Gemini CLI |
 | `tieu-chuan/ui-ux.md` | Tiêu chuẩn UI/UX: bố cục, màu, bảng, biểu đồ, sơ đồ |
 | `tieu-chuan/ngon-ngu.md` | Tiêu chuẩn ngôn ngữ: câu chữ, văn phong, chữ trên giao diện, đề bài cho AI |
+| `quy-trinh/ra-de-va-cham-cheo.md` | Quy trình Claude ra đề, nhiều AI làm, chấm mù chéo, Minh duyệt cuối |
+| `quy-trinh/bang-diem-ai.md` | Kết quả từng AI qua mỗi việc, căn cứ để đổi phân vai |
+| `mau/de-bai.md`, `mau/phieu-cham.md` | Mẫu đề bài và phiếu chấm |
+| `cong-cu/chay-viec.sh` | Lệnh chạy bước làm và bước chấm mù |
+| `viec/` | Mỗi việc một thư mục: đề, các bản làm, phiếu chấm, bản cuối, kết quả |
 | `.claude/skills/tieu-chuan-ui-ux/` | Skill để Claude Code tự áp dụng tiêu chuẩn UI/UX |
 | `.claude/skills/tieu-chuan-ngon-ngu/` | Skill để Claude Code tự áp dụng tiêu chuẩn ngôn ngữ |
