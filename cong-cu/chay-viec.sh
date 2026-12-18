@@ -190,9 +190,12 @@ chay_lop() {
 ban_dang_sua() {
   case "$1" in 0) echo "de-bai" ;; 6|7) echo "ban-cuoi" ;; *) echo "ban-gop-$1" ;; esac
 }
-# Bản mà lớp chấm ở lượt 1.
+# Bản mà lớp chấm ở lượt 1: bản gộp mới nhất của các lớp trước (bỏ qua lớp không áp dụng).
 ban_dau_vao() {
-  case "$1" in 0) echo "de-bai" ;; 7) echo "ban-gop-5" ;; *) echo "ban-gop-$(( $1 - 1 ))" ;; esac
+  [ "$1" = 0 ] && { echo "de-bai"; return; }
+  local k=$(( $1 - 1 )); [ "$1" = 7 ] && k=5
+  while [ "$k" -ge 1 ]; do [ -f "$VIEC/ban-gop-$k.md" ] && { echo "ban-gop-$k"; return; }; k=$((k-1)); done
+  echo "ban-gop-$(( $1 - 1 ))"
 }
 
 mot_lop() {
