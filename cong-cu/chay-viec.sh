@@ -276,13 +276,17 @@ khoa_goc3() { moc "$1" | cut -d- -f3; }
 # dong_dc <lớp> <Giữ | Chấm lại> <phiếu>: phiếu đối chiếu có dòng kết luận này, kèm căn cứ.
 dong_dc() { grep -Eq "^\| *\**(Lớp )?$1\** *\| *\**$2\** *\| *[^ |]" "$3"; }
 
+# Số lần lớp đã bị mở lại. Phiếu đối chiếu ghi số này; lớp mở lại thêm lần nữa thì phiếu cũ hết giá trị.
+lan_mo_lai() { grep -c "^- Lớp $1 · mở lại · ." "$TH" 2>/dev/null || true; }
+dang_mo_lai() { grep -E "^- Lớp $1 · (đóng|mở lại) · " "$TH" 2>/dev/null | tail -1 | grep -q "· mở lại ·"; }
+
 # Phiếu đối chiếu cho lớp này giữ kết quả từ một mốc còn dùng được.
 doi_chieu_giu() { # <lớp> <mã mới>
   local f cu
-  for f in "$VIEC/cham/doi-chieu"/*_"$2"-boi-*.md; do
+  for f in "$VIEC/cham/doi-chieu"/*_"$2"-lop-*-boi-*.md; do
     [ -f "$f" ] || continue
     cu="$(basename "$f")"; cu="${cu%%_*}"
-    if moc "$1" | grep -qx "$cu" && dong_dc "$1" "Giữ" "$f"; then return 0; fi
+    if moc "$1" | grep -qx "$cu" && dong_dc "$1" "Giữ" "$f" && head -1 "$f" | grep -q " $1=$(lan_mo_lai "$1") "; then return 0; fi
   done
   return 1
 }
@@ -447,7 +451,13 @@ mo_phieu() {
   for ai in $ds; do moi="$moi$tien-boi-$ai.md $k
 "; done
   mo_so "$can" "$moi"
-  if [ "$luot" != lai ]; then rm -f "$(dirname "$can")/moc.txt" "$(dirname "$can")/can-cham-lai.txt"; fi
+  if [ "$luot" != lai ]; then
+    rm -f "$(dirname "$can")/moc.txt" "$(dirname "$can")/can-cham-lai.txt"
+    # Lớp mở lại: phiếu chấm lại trước đó dựa trên căn cứ đã bị bác, cất riêng.
+    if dang_mo_lai "$lop" && ls "$(dirname "$can")"/cham-lai-* >/dev/null 2>&1; then
+      mkdir -p "$(dirname "$can")/da-bac-$(lan_mo_lai "$lop")"; mv "$(dirname "$can")"/cham-lai-* "$(dirname "$can")/da-bac-$(lan_mo_lai "$lop")/"
+    fi
+  fi
 }
 # goi_phieu <lớp> <lượt | lai> <file .can>: gọi AI cho phiếu còn thiếu trong sổ.
 goi_phieu() {
@@ -517,7 +527,7 @@ chuan_bi() {
     [ "$lop" = 0 ] || con_gia_tri 0 "$(khoa 0)" || loi "đề đã đổi mà lớp 0 chưa có kết quả cho đề hiện tại."
     ban="$(ban_dang_sua "$lop")"; file="$VIEC/$ban.md"; [ -f "$file" ] || loi "chưa có $ban.md."
     local tinh=$((luot - $(moc_luot "$lop") + 1))
-    if [ "$tinh" -gt "$SO_LUOT" ] && [ "$n" != "$luot" ] && ! grep -q "^- Lớp $lop · mở lượt $luot · ." "$TH"; then
+    if [ "$tinh" -gt "$SO_LUOT" ] && [ "$n" != "$luot" ] && ! dang_mo_lai "$lop" && ! grep -q "^- Lớp $lop · mở lượt $luot · ." "$TH"; then
       [ "$(khoa_luot "$lop" "$n")" != "$(khoa "$lop" "$file")" ] \
         || loi "lớp $lop đã đủ lượt trên đúng bản này. Không còn Chặn thì ghi dòng đóng. Còn Chặn thì sửa bản, hoặc đổi người, đổi căn cứ và ghi dòng \"- Lớp $lop · mở lượt $luot · <đã đổi gì>\"."
     fi
@@ -589,6 +599,7 @@ buoc_cham() {
         done ;;
       *)
         [ "$LOP" = 0 ] || con_gia_tri 0 "$(khoa 0)" || loi "đề đã đổi mà lớp 0 chưa có kết quả cho đề hiện tại."
+        if dang_mo_lai "$LOP"; then loi "lớp $LOP đang mở lại. Chạy thêm một lượt của lớp (không dùng BAN), ghi xử lý và dòng đóng trước."; fi
         [ "$LOP" != 1 ] || kiem_ban_lam
         kiem_nguoi_cham "$LOP" "$ds"
         mo_phieu "$LOP" lai "$VIEC/cham/lop-$LOP/cham-lai-$k.can" "$BAN" "$file" "$ds"
@@ -650,7 +661,7 @@ khac_nguon() {
 lop_bat_buoc() { sed -n '/^## C\./,/^## D\./p' "$QT" | sed -n "s/^ *| $1 · [^|]*| *\([0-9, ]*\).*/\1/p" | tr ',' ' '; }
 
 mot_doi_chieu() { # <mã cũ> <mã mới> <các lớp> <ai>
-  local cu="$1" moi="$2" lops="$3" ai="$4" l ten de tho noi dong d buoc=""; ten="${cu}_$moi-boi-$ai"
+  local cu="$1" moi="$2" lops="$3" ai="$4" l ten de tho noi dong d buoc=""; ten="${cu}_$moi-lop-$(echo $lops | tr -d " ")-boi-$ai"
   de="$TAM/de-doi-chieu-$ten.md"; tho="$TAM/doi-chieu-$ten.md"; noi="$(tao_ban_sao "$ai" "$(echo "$moi" | cut -d- -f2)")"
   khac -U4 "$LUU/${cu%%-*}.md" "$LUU/${moi%%-*}.md" > "$TAM/khac-ban-$ten"; { khac -U4 "$(de_cua "$cu")" "$(de_cua "$moi")"; khac_nguon "$cu" "$moi"; } > "$TAM/khac-de-$ten"
   {
@@ -677,7 +688,7 @@ mot_doi_chieu() { # <mã cũ> <mã mới> <các lớp> <ai>
     sed -E "s/^\| *\**(Lớp )?$l\** *\| *\**Giữ\** *\|/| $l | Chấm lại | (Lệnh đổi theo bảng C2, người đối chiếu ghi Giữ)/" "$tho" > "$tho.tmp" && mv "$tho.tmp" "$tho"
   done
   # Chỉ giữ dòng của các lớp được giao; dòng thừa không có giá trị.
-  { echo "<!-- Đối chiếu: $cu → $moi · lớp $lops · $ai -->"; echo "Dòng thay đổi: $dong"; echo; echo "| Lớp | Kết luận | Căn cứ |"; echo "|---|---|---|"
+  { echo "<!-- Đối chiếu: $cu → $moi · lớp $lops · $ai · số lần mở lại: $(for l in $lops; do printf '%s=%s ' "$l" "$(lan_mo_lai "$l")"; done)-->"; echo "Dòng thay đổi: $dong"; echo; echo "| Lớp | Kết luận | Căn cứ |"; echo "|---|---|---|"
     for l in $lops; do grep -E "^\| *\**(Lớp )?$l\** *\|" "$tho"; done; } > "$TAM/dc-$ten"
   # Khoá lớp phải chấm lại trước, lưu phiếu sau: bị ngắt giữa chừng thì vẫn còn khoá.
   for l in $lops; do if dong_dc "$l" "Chấm lại" "$TAM/dc-$ten"; then echo "$moi" > "$VIEC/cham/lop-$l/can-cham-lai.txt"; fi; done

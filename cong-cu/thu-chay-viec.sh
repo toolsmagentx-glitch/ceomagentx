@@ -121,7 +121,7 @@ tu_choi "Claude tự đối chiếu" "khác Claude" env AI=claude "$R" doi-chieu
 duoc "đối chiếu bảo chấm lại" env DC="Chấm lại" "$R" doi-chieu "$V" ban-gop-2
 tu_choi "đối chiếu bảo chấm lại thì chưa được qua" "lớp 1 chưa đóng" cham 4
 cp "$V/ban-gop-2.md" "$T/bg2"; echo "thêm dòng" >> "$V/ban-gop-2.md"; rm -f "$GHI"/*; duoc "sửa thêm rồi đối chiếu tiếp" "$R" doi-chieu "$V" ban-gop-2
-dung "lớp 2 được đối chiếu, lớp 1 đang khoá thì không" test -f "$(ls "$V"/cham/doi-chieu/*_"$(khoa ban-gop-2)"-boi-codex.md)" -a "$(grep -c '^| 1 |' "$V"/cham/doi-chieu/*_"$(khoa ban-gop-2)"-boi-codex.md)" = 0
+dung "lớp 2 được đối chiếu, lớp 1 đang khoá thì không" test -f "$(ls "$V"/cham/doi-chieu/*_"$(khoa ban-gop-2)"-lop-*-boi-codex.md)" -a "$(grep -c '^| 1 |' "$V"/cham/doi-chieu/*_"$(khoa ban-gop-2)"-lop-*-boi-codex.md)" = 0
 tu_choi "lớp 1 đang khoá vẫn bị từ chối" "lớp 1 chưa đóng" cham 4; cp "$T/bg2" "$V/ban-gop-2.md"
 rm -f "$GHI"/*; "$R" doi-chieu "$V" ban-gop-2 >/dev/null 2>&1; dung "không đối chiếu lại để xin kết luận khác" test -z "$(ls "$GHI")"
 duoc "chấm lại lớp 1" env BAN=ban-gop-2 "$R" cham "$V" 1
@@ -173,13 +173,20 @@ tu_choi "trình khi bản cuối đã đổi" "chưa đủ điều kiện" "$R" 
 cp "$V/ban-cuoi.md" "$T/bc2"; echo "đổi quyền" >> "$V/ban-cuoi.md"; tu_choi "dòng thay đổi vừa 0 vừa 3" "chưa xong" env DONG="0,3" "$R" doi-chieu "$V" ban-cuoi
 tu_choi "dòng thay đổi sai cú pháp" "chưa xong" env DONG="1 và 3" "$R" doi-chieu "$V" ban-cuoi
 duoc "người đối chiếu ghi Giữ khi đổi quyền" env DONG=3 "$R" doi-chieu "$V" ban-cuoi
-dung "lệnh tự đổi thành Chấm lại theo bảng C2" grep -q '^| 5 | Chấm lại | (Lệnh đổi' "$V"/cham/doi-chieu/*_"$(khoa ban-cuoi)"-boi-codex.md
-dung "phiếu đối chiếu chỉ giữ dòng của lớp được giao" test "$(grep -cE "^\| (3|6) \|" "$V"/cham/doi-chieu/*_"$(khoa ban-cuoi)"-boi-codex.md)" = 0
+dung "lệnh tự đổi thành Chấm lại theo bảng C2" grep -q '^| 5 | Chấm lại | (Lệnh đổi' "$V"/cham/doi-chieu/*_"$(khoa ban-cuoi)"-lop-*-boi-codex.md
+dung "phiếu đối chiếu chỉ giữ dòng của lớp được giao" test "$(grep -cE "^\| (3|6) \|" "$V"/cham/doi-chieu/*_"$(khoa ban-cuoi)"-lop-*-boi-codex.md)" = 0
 rm "$V"/cham/doi-chieu/*_"$(khoa ban-cuoi)"-* "$V"/cham/lop-*/can-cham-lai.txt; cp "$T/bc2" "$V/ban-cuoi.md"
 duoc "đối chiếu cho giữ" "$R" doi-chieu "$V" ban-cuoi; duoc "chấm lại lớp 6 trên ảnh mới" env BAN=ban-cuoi "$R" cham "$V" 6; duoc "trình sau đối chiếu" "$R" kiem "$V"
 cp "$V/ban-cuoi.md" "$T/moi"; cp "$T/bc2" "$V/ban-a-cu.md"; cp "$V/ban-gop-5.md" "$V/ban-goc5.md"
 duoc "chấm lại bản gốc ra Chặn" env CHAN=1 BAN=ban-goc5 "$R" cham "$V" 5; dung "phiếu bác có Chặn" grep -q "^| \*\*Chặn" "$V"/cham/lop-5/cham-lai-*.md; tu_choi "phiếu Giữ mất giá trị khi bản gốc bị bác sau đó" "lớp 5 chưa đóng" "$R" kiem "$V"
 rm "$V"/cham/lop-5/cham-lai-*; duoc "bỏ phiếu bác thì trình được" "$R" kiem "$V"
+cp "$V/tong-hop.md" "$T/thm"; cp -R "$V/cham" "$T/cham-m"
+echo "- Lớp 5 · mở lại · phiếu sai" >> "$V/tong-hop.md"; tu_choi "mở lại thì phiếu Giữ bị khoá" "lớp 5 chưa đóng" "$R" kiem "$V"
+tu_choi "đang mở lại thì không dùng BAN" "đang mở lại" env BAN=ban-cuoi "$R" cham "$V" 5
+duoc "chạy thêm lượt trên đúng bản cũ, không cần dòng mở lượt" cham 5; ghi 5 4; dong 5 ban-gop-5
+tu_choi "đóng lại cùng mã, phiếu Giữ cũ vẫn hết giá trị" "lớp 5 chưa đóng" "$R" kiem "$V"
+duoc "đối chiếu mới" "$R" doi-chieu "$V" ban-cuoi; duoc "đối chiếu mới thì trình được" "$R" kiem "$V"
+cp "$T/thm" "$V/tong-hop.md"; rm -r "$V/cham"; cp -R "$T/cham-m" "$V/cham"
 env CHAN=1 BAN=ban-cuoi "$R" cham "$V" 5 >/dev/null 2>&1
 tu_choi "chấm lại ra Chặn thắng phiếu đối chiếu" "lớp 5 chưa đóng" "$R" kiem "$V"
 cp "$T/de" "$V/de-bai.md"; echo "tiêu chí mới" >> "$V/de-bai.md"

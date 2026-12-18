@@ -468,3 +468,15 @@ Claude: không còn Chặn. ChatGPT: 2 Chặn.
 | ChatGPT: phiếu hay bằng chứng đã dùng bị bác mà lần đóng cũ vẫn có giá trị | Chặn | Đã sửa tận gốc | Đúng. Một dòng "mở lại" cho mọi lớp và mọi lý do, lệnh từ chối từ lúc có dòng này, có ca thử | 1 |
 | ChatGPT: luật D hay dòng lớp 0 đổi thì lúc nào ngưng dùng lần đóng cũ | Nên sửa | Đã sửa | Cùng cơ chế "mở lại" | — |
 | Claude: chữ "ví dụ"; bằng chứng đổi có được đối chiếu không; phiên bản luật bếp trưởng | Gợi ý | Đã sửa | — | — |
+
+## Lớp 2 · Logic · lượt 14
+
+**Phiếu:** `luot-14-ban-gop-2-boi-claude.md`, `luot-14-ban-gop-2-boi-codex.md` (quy trình 5.11) · **Sau khi sửa:** quy trình 5.12
+
+Claude: "Dùng được", không còn Chặn hay Nên sửa. ChatGPT: 1 Chặn.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| ChatGPT: đóng lại trên cùng mã thì phiếu Giữ cũ sống lại | Chặn | Đã sửa | Đúng. Phiếu Giữ ghi số lần mở lại của từng lớp, lệch số là hết giá trị; phiếu chấm lại cũ được cất riêng. Có ca thử đúng trình tự phiếu nêu | 1 |
+| ChatGPT: "mở lại" có đủ để chạy thêm lượt không | Nên sửa | Đã sửa | Đủ. Ghi ở C1 và mẫu, có ca thử | — |
+| Claude: danh sách từ chối thiếu "mở lại"; `bang-chung.txt` chưa nói loại nào vào mã | Gợi ý | Đã sửa | — | — |
