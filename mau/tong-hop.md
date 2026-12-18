@@ -18,6 +18,10 @@ Thêm phần mới giữa lớp (luật C7), tính đủ 3 lượt kể từ lư
 
 - Lớp <số> · tính lượt từ <số> · <phần mới>
 
-Chạy thêm lượt mà bản không đổi, hoặc quá lượt 5 (luật C5):
+Chạy thêm lượt mà bản không đổi (luật C5):
 
-- Lớp <số> · mở lượt <số> · <đã đổi người, đổi căn cứ, hay thu hẹp phần nào>
+- Lớp <số> · mở lượt <số> · <đã đổi người hay đổi căn cứ nào>
+
+Còn Chặn 5 lượt liền, phải thu hẹp phạm vi (luật C5):
+
+- Lớp <số> · thu hẹp · lượt <số> · <phần đã tách, ghi ở viec-sau.md>

@@ -281,4 +281,37 @@ Claude: không còn Chặn, lượt thứ ba liên tiếp. ChatGPT: 5 Chặn, đ
 | Claude: trần 5 lượt không xét còn Chặn | Nên sửa | Đã sửa | Đúng cả hai chiều, có ca thử | 1 |
 | Claude: C1 nói mã lớp 0 chưa rõ; ca thử có vế thừa | Gợi ý | Đã sửa | — | — |
 
-- Lớp 2 · mở lượt 7 · thu hẹp phạm vi bảo đảm của lệnh: một bếp trưởng, mỗi lúc một lệnh, không sửa file khi lệnh đang chạy (quy trình phần F)
+- Lớp 2 · mở lượt 7 · đổi căn cứ: quy trình phần F ghi điều kiện để lệnh bảo đảm đúng. Lượt này chưa tách phần nào; dòng cũ ghi nhầm là thu hẹp, Claude chỉ ra ở lượt 7
+
+## Lớp 1 · Đúng đề · lượt 4
+
+**Phiếu:** `luot-4-ban-gop-1-boi-codex.md` (quy trình 5.5)
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Phiếu báo không mở được ảnh nhưng trích cụm "đã mở" vẫn đạt | Chặn | Đã sửa | Đúng. Chỉ đọc mục Ảnh đã xem, có câu báo chưa mở được là loại, có ca thử | 2 |
+| Bị ngắt giữa lúc lưu phiếu đối chiếu thì mất khoá Chấm lại | Chặn | Đã sửa | Đúng. Ghi khoá trước, lưu phiếu sau | 2 |
+| Ca thử chưa xác nhận phiếu bác có thật | Nên sửa | Đã sửa | Đúng | — |
+
+## Lớp 2 · Logic · lượt 7
+
+**Phiếu:** `luot-7-ban-gop-2-boi-claude.md`, `luot-7-ban-gop-2-boi-codex.md` (quy trình 5.5) · **Sau khi sửa:** quy trình 5.6
+
+Claude: không còn Chặn, lượt thứ tư liên tiếp. ChatGPT: 4 Chặn, đều ở lệnh chạy.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Nguồn đổi sau bước Làm, hoặc đề đổi sau lượt 1 lớp 1, bản làm cũ vẫn được nhận | Chặn | Đã sửa | Đúng. So cả đề, lời gốc, nguồn ở mọi lượt lớp 1, có ca thử | 1 |
+| Tiêu chuẩn chấm đổi mà mã giữ nguyên | Chặn | Đã sửa | Đúng, và hay gặp: Minh góp ý là tiêu chuẩn đổi. Mã đề gồm mọi file `tieu-chuan/` | 1 |
+| Nguồn bị bỏ hoặc mất bản chụp, người đối chiếu không thấy | Chặn | Đã sửa | Đúng. So cả nguồn thêm, bỏ, sửa; mất bản chụp thì dừng | 1 |
+| Phiếu ảnh tự mâu thuẫn | Chặn | Đã sửa | Như lớp 1 | — |
+| Dòng phân cách sai cú pháp, nhãn lạ; ca thử gộp hai lỗi | Nên sửa | Đã sửa | Nhãn lạ nay bị loại, ca thử đã tách | — |
+| Đo lại ghi đè phiếu | Nên sửa | Đã sửa | Phiếu theo mã đầy đủ và số lần đo | — |
+| Ca thử khoá chưa chứng minh lệnh chạy được | Nên sửa | Đã sửa | Cùng ca có lớp được đối chiếu và lớp bị khoá | — |
+| Cả hai: dòng mở lượt vì đổi người cũng dời trần; dòng thu hẹp ở lượt 7 không thu hẹp gì | Nên sửa | Đã sửa | Đúng. Đếm 5 lượt liền còn Chặn, chỉ dòng thu hẹp hoặc lượt sạch đếm lại. Đã sửa lại dòng lượt 7 | 1 |
+| "1 và 3" chỉ được đọc là 1 | Nên sửa | Đã sửa | Sai cú pháp thì loại phiếu | — |
+| Claude: chấm lại trên bản cũ cũng gỡ khoá; chú thích sót | Gợi ý | Đã sửa | — | — |
+
+ChatGPT còn Chặn từ lượt 2 tới lượt 7, tức 6 lượt liền, nên theo luật C5 phải thu hẹp. Phần tách: độ bền của lệnh trước sự cố hiếm, ghi ở `viec-sau.md` kèm rủi ro. Cùng lúc, luật D thêm định mức Chặn cho lỗi của lệnh chạy. Đây là bếp trưởng đổi thước chấm chính bản của mình, nên hai người chấm cần soi riêng câu này ở lượt 8, và Minh được báo khi trình.
+
+- Lớp 2 · thu hẹp · lượt 8 · tách độ bền của lệnh trước sự cố hiếm, ghi ở viec-sau.md mục 1
