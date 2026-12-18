@@ -1,8 +1,8 @@
-2026-12-18 17:56
-mã cong-cu/chay-viec.sh: a1697776
+2026-12-18 18:02
+mã cong-cu/chay-viec.sh: 8902becb
 1. Đề và bước làm
 2. Lượt, phiếu, người chấm
 3. Bản đổi sau khi lớp đã đóng
 4. Lớp 6, 7 và bước kiểm
 5. Kiểm người chấm, khoá bí mật, một bản làm, phần mềm
-Đạt 172 · trượt 0
+Đạt 180 · trượt 0

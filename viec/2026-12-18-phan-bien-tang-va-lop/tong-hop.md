@@ -4,7 +4,7 @@ Việc này chấm chính quy trình. Theo quy trình 5.0, lớp 0 và 1 từng 
 
 - Lớp 3 · không áp dụng · chưa có file tri thức nghề cho thiết kế quy trình; chuẩn nghề vận hành không áp cho tài liệu này
 
-Bản chấm tạo bằng: `cong-cu/gop-file.sh viec/2026-12-18-phan-bien-tang-va-lop/ban-gop-<số>.md quy-trinh/ra-de-va-cham-cheo.md quy-trinh/ra-de.md quy-trinh/bep-truong.md quy-trinh/bang-diem-ai.md tieu-chuan/logic.md tieu-chuan/nhat-quan.md tieu-chuan/an-toan.md tri-thuc/van-hanh.md mau/ke-hoach.md mau/de-bai.md mau/ban-giao.md mau/phieu-cham.md mau/tong-hop.md mau/ket-qua.md cong-cu/chay-viec.sh cong-cu/thu-chay-viec.sh cong-cu/gop-file.sh AGENTS.md`
+Bản chấm tạo bằng: `cong-cu/gop-file.sh viec/2026-12-18-phan-bien-tang-va-lop/ban-gop-<số>.md quy-trinh/ra-de-va-cham-cheo.md quy-trinh/ra-de.md quy-trinh/bep-truong.md quy-trinh/bang-diem-ai.md tieu-chuan/logic.md tieu-chuan/nhat-quan.md tieu-chuan/an-toan.md tri-thuc/van-hanh.md mau/ke-hoach.md mau/de-bai.md mau/ban-giao.md mau/phieu-cham.md mau/tong-hop.md mau/ket-qua.md AGENTS.md`
 
 ## Lớp 2 · Logic · lượt 1
 
@@ -344,3 +344,27 @@ Claude: không còn Chặn, lượt thứ năm liên tiếp. ChatGPT: 3 Chặn.
 | Claude: dòng thu hẹp chưa chỉ ra lỗi nào thuộc phần tách; mẫu chưa rõ số lượt; chú thích sót | Gợi ý | Đã sửa | — | — |
 
 Ngoài phiếu: lượt 8 chạy thật lộ một lỗi bài thử chưa có. Khi máy chạy nền với ngôn ngữ C, `grep` coi chữ Việt là dữ liệu nhị phân, nên nguồn chụp theo mã không được chép vào bản sao; người chấm đọc file đang có trên máy, trùng nội dung vì không file nào đổi trong lúc chấm. Đã sửa và thêm ca thử. Bài thử: 172 đạt, trượt 0.
+
+## Lớp 2 · Logic · lượt 9
+
+**Phiếu:** `luot-9-ban-gop-2-boi-claude.md`, `luot-9-ban-gop-2-boi-codex.md` (quy trình 5.7) · **Sau khi sửa:** quy trình 5.8
+
+Claude: không còn Chặn, lượt thứ sáu liên tiếp. ChatGPT: 3 Chặn.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Luật ra đề đổi: ngoại lệ ở 5.7 trái nguyên tắc chung (ChatGPT: Chặn, Claude: Nên sửa) | Chặn | Đã sửa, rút lại quyết định lượt 8 | Cả hai đúng: phần B ghi luật ra đề là căn cứ lớp 0. Nay luật ra đề và mẫu đề nằm trong mã lớp 0, một nguyên tắc cho mọi lớp | 0, 1 |
+| Ngoại lệ đó là luật mới chưa đủ 3 lượt | Chặn | Hết, vì đã bỏ ngoại lệ | Không còn phần mới; mốc giữ ở lượt 4 | — |
+| Hàng Chặn thiếu gạch mở bị bỏ qua | Chặn | Đã sửa | Đúng, có ca thử | — |
+| Bản gộp lập nhầm từ bản cũ; `BAN` chấm lớp 1 khi chưa có bước làm | Nên sửa | Đã sửa | Đúng. Lệnh đòi ghi nguồn bản gộp và so mã | 1 |
+| Ví dụ trong mục ảnh được tính là xác nhận | Nên sửa | Đã sửa | Khớp trọn từng mục, có ca thử | — |
+| Bộ bằng chứng gửi lớp 1 không có trong mã | Nên sửa | Sửa một phần | Mã bộ bằng chứng ghi vào sổ chạy. Không đưa vào mã phiên bản, vì `tong-hop.md` đổi sau mỗi lượt sẽ làm lớp 1 mất giá trị liên tục | — |
+| Claude: phần thu hẹp chưa ghi vào quy trình | Nên sửa | Đã sửa | Phần F | — |
+| Claude: dòng Tri thức nghề quên dấu nháy; thiếu dấu phẩy; cột Mức ghi gộp hai hãng | Gợi ý | Đã sửa | Từ lượt này ghi mức của từng hãng | — |
+
+**Thu hẹp phạm vi theo luật C5.** Lớp 1 còn Chặn 5 lượt liền, và từ lượt 5 lớp 2 gần như mọi Chặn đều nằm ở mã lệnh. Tách "soi mã lệnh chạy" thành việc riêng (`viec-sau.md` mục 1) và sửa đề mục 2, mục 7. Lệnh vẫn giao kèm: đã sửa theo mọi phiếu tới lượt 9, bài thử 180 ca đạt. Bản chấm từ đây gồm 15 file tài liệu. Minh được báo rõ phần tách này khi trình.
+
+- Lớp 1 · thu hẹp · lượt 6 · tách soi mã lệnh chạy thành việc riêng, ghi ở viec-sau.md mục 1
+- Lớp 2 · thu hẹp · lượt 10 · tách soi mã lệnh chạy thành việc riêng, ghi ở viec-sau.md mục 1
+
+Đề đổi và căn cứ lớp 0 nay gồm luật ra đề, nên lớp 0 chạy thêm lượt 9 trên đề mới rồi đóng lại, trước khi lớp 1 và 2 chạy tiếp.

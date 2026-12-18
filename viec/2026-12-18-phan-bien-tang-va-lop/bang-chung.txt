@@ -7,4 +7,7 @@ cham/lop-2/luot-5-ban-gop-2-boi-codex.md
 cham/lop-2/luot-6-ban-gop-2-boi-codex.md
 cham/lop-2/luot-7-ban-gop-2-boi-codex.md
 cham/lop-2/luot-8-ban-gop-2-boi-codex.md
+cham/lop-2/luot-9-ban-gop-2-boi-codex.md
 ket-qua-bai-thu.txt
+viec-sau.md
+so-chay.txt

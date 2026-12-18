@@ -15,8 +15,9 @@ Các file trong repo, gộp thành một bản để chấm:
 - Quy trình: `quy-trinh/ra-de-va-cham-cheo.md`, `quy-trinh/ra-de.md`, `quy-trinh/bep-truong.md`, `quy-trinh/bang-diem-ai.md`
 - Tiêu chuẩn và tri thức: `tieu-chuan/logic.md`, `tieu-chuan/nhat-quan.md`, `tieu-chuan/an-toan.md`, `tri-thuc/van-hanh.md`
 - Mẫu: `mau/ke-hoach.md`, `mau/de-bai.md`, `mau/ban-giao.md`, `mau/phieu-cham.md`, `mau/tong-hop.md`, `mau/ket-qua.md`
-- Lệnh: `cong-cu/chay-viec.sh`, `cong-cu/thu-chay-viec.sh`, `cong-cu/gop-file.sh`
 - Luật căn bản: `AGENTS.md`
+
+Lệnh chạy (`cong-cu/chay-viec.sh`, `cong-cu/gop-file.sh`) giao kèm nhưng không nằm trong bản chấm. Lệnh nghiệm thu bằng bài thử `cong-cu/thu-chay-viec.sh` và bằng chính các lượt chấm thật của việc này. Soi mã lệnh là một việc riêng, ghi ở `viec-sau.md`, vì soi mã cùng lúc với soi thiết kế thì lỗi mã hiếm gặp lấn hết chỗ của lỗi thiết kế.
 
 **Tài khoản tác vụ nằm trong việc này tới mức:** mỗi phụ bếp (Claude Code, Codex CLI, Gemini CLI) được gọi bằng lệnh, có phân vai theo lớp, có cách thay khi một AI hết lượt. Bằng chứng ở lần này: Claude Code và Codex CLI có lượt gọi thật; Gemini đang hết lượt nên chỉ kiểm cách gọi và cách thay người bằng AI giả, lượt gọi thật làm khi Gemini có lại (sau 21/12/2026). **Không gồm:** mở thêm tài khoản hay gói trả phí, vì cần Minh quyết chi và chưa có số liệu cho thấy thiếu năng lực nào. Việc sau: khi bảng điểm đủ 5 việc, bếp trưởng đề xuất thêm hay bớt tài khoản kèm số liệu.
 
@@ -53,7 +54,7 @@ Cách đặt đề khác đã xét: mỗi lượt hai hãng chấm gộp mọi t
 - Không đụng hệ SuperThinking cũ trên máy Mac, vì dự án làm lại từ đầu.
 
 ## 7. Tiêu chí nghiệm thu
-- [ ] Bản gộp có đủ 18 file liệt kê ở mục 2
+- [ ] Bản gộp có đủ 15 file liệt kê ở mục 2
 - [ ] Bếp trưởng có luật riêng: chọn phụ bếp, sửa, khi nào hỏi Minh, cách học
 - [ ] Có luật ra đề đi từ lời thô tới mục tiêu thật, nâng đề, hoạch định, và thử đề trước khi giao
 - [ ] Tập trung một loại việc trước: vận hành, có file tri thức nghề làm căn cứ chấm
@@ -62,7 +63,7 @@ Cách đặt đề khác đã xét: mỗi lượt hai hãng chấm gộp mọi t
 - [ ] Mỗi lớp được chấm qua ít nhất 3 lượt, giữa các lượt có sửa và kiểm lại lỗi cũ. Chỉ lớp 3 được miễn, khi việc không có file tri thức nghề, và có ghi lý do. Việc này được miễn lớp 3
 - [ ] Mỗi lớp được chấm có hãng khác Claude; Minh chỉ duyệt bản cuối
 - [ ] Lớp 2 có ít nhất ba phiếu của ChatGPT trên ba bản khác nhau, và `tong-hop.md` ghi xử lý giữa các lượt
-- [ ] Lệnh `kiem` từ chối trình khi có một trong ba: lớp chưa đủ 3 lượt, kết quả không thuộc đúng bản cuối, phiếu cuối còn Chặn; và cho qua khi lớp 3 được miễn đúng cách. Bài thử `cong-cu/thu-chay-viec.sh` gọi thẳng `kiem` cho từng điều kiện, mỗi ca chỉ hỏng đúng một điều, kèm một ca được trình. Chạy bài thử in ra “trượt 0”
+- [ ] Lệnh `kiem` từ chối trình khi có một trong ba: lớp chưa đủ 3 lượt, kết quả không thuộc đúng bản cuối, phiếu cuối còn Chặn; và cho qua khi lớp 3 được miễn đúng cách. Bài thử `cong-cu/thu-chay-viec.sh` gọi thẳng `kiem` cho từng điều kiện, mỗi ca chỉ hỏng đúng một điều, kèm một ca được trình. Kết quả chạy bài thử in ra “trượt 0”, lưu ở `ket-qua-bai-thu.txt`. Tiêu chí này chấm theo các ca thử và kết quả chạy, không soi thêm mã lệnh
 - [ ] Thứ tự được lệnh ép: chưa đóng lớp 0 trên đúng đề hiện tại thì không giao làm được, có ca thử
 - [ ] Mỗi phụ bếp có vai mặc định theo lớp và cách thay khi hết lượt. Bài thử có ca gọi Gemini giả đúng cú pháp `gemini -p`, và ca Gemini hết lượt ở lớp 6, vai mặc định của nó: AI khác bù đúng phiếu thiếu trong cùng lượt, lớp 7 chạy kèm giữ phiếu cũ
 - [ ] Phần trước mục A của quy trình cho thấy đủ: ai làm gì, 5 tầng, 8 lớp, lặp mấy lượt, Minh duyệt lúc nào
