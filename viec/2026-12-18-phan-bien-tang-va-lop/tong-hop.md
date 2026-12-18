@@ -496,7 +496,7 @@ Claude: "Dùng được". ChatGPT: 1 Chặn.
 
 ChatGPT còn Chặn 5 lượt liền (11 tới 15), nên theo luật C5 phải thu hẹp. Lỗi của năm lượt này: tên bản khi miễn lớp 3, bằng chứng bị rút, thứ tự lập bản cuối, phiếu Giữ sau khi mở lại, sửa sau khi Minh duyệt. Tất cả đã sửa. Phần tách là việc liệt kê cho hết các tình huống hồ sơ hỏng (`viec-sau.md` mục 4); thay vào đó quy trình có luật C8: chưa có luật thì chọn cách chặt hơn.
 
-- Lớp 2 · thu hẹp · lượt 16 · tách việc liệt kê hết tình huống hồ sơ hỏng sau khi đóng, ghi ở viec-sau.md mục 4; luật C8 làm mặc định
+Dòng cũ, không còn hiệu lực: thu hẹp cho lượt 16, tách việc liệt kê hết tình huống hồ sơ hỏng sau khi đóng, ghi ở viec-sau.md mục 4; luật C8 làm mặc định
 
 ## Lớp 2 · Logic · lượt 16
 
@@ -529,3 +529,17 @@ Claude: "Dùng được". ChatGPT: 1 Chặn.
 | Cả hai: dòng thu hẹp lượt 16, 17 | Nên sửa | Đã sửa | C5 nói rõ thế nào là thu hẹp; hồ sơ ghi dòng nào hợp lệ | — |
 | ChatGPT: thử lại lỗi cài chưa kiểm đúng nguyên nhân lọt | Nên sửa | Đã sửa | Đúng | — |
 | Claude: C8 trỏ về đâu; Nhật ký thiếu | Gợi ý | Đã sửa | — | — |
+
+## Lớp 2 · Logic · lượt 18
+
+**Phiếu:** `luot-18-ban-gop-2-boi-claude.md`, `luot-18-ban-gop-2-boi-codex.md` (quy trình 5.15) · **Chưa sửa bản, chờ Minh chọn cách đóng lớp**
+
+Claude: "Dùng được", ghi lớp đóng được. ChatGPT: 2 Chặn, cùng gốc ở luật C7.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| C2, C6 và luật bếp trưởng vẫn dẫn tới `BAN=` khi phần mới thuộc lớp đã đóng (ChatGPT: Chặn) | Chặn | Chưa sửa | Nhận là đúng | 1 |
+| Ngoại lệ "sửa theo phiếu" ở C7 chưa xét phiếu thuộc lớp nào (ChatGPT: Chặn, Claude: Nên sửa) | Chặn | Chưa sửa | Nhận là đúng | 1 |
+| Lớp 0 khi Minh thêm yêu cầu lớn; dòng thu hẹp lượt 16 còn dạng lệnh đọc | Nên sửa | Đã sửa ý sau | — | — |
+
+Bếp trưởng dừng ở đây. Từ lượt 12 tới 18, mỗi lượt ChatGPT nêu 1 hoặc 2 Chặn, lần nào cũng là ca mới hoặc sinh ra từ lần sửa trước; Claude không còn Chặn từ lượt 4. Chạy tiếp tới khi sạch hay đổi điều kiện đóng lớp là quyết định về chi phí và độ chặt, nên hỏi Minh (luật bếp trưởng phần D).
