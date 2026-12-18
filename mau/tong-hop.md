@@ -20,8 +20,8 @@ Thêm phần mới giữa lớp (luật C7), tính đủ 3 lượt kể từ lư
 
 Chạy thêm lượt mà bản không đổi (luật C5):
 
-- Lớp <số> · mở lượt <số> · <đã đổi người hay đổi căn cứ nào>
+- Lớp <số> · mở lượt <số của lượt sắp chạy> · <đã đổi người hay đổi căn cứ nào>
 
 Còn Chặn 5 lượt liền, phải thu hẹp phạm vi (luật C5):
 
-- Lớp <số> · thu hẹp · lượt <số> · <phần đã tách, ghi ở viec-sau.md>
+- Lớp <số> · thu hẹp · lượt <số của lượt sắp chạy> · <phần đã tách, ghi ở viec-sau.md>

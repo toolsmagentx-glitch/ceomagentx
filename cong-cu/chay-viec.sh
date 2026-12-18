@@ -25,9 +25,12 @@ BUOC="${1:-}"
 VIEC="${2:-}"
 LOP="${3:-}"
 SO_LUOT=3      # số lượt tối thiểu của mỗi lớp
-TOI_DA=5       # quá số này thì phải ghi lý do mở lượt (luật C5)
+TOI_DA=5       # còn Chặn chừng này lượt liền thì phải thu hẹp phạm vi (luật C5)
 
 loi() { echo "Lỗi: $*" >&2; exit 1; }
+# Máy đặt ngôn ngữ C thì grep coi chữ Việt là dữ liệu nhị phân và không in dòng khớp. -a tắt việc đó.
+# Gọi bằng đường dẫn vì bash 3.2 của máy Mac dừng cả lệnh khi "command grep" không khớp.
+GREP="$(type -P grep)"; grep() { "$GREP" -a "$@"; }
 
 case "$BUOC" in lam|cham|kiem|doi-chieu) ;; *) loi "bước phải là lam, cham, doi-chieu hoặc kiem. Xem đầu file." ;; esac
 [ -n "$VIEC" ] || loi "thiếu thư mục việc, ví dụ viec/2026-12-18-pham-vi-erp"
@@ -53,8 +56,8 @@ nguon_cua_de() {
   { echo "$muc" | grep -oE '`[^` ]+(/[^` ]*|\.[a-z0-9]+)`' || true
     echo "$muc" | grep -E '^- (Tài liệu gốc|Tri thức nghề):' | grep -oE '`[^`]+`' || true; } | tr -d '`' | LC_ALL=C sort -u
 }
-# Nguồn của một việc: file nêu ở mục 8 và mọi tiêu chuẩn chấm trong tieu-chuan/.
-ma_nguon() { local f; { nguon_cua_de; (cd "$GOC" && git ls-files tieu-chuan); } | LC_ALL=C sort -u | while IFS= read -r f; do if [ -f "$GOC/$f" ]; then echo "nguồn: $f $(chup "$GOC/$f")"; fi; done; }
+# Nguồn của một việc: file nêu ở mục 8, AGENTS.md và mọi tiêu chuẩn chấm trong tieu-chuan/.
+ma_nguon() { local f; { nguon_cua_de; (cd "$GOC" && git ls-files tieu-chuan AGENTS.md); } | LC_ALL=C sort -u | while IFS= read -r f; do if [ -f "$GOC/$f" ]; then echo "nguồn: $f $(chup "$GOC/$f")"; fi; done; }
 # Bản chụp đề của lớp 1 đến 7 kèm mã từng nguồn, nên nguồn đổi nội dung thì phiên bản cũng đổi.
 chup_de() { { cat "$VIEC/de-bai.md"; ma_nguon; } > "$TAM/de-kem-nguon.md"; chup "$TAM/de-kem-nguon.md"; }
 # khoa <lớp> <file bản>: mã phiên bản mà phiếu của lớp gắn vào
@@ -87,7 +90,7 @@ tao_ban_sao() {
   (cd "$GOC" && git -c core.quotepath=off ls-files | grep -v '^viec/' \
     | while IFS= read -r f; do [ -f "$f" ] && echo "$f"; done | tar -cf - -T -) | (cd "$dich" && tar -xf -)
   if [ -n "${2:-}" ]; then
-    while read -r _ f h; do if [ -n "$f" ]; then mkdir -p "$dich/$(dirname "$f")"; cp "$LUU/$h.md" "$dich/$f"; fi; done <<< "$(grep '^nguồn: ' "$LUU/$2.md" || true)"
+    while read -r _ f h; do if [ -n "$f" ]; then mkdir -p "$dich/$(dirname "$f")"; cp "$LUU/$h.md" "$dich/$f" || { echo "  ✗ mất bản chụp của nguồn $f" >&2; return 1; }; fi; done <<< "$(grep '^nguồn: ' "$LUU/$2.md" || true)"
   fi
   # File đã lên Git nhưng đang sửa dở trên máy cũng phải qua chốt quét khoá.
   (cd "$dich" && find . -type f | while IFS= read -r f; do quet_khoa "$f" || exit 1; done) || return 1
@@ -141,7 +144,7 @@ buoc_lam() {
     || loi "lớp 0 chưa đóng trên đúng đề và lời gốc hiện tại. Phản biện và sửa đề trước khi giao làm."
   grep -q 'Loại việc:\*\* *phần mềm chạy được' "$LUU/${k0%%-*}.md" \
     && loi "lệnh này mới thu được văn bản, chưa thu được bản chạy. Làm bước bàn giao bản chạy trước (quy trình phần B)."
-  [ -f "$VIEC/danh-tinh.txt" ] && loi "việc này đã làm rồi (có danh-tinh.txt). Đề đã đổi và cần làm lại thì chuyển ban-lam/, danh-tinh.txt, lam-theo-de.txt vào một thư mục lưu."
+  { [ -f "$VIEC/danh-tinh.txt" ] || [ -d "$VIEC/cham/lop-1" ] || ls "$VIEC"/ban-gop-*.md >/dev/null 2>&1; } && loi "việc này đã làm rồi (có danh-tinh.txt, bản gộp hoặc phiếu lớp 1). Cần làm lại thì chuyển ban-lam/, danh-tinh.txt, lam-theo-de.txt, mọi ban-gop-*.md và cham/lop-1 trở đi vào một thư mục lưu, để bản gộp được lập lại từ bản làm mới."
   mkdir -p "$VIEC/ban-lam"
   local de="$TAM/de-lam.md"
   {
@@ -183,7 +186,7 @@ chan_trong() {
   awk '
     /^## /{ trong=($0 ~ /^## Lỗi (mới|của bản này)/); next }
     trong && /^[ ]*\|/ {
-      d=$0; gsub(/\\\|/,"/",d); sub(/[ ]+$/,"",d); c=split(d, o, "|"); m=o[2]; gsub(/[* ]/,"",m)
+      d=$0; gsub(/\\\|/,"/",d); sub(/[ ]+$/,"",d); if (d !~ /\|$/) { sai=1; next }; c=split(d, o, "|"); m=o[2]; gsub(/[* ]/,"",m)
       if (c!=7) { sai=1; next }
       if (m=="Mức") { t=$0; gsub(/[* ]/,"",t); if (t!="|Mức|Vịtrí|Lỗi|Căncứ|Cáchsửa|") sai=1; co=1; next }
       if (m ~ /^:?-+:?$/) { for (i=2;i<=6;i++) { g=o[i]; gsub(/ /,"",g); if (g !~ /^:?-+:?$/) sai=1 }; if (co) gach=1; next }
@@ -224,8 +227,8 @@ luot_cuoi() { # <lớp>: số lượt lớn nhất đã mở, 0 nếu chưa có
 can_cua() { echo "$VIEC/cham/lop-$1/luot-$2.can"; }
 khoa_luot() { awk 'NR==1{print $2}' "$(can_cua "$1" "$2")"; }
 
-# Chỉ lớp 3 được bỏ, khi có ghi lý do và mục 8 của đề hiện tại không nêu file tri thức nghề nào.
-duoc_bo() { [ "$1" = 3 ] && [ -f "$TH" ] && ! sed -n '/^## 8\./,$p' "$VIEC/de-bai.md" | grep -q 'tri-thuc/' && grep -q '^- Lớp 3 · không áp dụng · .' "$TH"; }
+# Chỉ lớp 3 được bỏ, khi có ghi lý do và dòng Tri thức nghề ở mục 8 của đề hiện tại không nêu file nào.
+duoc_bo() { [ "$1" = 3 ] && [ -f "$TH" ] && ! sed -n '/^## 8\./,$p' "$VIEC/de-bai.md" | grep -q '^- Tri thức nghề:.*`' && grep -q '^- Lớp 3 · không áp dụng · .' "$TH"; }
 
 # Phần mới thêm giữa lớp thì tính lượt từ lúc thêm (luật C7).
 moc_luot() { local m; m="$(sed -n "s/^- Lớp $1 · tính lượt từ \([0-9]*\) · ..*/\1/p" "$TH" 2>/dev/null | sort -n | tail -1)"; echo "${m:-1}"; }
@@ -370,18 +373,18 @@ cham_mot() {
     fi
     echo; echo "<ban-can-cham ten=\"$ban\" ma=\"$k\">"; cat "$file"; echo "</ban-can-cham>"
   } > "$de"
-  so_chay "chấm · bắt đầu · lớp $lop · lượt $luot · mã $k · $ai"
+  so_chay "chấm$([ "$lop" = 1 ] && cham_bu && echo ' bù' || true) · bắt đầu · lớp $lop · lượt $luot · mã $k · $ai"
   [ -f "$TAM/ten-$ten" ] || echo "$ban" > "$TAM/ten-$ten"
   goi_ai "$ai" "$noi" "$de" "$tho" || return 1
   chan_trong "$tho" >/dev/null || { echo "  ✗ phiếu của $ai sai khung bảng lỗi, đã loại: $tho" >&2; return 1; }
   if [ "$lop" = 6 ]; then
-    local xem; xem="$(awk '/Ảnh đã xem/{t=1} /^## /{t=0} t' "$tho")"
+    local xem; xem="$(awk '/^[* ]*Ảnh đã xem/ && !co {t=1; co=1} /^## /{t=0} t' "$tho")"
     if echo "$xem" | grep -Eq 'không mở|chưa mở|chưa xem'; then echo "  ✗ phiếu lớp 6 của $ai báo có ảnh chưa mở được, đã loại: $tho" >&2; return 1; fi
     while IFS= read -r cu; do echo "$xem" | grep -qF "$cu · đã mở" || { echo "  ✗ phiếu lớp 6 của $ai không ghi \"$cu · đã mở\", đã loại: $tho" >&2; return 1; }; done <<< "$(anh_cua "${k##*-}")"
   fi
   # Chỉ phiếu hợp lệ mới vào cham/, kèm đúng phiên bản và lượt (luật C1).
   { echo "<!-- Bản được chấm: $(cat "$TAM/ten-$ten") · mã $k · lớp $lop · lượt $luot · $ai -->"; cat "$tho"; } > "$phieu.tmp" && mv "$phieu.tmp" "$phieu"
-  so_chay "chấm · xong · lớp $lop · lượt $luot · mã $k · $ai · $(chan_trong "$tho") Chặn"
+  so_chay "chấm$([ "$lop" = 1 ] && cham_bu && echo ' bù' || true) · xong · lớp $lop · lượt $luot · mã $k · $ai · $(chan_trong "$tho") Chặn"
 }
 
 PIDS=""
@@ -449,21 +452,25 @@ ban_dau_vao() {
 
 so_ban_lam() { [ -f "$VIEC/danh-tinh.txt" ] && wc -l < "$VIEC/danh-tinh.txt" | tr -d ' ' || echo 0; }
 
+# Bản làm phải làm theo đúng đề, lời gốc và nguồn hiện tại. Áp cho mọi lượt và mọi lần chấm lại của lớp 1.
+cham_bu() { grep -q '^- Lớp 1 · chấm bù · .' "$TH" 2>/dev/null; }
+kiem_ban_lam() {
+  [ "$(so_ban_lam)" -gt 0 ] && [ "$(cat "$VIEC/lam-theo-de.txt" 2>/dev/null)" != "$(khoa 0) $(chup_de)" ] && ! cham_bu || return 0
+  loi "bản làm được làm theo đề cũ hoặc nguồn cũ. Cho làm lại, hoặc ghi dòng \"- Lớp 1 · chấm bù · <vì sao bản cũ còn dùng được>\"."
+}
+
 # chuan_bi <lớp>: kiểm mọi điều kiện rồi in "<lượt>|<tên bản>|<ds AI>". Chưa gọi AI nào.
 chuan_bi() {
   local lop="$1" n luot ban file truoc ds="${AI:-}"
   n="$(luot_cuoi "$lop")"
   if [ "$n" -gt 0 ] && ! du_phieu "$(can_cua "$lop" "$n")"; then luot="$n"; else luot=$((n+1)); fi
-  # Ở mọi lượt của lớp 1: bản làm phải làm theo đúng đề, lời gốc và nguồn hiện tại.
-  if [ "$lop" = 1 ] && [ "$(so_ban_lam)" -gt 0 ] && [ "$(cat "$VIEC/lam-theo-de.txt" 2>/dev/null)" != "$(khoa 0) $(chup_de)" ] && ! grep -q '^- Lớp 1 · chấm bù · .' "$TH"; then
-    loi "bản làm được làm theo đề cũ hoặc nguồn cũ. Cho làm lại, hoặc ghi dòng \"- Lớp 1 · chấm bù · <vì sao bản cũ còn dùng được>\"."
-  fi
+  [ "$lop" != 1 ] || kiem_ban_lam
   if [ "$luot" = 1 ]; then
     if [ "$lop" = 1 ] && [ "$(so_ban_lam)" -gt 1 ]; then
       con_gia_tri 0 "$(khoa 0)" || loi "lớp 0 chưa đóng trên đề hiện tại."
       ds="${ds:-$(lop_ai_mac_dinh 1)}"; kiem_nguoi_cham 1 "$ds"; echo "1|cheo|$ds"; return
     fi
-    if [ "$lop" = 1 ] && [ "$(so_ban_lam)" = 0 ] && ! grep -q '^- Lớp 1 · chấm bù · .' "$TH" 2>/dev/null; then
+    if [ "$lop" = 1 ] && [ "$(so_ban_lam)" = 0 ] && ! cham_bu; then
       loi "chưa có bản làm nào từ bước lam. Bản có sẵn từ trước thì ghi dòng \"- Lớp 1 · chấm bù · <nguồn của ban-gop-1.md>\" vào tong-hop.md; việc đó không được tính là chạy đúng thứ tự."
     fi
     ban="$(ban_dau_vao "$lop")"; file="$VIEC/$ban.md"
@@ -548,7 +555,8 @@ buoc_cham() {
         done ;;
       *)
         [ "$LOP" = 0 ] || con_gia_tri 0 "$(khoa 0)" || loi "đề đã đổi mà lớp 0 chưa có kết quả cho đề hiện tại."
-        kiem_nguoi_cham "$LOP" "$ds"; 
+        [ "$LOP" != 1 ] || kiem_ban_lam
+        kiem_nguoi_cham "$LOP" "$ds"
         mo_phieu "$LOP" lai "$VIEC/cham/lop-$LOP/cham-lai-$k.can" "$BAN" "$file" "$ds"
         goi_phieu "$LOP" lai "$VIEC/cham/lop-$LOP/cham-lai-$k.can" ;;
     esac
@@ -624,7 +632,7 @@ mot_doi_chieu() { # <mã cũ> <mã mới> <các lớp> <ai>
     echo; echo "<khac-nhau-cua-de-va-nguon>"; cat "$TAM/khac-de-$ten"; echo "</khac-nhau-cua-de-va-nguon>"
   } > "$de"
   goi_ai "$ai" "$noi" "$de" "$tho" || return 1
-  dong="$(sed -nE 's/^[* ]*Dòng thay đổi:[* ]*([0-6]( *, *[0-6])*)[*. ]*$/\1/p' "$tho" | head -1 | tr ',' ' ')"
+  dong="$(sed -nE 's/^[* ]*Dòng thay đổi:[* ]*(0|[1-6]( *, *[1-6])*)[*. ]*$/\1/p' "$tho" | head -1 | tr ',' ' ')"
   [ -n "$dong" ] || { echo "  ✗ phiếu đối chiếu thiếu dòng \"Dòng thay đổi\", hoặc dòng này không chỉ gồm số và dấu phẩy: $tho" >&2; return 1; }
   for l in $lops; do
     [ "$(grep -Ec "^\| *\**(Lớp )?$l\** *\| *\**(Giữ|Chấm lại)\** *\| *[^ |]" "$tho")" = 1 ] || { echo "  ✗ phiếu đối chiếu thiếu lớp $l, thiếu căn cứ, hoặc sai khung: $tho" >&2; return 1; }

@@ -315,3 +315,32 @@ Claude: không còn Chặn, lượt thứ tư liên tiếp. ChatGPT: 4 Chặn, �
 ChatGPT còn Chặn từ lượt 2 tới lượt 7, tức 6 lượt liền, nên theo luật C5 phải thu hẹp. Phần tách: độ bền của lệnh trước sự cố hiếm, ghi ở `viec-sau.md` kèm rủi ro. Cùng lúc, luật D thêm định mức Chặn cho lỗi của lệnh chạy. Đây là bếp trưởng đổi thước chấm chính bản của mình, nên hai người chấm cần soi riêng câu này ở lượt 8, và Minh được báo khi trình.
 
 - Lớp 2 · thu hẹp · lượt 8 · tách độ bền của lệnh trước sự cố hiếm, ghi ở viec-sau.md mục 1
+
+Các lỗi đã gặp thuộc phần tách này: ngắt giữa hai lần mở sổ lớp 6, 7 (lớp 2 lượt 4, 5); ngắt khi lưu phiếu đối chiếu (lớp 1 lượt 4); sửa file giữa lúc chấm (lớp 2 lượt 3, 4, 6). Các ca cụ thể này đã sửa; phần tách là những ca cùng loại chưa gặp.
+
+## Lớp 1 · Đúng đề · lượt 5
+
+**Phiếu:** `luot-5-ban-gop-1-boi-codex.md` (quy trình 5.6)
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Dẫn file tri thức làm tài liệu tham khảo thì không được miễn lớp 3 | Chặn | Đã sửa | Đúng. Chỉ xét dòng Tri thức nghề, có ca cho qua và ca từ chối | 2 |
+| Kết quả "trượt 0" chưa xác nhận được | (trong kết luận) | Đã sửa | Kết quả chạy bài thử lưu ở `ket-qua-bai-thu.txt`, gửi kèm trong `bang-chung/` | — |
+| Câu trích mẫu ở mục sau được tính là xác nhận ảnh | Nên sửa | Đã sửa | Đúng, có ca thử | 2 |
+| Sổ chạy không phân biệt chấm bù | Nên sửa | Đã sửa | Đúng. Sổ ghi "chấm bù", phần H xét dòng này | 2 |
+
+## Lớp 2 · Logic · lượt 8
+
+**Phiếu:** `luot-8-ban-gop-2-boi-claude.md`, `luot-8-ban-gop-2-boi-codex.md` (quy trình 5.6) · **Sau khi sửa:** quy trình 5.7
+
+Claude: không còn Chặn, lượt thứ năm liên tiếp. ChatGPT: 3 Chặn.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Cả hai: câu định mức Chặn cho lệnh chạy là luật mới chưa đủ 3 lượt, và một vế lý do không đứng vững | Chặn | Đã bỏ câu này | Đúng. Bếp trưởng không nên đổi thước chấm giữa lúc bản của mình đang bị chấm. Bỏ luật thì không còn phần mới phải tính lượt lại; mốc giữ là lượt 4 | 1 |
+| Làm lại mà lớp 1 vẫn chấm bản gộp cũ; chấm lại bỏ qua phép so | Chặn | Đã sửa | Đúng. `lam` từ chối khi còn bản gộp hay phiếu lớp 1 cũ; chấm lại lớp 1 qua cùng phép so | 1 |
+| Luật ra đề đổi sau khi lớp 0 đóng; lớp 4 dùng `AGENTS.md` mà không có trong mã | Chặn | Sửa phần `AGENTS.md`, không sửa phần luật ra đề | Câu hỏi của lớp 0 là đề có đúng lời Minh không; luật ra đề đổi không làm câu trả lời cũ sai. Bắt chấm lại thì mỗi góp ý của Minh về cách ra đề sẽ mở lại mọi việc đang chạy. Quy trình C1 ghi rõ: luật mới áp cho việc sau. Lớp 0 mặc định một người chấm, nên không có hai người đọc hai bản luật trong cùng lượt | 1 |
+| Ảnh: câu trích ở mục khác; cột thừa thiếu gạch; "0,3" | Nên sửa | Đã sửa | Đúng, mỗi lỗi một ca thử | — |
+| Claude: dòng thu hẹp chưa chỉ ra lỗi nào thuộc phần tách; mẫu chưa rõ số lượt; chú thích sót | Gợi ý | Đã sửa | — | — |
+
+Ngoài phiếu: lượt 8 chạy thật lộ một lỗi bài thử chưa có. Khi máy chạy nền với ngôn ngữ C, `grep` coi chữ Việt là dữ liệu nhị phân, nên nguồn chụp theo mã không được chép vào bản sao; người chấm đọc file đang có trên máy, trùng nội dung vì không file nào đổi trong lúc chấm. Đã sửa và thêm ca thử. Bài thử: 172 đạt, trượt 0.
