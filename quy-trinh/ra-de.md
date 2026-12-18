@@ -1,6 +1,6 @@
 # Luật ra đề · MagentX
 
-**Phiên bản 1.0 · Cập nhật gần nhất: 18/12/2026**
+**Phiên bản 1.1 · Cập nhật gần nhất: 18/12/2026**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
@@ -16,7 +16,7 @@ Tầng 1 của `quy-trinh/ra-de-va-cham-cheo.md`, viết chi tiết. Ra đề kh
 ## A. Tám bước
 
 ### 1. Giữ ý gốc
-Chép nguyên văn lời Minh vào `de-tho.md`, kể cả lỗi gõ. Rồi tách ba loại: **Minh nói rõ**, **Minh ngụ ý** (suy ra được, ghi căn cứ), **Minh chưa nói**. *Vì bếp trưởng hay lẫn điều mình suy ra với điều Minh nói, và lớp 0 cần đối chiếu đúng lời gốc.*
+Chép nguyên văn lời Minh vào `de-tho.md`, kể cả lỗi gõ; chỗ nhạy cảm che theo cổng dữ liệu của quy trình. Rồi tách ba loại: **Minh nói rõ**, **Minh ngụ ý** (suy ra được, ghi căn cứ), **Minh chưa nói**. *Vì bếp trưởng hay lẫn điều mình suy ra với điều Minh nói, và lớp 0 cần đối chiếu đúng lời gốc.*
 
 ### 2. Tìm mục tiêu thật
 - Hỏi "để làm gì" liên tiếp cho tới khi chạm một kết quả kinh doanh, thường 2 đến 3 lần. Ví dụ: "viết phạm vi ERP" → để các phần sau không lệch → để ERP phase 1 dùng được thật hằng ngày → để vận hành MagentX đo được.
@@ -30,7 +30,7 @@ Liệt kê mọi điều chưa biết có thể đổi kết quả, rồi xếp 
 |---|---|
 | Tra được | Bếp trưởng tự tra: repo, tri thức, việc cũ, nguồn ngoài. Không hỏi Minh |
 | Giả định an toàn | Sai cũng không hỏng việc, sửa sau được. Ghi rõ là giả định trong đề |
-| Phải hỏi Minh | Đổi kết luận, chỉ Minh biết. Gom một lần, mỗi câu kèm phương án mặc định. Làm tiếp trên phương án mặc định trong lúc chờ |
+| Phải hỏi Minh | Đổi kết luận, chỉ Minh biết. Gom một lần, mỗi câu kèm phương án mặc định. Làm tiếp trên phương án mặc định trong lúc chờ, trừ quyết định khó đảo ngược thì dừng đúng phần đó |
 
 Tách bốn thứ khi ghi vào đề: **thực tế** (có nguồn), **mục tiêu**, **giả định**, **quyết định đã chốt**.
 
@@ -60,7 +60,7 @@ Một đề chỉ một đầu ra, một lượt làm đọc xong. Việc lớn 
 
 ### 7. Thử đề
 - Tự đọc lại như một phụ bếp không biết gì về cuộc trò chuyện với Minh: làm được mà không phải đoán không?
-- Rồi qua lớp 0 · Đề, 3 lượt, do hãng khác Claude chấm, có kèm lời gốc. Lớp 0 đóng mới được giao làm.
+- Rồi qua lớp 0 · Đề, ít nhất 3 lượt, do hãng khác Claude chấm, có kèm lời gốc. Lớp 0 đóng mới được giao làm.
 
 ### 8. Học sau mỗi việc
 Sau khi Minh duyệt, bếp trưởng nhìn lại đề:
@@ -75,7 +75,7 @@ Sau khi Minh duyệt, bếp trưởng nhìn lại đề:
 2. Có điều gì phụ bếp phải đoán mà bếp trưởng đã biết không?
 3. Mỗi tiêu chí có nối về mục tiêu thật không?
 4. Chỗ nào đề khác lời Minh, đã ghi và có lý do chưa?
-5. Nếu đầu ra đạt mọi tiêu chí mà vẫn vô dụng, thì vì sao? Không trả lời được câu này là tiêu chí đã đủ.
+5. Đầu ra có thể đạt mọi tiêu chí mà vẫn vô dụng không? Tìm ra một cách là tiêu chí còn thiếu: thêm tiêu chí chặn cách đó.
 
 ## C. Học từ góp ý của Minh
 
@@ -85,4 +85,5 @@ Sau khi Minh duyệt, bếp trưởng nhìn lại đề:
 
 ## Nhật ký
 
+- 18/12/2026 · 1.1 · Nối với cổng dữ liệu và số lượt của quy trình 5.1; phương án mặc định không áp cho quyết định khó đảo ngược.
 - 18/12/2026 · 1.0 · Bản đầu: tám bước ra đề, năm câu kiểm đề tốt, đề mẫu và bảng chất lượng đề.

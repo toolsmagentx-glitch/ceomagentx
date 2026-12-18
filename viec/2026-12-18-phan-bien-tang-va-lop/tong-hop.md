@@ -1,12 +1,10 @@
 # Tổng hợp: thiết kế tầng và lớp
 
-Việc này chấm chính quy trình. Lớp nào không có gì để soi thì ghi không áp dụng kèm lý do.
+Việc này chấm chính quy trình. Theo quy trình 5.0, lớp 0 và 1 từng được ghi không áp dụng. Lượt 2 lớp Logic chỉ ra lý do đó không đứng vững (đề do bếp trưởng viết, và chưa ai đối chiếu tiêu chí nghiệm thu), nên quy trình 5.1 chỉ cho bỏ lớp 3, và lớp 0, 1 của việc này được chấm bù đủ lượt. Bản làm duy nhất, quy trình 4.0, lưu ở `ban-lam/ban-a.md` (trước đây tên là ban-gop-1).
 
-- Lớp 0 · không áp dụng · đề là lời gốc của Minh, không qua bếp trưởng viết lại
-- Lớp 1 · không áp dụng · chỉ có một bản làm (bếp trưởng thiết kế); tiêu chí nghiệm thu trong de-bai.md được lớp 2 đối chiếu
 - Lớp 3 · không áp dụng · chưa có file tri thức nghề cho thiết kế quy trình; chuẩn nghề vận hành không áp cho tài liệu này
 
-Bản chấm tạo bằng: `cong-cu/gop-file.sh viec/2026-12-18-phan-bien-tang-va-lop/ban-gop-<số>.md quy-trinh/ra-de-va-cham-cheo.md quy-trinh/bep-truong.md tieu-chuan/logic.md tieu-chuan/nhat-quan.md tieu-chuan/an-toan.md tri-thuc/van-hanh.md mau/de-bai.md mau/phieu-cham.md mau/tong-hop.md mau/ket-qua.md cong-cu/chay-viec.sh AGENTS.md`
+Bản chấm tạo bằng: `cong-cu/gop-file.sh viec/2026-12-18-phan-bien-tang-va-lop/ban-gop-<số>.md quy-trinh/ra-de-va-cham-cheo.md quy-trinh/ra-de.md quy-trinh/bep-truong.md quy-trinh/bang-diem-ai.md tieu-chuan/logic.md tieu-chuan/nhat-quan.md tieu-chuan/an-toan.md tri-thuc/van-hanh.md mau/ke-hoach.md mau/de-bai.md mau/phieu-cham.md mau/tong-hop.md mau/ket-qua.md cong-cu/chay-viec.sh cong-cu/thu-chay-viec.sh cong-cu/gop-file.sh AGENTS.md`
 
 ## Lớp 2 · Logic · lượt 1
 
@@ -28,4 +26,32 @@ Bản chấm tạo bằng: `cong-cu/gop-file.sh viec/2026-12-18-phan-bien-tang-v
 
 Ngoài phiếu, theo góp ý mới của Minh: mỗi lớp 3 lượt (quy trình 5.0). Lượt 1 chỉ có ChatGPT chấm; lượt 2, 3 có thêm Claude để đủ hai hãng.
 
-Lớp bị ảnh hưởng đã chấm lại: chưa, lớp 4 đến 7 chưa chạy.
+Lớp bị ảnh hưởng đã chấm lại: chưa có lớp nào đóng lúc đó.
+
+## Lớp 2 · Logic · lượt 2
+
+**Bản được chấm:** ban-gop-2 · mã 92ef086a (quy trình 5.0) · **Phiếu:** `luot-2-ban-gop-2-boi-claude.md`, `luot-2-ban-gop-2-boi-codex.md` · **Sau khi sửa:** quy trình 5.1
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Cả hai: bản sửa sau lượt 3 được đóng mà chưa ai chấm, lệnh không so mã | Chặn | Đã sửa | Đúng, và là chỗ hở nặng nhất. Lớp chỉ đóng trên đúng bản vừa chấm ở lượt cuối; lệnh so mã ở dòng đóng với mã trong danh sách phiếu và đếm lỗi Chặn | Chưa lớp nào đóng, nên các lớp chấm thẳng bản mới |
+| Claude: còn Chặn sau lượt 3 thì không có lối ra | Chặn | Đã sửa | Đúng. Có lượt 4, 5; sau đó tách phần còn Chặn ra khỏi phạm vi (luật C5) | — |
+| ChatGPT: một AI lỗi mà lượt vẫn tăng; lớp 6, 7 lệch lượt | Chặn | Đã sửa | Đúng. Mỗi lượt có danh sách phiếu phải có, chạy lại chỉ bù phiếu thiếu | — |
+| ChatGPT: bỏ lớp 1 thì lớp 2 thiếu đầu vào, C6 không rõ bằng chứng của lớp bị bỏ. Claude: bếp trưởng tự quyết bỏ lớp, lý do bỏ lớp 0, 1 của việc này sai | Chặn | Đã sửa | Đúng. Chỉ lớp 3 được bỏ. Một bản làm thì chép thành ban-gop-1. Lớp 0, 1 của việc này chấm bù | — |
+| Cả hai: kiểm hai hãng bị `BAN=` bỏ qua | Nên sửa | Đã sửa | Đúng. Kiểm ở cả hai đường, đếm hãng khác nhau | — |
+| Cả hai: tên `.cai-loi` lộ cho người chấm | Nên sửa | Đã sửa | Đúng. Gửi dưới tên thường, phiếu cất riêng | — |
+| Cả hai: bảng C2 thiếu lớp 4, thiếu lớp 5 khi đổi quyền; chấm lại ra Chặn thì không rõ làm gì | Nên sửa | Đã sửa | Đúng. Chấm lại còn Chặn thì chưa đạt; không chấm lại phải ghi "giữ kết quả" kèm bằng chứng; lệnh `kiem` đối chiếu | — |
+| Claude: người chấm vào giữa lớp không nhận phiếu nào | Nên sửa | Đã sửa, khác cách đề nghị | Nhận mọi phiếu lượt trước làm bàn giao. Không tính lại từ lượt 1, vì lớp vẫn chỉ đóng khi lượt cuối của mọi người chấm hết Chặn | — |
+| Claude: câu "AI không thấy" vượt căn cứ | Nên sửa | Đã sửa | Đúng. Ghi thành giả định, nói rõ bản sao không phải hàng rào | — |
+| Claude: lớp 4 chỉ có Claude chấm bản của Claude | Nên sửa | Đã sửa | Đúng. Mặc định giao ChatGPT. Lớp 6 khi Gemini hết lượt: Claude và ChatGPT | — |
+| Claude: `de-tho.md` nguyên văn mâu thuẫn cổng dữ liệu. ChatGPT: thứ phát sinh giữa các lượt chưa qua cổng | Nên sửa | Đã sửa | Đúng. Che có đánh dấu; cổng áp cho tổng hợp, phiếu, ảnh; lệnh quét thêm dạng khoá bí mật | — |
+| Claude: `bep-truong.md` D khác C5 | Nên sửa | Đã sửa | Trỏ về C5 | — |
+| ChatGPT: đề chấm lẫn hàng "2 · Làm" với "2 · Logic" | Nên sửa | Đã sửa | Đúng, đã thấy trong đề gửi đi. Chỉ lấy hàng trong phần B | — |
+| ChatGPT, lỗi cũ: chưa có đường bàn giao bản chạy ERP | Chưa đóng | Sửa một phần | Đề có mục bàn giao; lệnh từ chối bước Làm với phần mềm cho tới khi có bước bàn giao. Lệnh mở cụ thể vẫn chờ biết nền tảng ERP | — |
+| ChatGPT, lỗi cũ: lớp 4 có thể thiếu tài liệu gốc | Chưa đóng | Đã sửa | Mục 8 bắt buộc có dòng tài liệu gốc; lệnh từ chối khi file chưa có trên Git | — |
+| ChatGPT, lỗi cũ: chọn số người làm lệch luật | Chưa đóng | Đã sửa | Luật nói rõ ít nhất hai hãng, lệnh mặc định hai hãng, thêm Gemini khi còn lượt | — |
+| ChatGPT, lỗi cũ: mục G vẫn quy ngay về lớp để lọt | Đóng sai | Đã sửa | Tầng 5 và G tìm nguyên nhân trước | — |
+| Claude: ai làm khi sửa chính quy trình | Gợi ý | Đã sửa | Thêm ngoại lệ, bù bằng hãng khác ở mọi lớp | — |
+| Claude: file đã xoá làm `tar` lỗi | Gợi ý | Đã sửa | Bỏ qua file không còn trên máy | — |
+
+Ngoài phiếu, theo lời mới của Minh về ra đề: thêm `quy-trinh/ra-de.md`, `mau/ke-hoach.md`, mẫu đề mới, bảng Chất lượng đề. Lệnh có bài thử `cong-cu/thu-chay-viec.sh`: 49 phép thử đạt.

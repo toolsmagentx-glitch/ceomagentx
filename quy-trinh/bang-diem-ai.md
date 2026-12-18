@@ -9,6 +9,13 @@ Sau mỗi việc chạy qua `quy-trinh/ra-de-va-cham-cheo.md`, bếp trưởng t
 | Ngày | Việc | Loại việc | AI | Lỗi Chặn bị chấm | Bản cuối lấy nhiều nhất từ bản này | Minh |
 |---|---|---|---|---|---|---|
 
+## Chất lượng đề
+
+Bếp trưởng ghi sau khi Minh duyệt, theo bước 8 của `quy-trinh/ra-de.md`.
+
+| Ngày | Việc | Loại việc | Lỗi do đề ở lớp 1 đến 7 | Chỗ phụ bếp phải đoán | Minh trả lại vì hiểu sai mục tiêu | Lưu làm đề mẫu |
+|---|---|---|---|---|---|---|
+
 ## Chấm bài
 
 Cột "Lỗi cài" đếm lỗi bếp trưởng cài sẵn mà phụ bếp bắt được. Cột "Để lọt" đếm lỗi Minh chỉ ra ở lớp phụ bếp này chấm.
