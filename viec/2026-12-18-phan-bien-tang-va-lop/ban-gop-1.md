@@ -114,7 +114,7 @@ Mỗi phiếu chấm theo `mau/phieu-cham.md`:
 - Lớp 1 điền bảng tiêu chí nghiệm thu. Các lớp khác chỉ ghi căn cứ đã kiểm, bằng chứng và lỗi thuộc lớp mình.
 - Lỗi cũ chưa đóng hoặc đóng sai thì ghi lại vào bảng “Lỗi của bản này”, xếp mức theo bản hiện tại. *Vì lệnh đọc bảng này để biết lớp còn Chặn không.*
 - Chỉ ra lỗi kèm **vị trí, căn cứ, cách sửa**. Căn cứ là một dòng trong đề bài, trong file căn cứ của lớp, hoặc một sự thật kiểm được.
-- Xếp lỗi theo ba mức. **Chặn:** không sửa thì không dùng được, bếp trưởng phải sửa. **Nên sửa:** dùng được nhưng yếu, bếp trưởng sửa hoặc ghi lý do không sửa. **Gợi ý:** tuỳ bếp trưởng.
+- Xếp lỗi theo ba mức. **Chặn:** không sửa thì không dùng được, bếp trưởng phải sửa. Lỗi Chặn phải nêu được một tình huống sẽ gặp khi dùng bình thường và hậu quả của nó; tình huống chỉ xảy ra khi có người cố ý làm sai thì xếp Gợi ý, trừ lớp An toàn. **Nên sửa:** dùng được nhưng yếu, bếp trưởng sửa hoặc ghi lý do không sửa. **Gợi ý:** tuỳ bếp trưởng.
 - Nêu điểm đáng giữ của bản này, nếu có. *Vì bước sửa cần biết giữ gì, không chỉ biết bỏ gì.*
 - Kết luận một trong ba: **Dùng được**, **Sửa rồi dùng**, **Làm lại**.
 - Không chấm điểm số cảm tính. Không bịa lỗi cho đủ số. Không có lỗi Chặn thì ghi "Không có".
@@ -168,16 +168,18 @@ Quy trình này đang là **bản thử**. Minh cho chạy thử từng việc m
 
 | # | Điều kiện | Bằng chứng |
 |---|---|---|
-| 1 | Một việc ra tài liệu vận hành Minh dùng thật, đi đúng thứ tự từ lớp 0 tới `kiem` bằng AI thật | `so-chay.txt` do lệnh tự ghi giờ: lớp 0 đóng trên đúng mã đề, rồi `lam`, rồi các lượt chấm, rồi `kiem`; mã trong sổ khớp phiếu ở `cham/` |
+| 1 | Một việc ra tài liệu vận hành Minh dùng thật, đi đúng thứ tự từ lớp 0 tới `kiem` bằng AI thật | `so-chay.txt` do lệnh tự ghi giờ: lớp 0 đóng trên đúng mã đề, rồi `lam`, rồi các lượt chấm, rồi `kiem`; mã trong sổ khớp phiếu ở `cham/`. `tong-hop.md` ghi bản gộp đầu tiên lấy khung từ bản làm nào, mã nào trong sổ. Lời Minh xác nhận đã dùng tài liệu vào việc gì |
 | 2 | Minh duyệt kết quả của việc đó | `ket-qua.md` |
 | 3 | Lớp nào từng để lọt lỗi cài đã thử lại với lỗi khác cùng loại và bắt được hết | `loi-cai.md` |
 | 4 | Lỗi Minh chỉ ra mà một lớp đáng lẽ bắt được: đã sửa đúng nguyên nhân, và lớp đó bắt được lỗi cùng loại khi cài thử | `ket-qua.md`, `loi-cai.md` |
+
+**Giả định:** hồ sơ này để chống nhầm lẫn và bỏ sót, không chống người cố ý làm giả. Bếp trưởng cố ý tráo bản hay sửa sổ thì nằm ngoài phạm vi quy trình.
 
 Bếp trưởng lập bảng bốn điều, ChatGPT đối chiếu từng bằng chứng, rồi mới trình. **Áp dụng rộng ở mốc này chỉ gồm việc ra tài liệu.** Phần mềm ERP có mốc thử riêng, sau khi lệnh thu được mã và người chấm mở được bản chạy.
 
 ## Nhật ký
 
-- 18/12/2026 · 5.2 · Theo lượt 3 lớp Logic: bỏ lời khai “giữ kết quả” của bếp trưởng, thay bằng phiếu đối chiếu do hãng khác Claude chấm; phiếu gắn cả mã đề; đề đổi thì lớp sau phải có kết quả mới; loại phiếu sai khung; đổi được người giữa lượt; có lối ra sau lượt 5; luật cho lời Minh nói thêm giữa chừng; hồ sơ bàn giao phần mềm `mau/ban-giao.md`; phần H ghi bốn điều kiện hết bản thử.
+- 18/12/2026 · 5.2 · Theo lượt 3 lớp Logic: bỏ lời khai “giữ kết quả” của bếp trưởng, thay bằng phiếu đối chiếu do hãng khác Claude chấm; phiếu gắn cả mã đề; đề đổi thì lớp sau phải có kết quả mới; loại phiếu sai khung; đổi được người giữa lượt; có lối ra sau lượt 5; luật cho lời Minh nói thêm giữa chừng; hồ sơ bàn giao phần mềm `mau/ban-giao.md`; lỗi Chặn phải nêu tình huống dùng bình thường; lệnh tự ghi sổ chạy; phần H ghi bốn điều kiện hết bản thử.
 - 18/12/2026 · 5.1 · Theo lượt 2 lớp Logic của Claude và ChatGPT: lớp chỉ đóng trên đúng bản vừa chấm; thêm lượt 4, 5 khi còn Chặn; mọi lớp phải có kết quả cho bản cuối, lệnh `kiem` đối chiếu trước khi trình; chỉ lớp 3 được bỏ; lớp 4 giao ChatGPT; lỗi cài gửi dưới tên thường; nối luật ra đề `quy-trinh/ra-de.md`.
 - 18/12/2026 · 5.0 · Mỗi lớp 3 lượt chấm và sửa; lượt 2, 3 kiểm lỗi cũ và soi tiếp; lớp chỉ đóng khi đủ 3 lượt. Lệnh tự đếm lượt và gửi kèm phiếu lượt trước.
 - 18/12/2026 · 4.1 · Sửa theo phản biện của ChatGPT (`viec/2026-12-18-phan-bien-tang-va-lop/`): cổng dữ liệu trước lần gọi AI đầu tiên; lớp 0 nhận lời gốc của Minh; lớp 1 kiểm lại trên bản gộp; luật C thành sáu luật (phiếu gắn phiên bản, bảng chấm lại lớp bị ảnh hưởng, đóng lớp mới chuyển, Minh duyệt đúng bản đã qua đủ tám lớp); phần mềm chạy được phải chấm trên bản chạy; lớp 6 và 7 song song; lỗi cài thành lượt chấm riêng; bản sao cho AI chỉ gồm file đã đưa lên Git.
@@ -308,7 +310,7 @@ Bếp trưởng là Claude điều phối trong `quy-trinh/ra-de-va-cham-cheo.md
 - Mỗi lớp ít nhất 3 lượt. Sau mỗi lượt: đọc hết phiếu chấm, với từng lỗi sửa hoặc bỏ kèm một câu lý do, ghi vào `tong-hop.md` theo lớp và lượt. Lượt sau người chấm đọc chính phần ghi này, nên ghi đủ để họ kiểm được.
 - Lỗi người chấm báo "đóng sai" ở lượt sau: không được bỏ lần nữa. Sửa, hoặc ghi căn cứ mới.
 - Hai phiếu chấm trái nhau: chọn theo căn cứ, ghi lý do. Không chọn theo số đông.
-- Sau lớp 1 được lấy ý từ nhiều bản: chọn bản tốt nhất làm khung, ghép điểm đáng giữ của bản khác. Từ lớp 2, chỉ sửa đúng chỗ phiếu chấm nêu, không thêm ý mới. *Vì ý mới thêm sau khi lớp nội dung đã soi xong sẽ không ai kiểm.*
+- Sau lớp 1 được lấy ý từ nhiều bản: chọn bản tốt nhất làm khung, ghép điểm đáng giữ của bản khác. Ghi vào `tong-hop.md` khung lấy từ bản nào, mã nào, ghép gì từ bản khác. Từ lớp 2, chỉ sửa đúng chỗ phiếu chấm nêu, không thêm ý mới. *Vì ý mới thêm sau khi lớp nội dung đã soi xong sẽ không ai kiểm.*
 - Lượt 1 của lớp N chấm `ban-gop-<N-1>.md`. Bếp trưởng sửa thành `ban-gop-<N>.md`, từ lượt 2 chấm và sửa tại chỗ trên file này. Đầu ra là chính các file trong repo thì sửa file gốc rồi tạo lại bản gộp bằng `cong-cu/gop-file.sh`. Tầng 4 sửa vào `ban-cuoi.md`.
 - Mỗi lần sửa ghi lớp bị ảnh hưởng theo luật C2 của quy trình. Lớp đã đóng thì chạy lệnh `doi-chieu`; lớp nào phiếu đối chiếu ghi Chấm lại thì chấm lại bằng `BAN=<tên bản>`.
 - Đóng lớp bằng một dòng trong `tong-hop.md` theo `mau/tong-hop.md`, chỉ khi lượt cuối không còn Chặn, với đúng mã của bản được chấm ở lượt cuối. Muốn sửa thêm thì chạy thêm một lượt.
@@ -703,6 +705,8 @@ Chạy thêm lượt mà bản không đổi, hoặc quá lượt 5 (luật C5):
 **Minh duyệt ngày:** <dd/mm/yyyy> · **Kết luận:** <Duyệt | Trả lại> · **Bản được duyệt:** ban-cuoi.md · mã <mã phiên bản mà lệnh `kiem` in ra>
 
 Sửa sau khi duyệt thì chấm lại lớp bị ảnh hưởng theo luật C2 của quy trình trước khi dùng.
+
+**Dùng vào việc:** <quyết định hoặc việc vận hành nào, từ ngày nào; chưa dùng thì ghi chưa>
 
 ## Lời Minh
 > <chép nguyên văn>
@@ -1393,7 +1397,7 @@ P7="$V/cham/lop-7/luot-1-ban-gop-5-boi-codex.md"; echo "<!-- dấu -->" >> "$P7"
 duoc "lớp 6 thay Gemini" env AI_LOP_6="claude codex" "$R" cham "$V" 6; ghi 6 1; ghi 7 1
 dung "thay ở lớp 6: phiếu mới đúng lượt 1, lớp 7 giữ phiếu cũ, không gọi Gemini" test -f "$V/cham/lop-6/luot-1-ban-gop-5-boi-claude.md" -a "$(tail -1 "$P7")" = "<!-- dấu -->" -a ! -f "$V/cham/lop-7/luot-2.can" -a -z "$(ls "$GHI" | grep gemini)"
 for i in 2 3; do duoc "lớp 6, 7 lượt $i" cham 6; ghi 6 "$i"; ghi 7 "$i"; done
-dung "sổ chạy ghi lớp 0 đóng trước khi làm" test "$(grep -n 'lớp 0 · lượt 3' "$V/so-chay.txt" | tail -1 | cut -d: -f1)" -lt "$(grep -n 'làm · bắt đầu' "$V/so-chay.txt" | cut -d: -f1)"
+dung "sổ chạy xếp lượt cuối của lớp 0 trước bước làm" test "$(grep -n 'lớp 0 · lượt 3' "$V/so-chay.txt" | tail -1 | cut -d: -f1)" -lt "$(grep -n 'làm · bắt đầu' "$V/so-chay.txt" | cut -d: -f1)"
 dong 6 ban-cuoi; tu_choi "trình khi lớp 7 chưa đóng" "lớp 7 chưa đóng" "$R" kiem "$V"
 dong 7 ban-cuoi; duoc "ca đủ điều kiện được trình" "$R" kiem "$V"
 P="$V/cham/lop-5/luot-3-ban-gop-5-boi-codex.md"; cp "$P" "$T/phieu"

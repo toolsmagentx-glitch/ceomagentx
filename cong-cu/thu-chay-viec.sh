@@ -112,7 +112,7 @@ P7="$V/cham/lop-7/luot-1-ban-gop-5-boi-codex.md"; echo "<!-- dấu -->" >> "$P7"
 duoc "lớp 6 thay Gemini" env AI_LOP_6="claude codex" "$R" cham "$V" 6; ghi 6 1; ghi 7 1
 dung "thay ở lớp 6: phiếu mới đúng lượt 1, lớp 7 giữ phiếu cũ, không gọi Gemini" test -f "$V/cham/lop-6/luot-1-ban-gop-5-boi-claude.md" -a "$(tail -1 "$P7")" = "<!-- dấu -->" -a ! -f "$V/cham/lop-7/luot-2.can" -a -z "$(ls "$GHI" | grep gemini)"
 for i in 2 3; do duoc "lớp 6, 7 lượt $i" cham 6; ghi 6 "$i"; ghi 7 "$i"; done
-dung "sổ chạy ghi lớp 0 đóng trước khi làm" test "$(grep -n 'lớp 0 · lượt 3' "$V/so-chay.txt" | tail -1 | cut -d: -f1)" -lt "$(grep -n 'làm · bắt đầu' "$V/so-chay.txt" | cut -d: -f1)"
+dung "sổ chạy xếp lượt cuối của lớp 0 trước bước làm" test "$(grep -n 'lớp 0 · lượt 3' "$V/so-chay.txt" | tail -1 | cut -d: -f1)" -lt "$(grep -n 'làm · bắt đầu' "$V/so-chay.txt" | cut -d: -f1)"
 dong 6 ban-cuoi; tu_choi "trình khi lớp 7 chưa đóng" "lớp 7 chưa đóng" "$R" kiem "$V"
 dong 7 ban-cuoi; duoc "ca đủ điều kiện được trình" "$R" kiem "$V"
 P="$V/cham/lop-5/luot-3-ban-gop-5-boi-codex.md"; cp "$P" "$T/phieu"

@@ -4,6 +4,8 @@
 
 Sửa sau khi duyệt thì chấm lại lớp bị ảnh hưởng theo luật C2 của quy trình trước khi dùng.
 
+**Dùng vào việc:** <quyết định hoặc việc vận hành nào, từ ngày nào; chưa dùng thì ghi chưa>
+
 ## Lời Minh
 > <chép nguyên văn>
 

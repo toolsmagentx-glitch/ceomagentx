@@ -149,3 +149,15 @@ Thứ tự chấm bù: lớp 0 và lớp 2 chạy xen kẽ, lớp 1 chạy khi l
 | Ca thay Gemini chưa thử ở lớp 6 chạy kèm lớp 7 | Nên sửa | Đã sửa | Thêm ca thử | 1 |
 
 - Lớp 0 · mở lượt 7 · thêm căn cứ mới: sổ chạy do lệnh tự ghi, thay cho việc chỉ dựa vào phiếu
+
+## Lớp 0 · Đề · lượt 7
+
+**Bản được chấm:** de-bai · mã ff4aacbf · **Phiếu:** `luot-7-de-bai-boi-codex.md`
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Có thể chạy `lam` đúng lúc rồi đem bản soạn trước ra chấm | Chặn | Sửa phần ghi nguồn, không làm phần chống tráo | Ghi nguồn bản gộp là đúng, vì quên ghi là lỗi dễ gặp. Còn tình huống nêu trong phiếu chỉ xảy ra khi bếp trưởng cố ý tráo bản; không hồ sơ tự khai nào chặn được việc đó. Quy trình ghi rõ giả định này và định nghĩa Chặn theo tình huống dùng bình thường | 1, 2 |
+| Chưa có bằng chứng Minh dùng tài liệu thật | Nên sửa | Đã sửa | `mau/ket-qua.md` có dòng "Dùng vào việc" | 1 |
+| Tên ca thử nói quá điều nó kiểm | Gợi ý | Đã sửa | — | — |
+
+- Lớp 0 · mở lượt 8 · đổi căn cứ: ghi giả định hồ sơ chống nhầm, không chống cố ý làm giả
