@@ -497,3 +497,20 @@ Claude: "Dùng được". ChatGPT: 1 Chặn.
 ChatGPT còn Chặn 5 lượt liền (11 tới 15), nên theo luật C5 phải thu hẹp. Lỗi của năm lượt này: tên bản khi miễn lớp 3, bằng chứng bị rút, thứ tự lập bản cuối, phiếu Giữ sau khi mở lại, sửa sau khi Minh duyệt. Tất cả đã sửa. Phần tách là việc liệt kê cho hết các tình huống hồ sơ hỏng (`viec-sau.md` mục 4); thay vào đó quy trình có luật C8: chưa có luật thì chọn cách chặt hơn.
 
 - Lớp 2 · thu hẹp · lượt 16 · tách việc liệt kê hết tình huống hồ sơ hỏng sau khi đóng, ghi ở viec-sau.md mục 4; luật C8 làm mặc định
+
+## Lớp 2 · Logic · lượt 16
+
+**Phiếu:** `luot-16-ban-gop-2-boi-claude.md`, `luot-16-ban-gop-2-boi-codex.md` (quy trình 5.13) · **Sau khi sửa:** quy trình 5.14
+
+Claude: "Dùng được". ChatGPT: 2 Chặn.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| ChatGPT: mẫu kết quả miễn duyệt lại rộng hơn luật C6. Claude: ngoại lệ dựa trên lời khai | Chặn | Đã sửa bằng cách bỏ ngoại lệ | Đúng. Mọi bản đổi sau khi Minh duyệt đều trình lại | 1 |
+| Luật C8 là phần mới, chưa đủ ba lượt (ChatGPT: Chặn, Claude: Nên sửa) | Chặn | Đã sửa | Cả hai đúng. Ghi mốc lượt 16, lớp đóng sớm nhất sau lượt 18 | — |
+| ChatGPT: đổi quyền của vai mà lớp 1 được Giữ | Nên sửa | Đã sửa | Đúng | — |
+| ChatGPT: lần thu hẹp cho lượt 16 chưa chỉ ra cam kết nào thực sự giảm | Nên sửa | Nhận, sửa từ lượt 17 | Đúng. Lượt 16 chỉ nói bỏ việc liệt kê cho hết, vốn chưa từng là cam kết. Lần này phạm vi giảm thật: quy trình không còn nhánh "sửa sau duyệt mà không cần duyệt lại", và C8 ghi rõ là không cố liệt kê cho hết | — |
+| Claude: phần đầu và C8 chưa nói giới hạn này; dòng 7 bảng C2 thiếu căn cứ | Nên sửa, Gợi ý | Đã sửa | — | — |
+
+- Lớp 2 · tính lượt từ 16 · luật C8
+- Lớp 2 · thu hẹp · lượt 17 · bỏ hẳn nhánh sửa sau khi Minh duyệt mà không cần duyệt lại

@@ -1,12 +1,12 @@
 # Quy trình ra đề và chấm chéo · MagentX
 
-**Phiên bản 5.13 · Cập nhật gần nhất: 18/12/2026 · Trạng thái: bản thử, theo phần H**
+**Phiên bản 5.14 · Cập nhật gần nhất: 18/12/2026 · Trạng thái: bản thử, theo phần H**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
 Một việc đi qua **5 tầng** theo thứ tự, và bị soi bởi **8 lớp chấm**, mỗi lớp một câu hỏi, một căn cứ, một phiếu chấm riêng. **Mỗi lớp qua ít nhất 3 lượt chấm** trước khi đóng, và chỉ đóng trên đúng bản vừa được chấm. Bếp trưởng (Claude) ra đề và sửa, phụ bếp của nhiều hãng làm và chấm, Minh chỉ duyệt bản cuối. *Vì nhiều phiên bản của cùng một model kiểm nhau vẫn chung một lối nghĩ, và một lần chấm soi mọi thứ cùng lúc thì soi thứ gì cũng nông.*
 
-**Đang là bản thử.** Minh quyết định cho chạy từng việc, trước hết là một tài liệu vận hành. Điều kiện hết bản thử ở phần H; giới hạn đã biết của lệnh chạy ở phần F, và của việc viết phần mềm ở phần B.
+**Đang là bản thử.** Minh quyết định cho chạy từng việc, trước hết là một tài liệu vận hành. Điều kiện hết bản thử ở phần H. Giới hạn đã biết: lệnh chạy (phần F), việc viết phần mềm (phần B), và tình huống chưa có luật (luật C8).
 
 Vai bếp trưởng có luật riêng: `quy-trinh/bep-truong.md`. Cách ra đề ở tầng 1: `quy-trinh/ra-de.md`.
 
@@ -94,19 +94,19 @@ Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức G
    |---|---|
    | 1 · Đề: mục tiêu, đầu ra, tiêu chí nghiệm thu | 1, và lớp nào có căn cứ bị đổi. Lớp 0 đóng lại trước |
    | 2 · Số liệu, kết luận, phạm vi, luồng, bước duyệt | 1, 2, 3, 4, 5 |
-   | 3 · Ai được làm gì, quyền của vai | 2, 3, 4, 5 |
+   | 3 · Ai được làm gì, quyền của vai | 1, 2, 3, 4, 5 |
    | 4 · Tên gọi, tên trạng thái, không đổi nghĩa | 4, 7 |
    | 5 · Bố cục, hoặc câu chữ làm đổi bố cục | 6, 7 |
    | 6 · Câu chữ không đổi nghĩa, không đổi bố cục | 7 |
-   | 7 · Căn cứ chấm: file trong `tieu-chuan/` hay `tri-thuc/`, dù bản giữ nguyên | Lớp dùng căn cứ đó; lệnh tự nhận ra |
+   | 7 · Căn cứ chấm đổi dù bản giữ nguyên: file trong `tieu-chuan/` hay `tri-thuc/` (lệnh tự nhận ra), dòng của lớp ở phần B, luật D, mẫu phiếu (người đối chiếu xét) | Lớp dùng căn cứ đó |
 
    Sửa rơi vào nhiều dòng thì gộp các lớp lại. Chấm lại mà còn Chặn thì sửa rồi chấm lại tiếp.
 3. **Chỉ mở lớp sau khi mọi lớp trước có kết quả cho đúng phiên bản đem chấm.** Lệnh kiểm các lớp trước ở hai chỗ: lúc mở lượt 1 của lớp sau, và ở bước `kiem`. Giữa các lượt của một lớp, lệnh chỉ kiểm lớp 0. *Vì bản còn sửa tiếp giữa các lượt, đối chiếu sau mỗi lượt là làm nhiều lần cùng một việc.* Lớp đóng khi đủ ba điều: ít nhất 3 lượt, lượt nào cũng đủ phiếu; lượt cuối không còn Chặn; dòng đóng trong `tong-hop.md` mang đúng mã của lượt cuối. Lệnh tự so mã và đếm lỗi Chặn, loại phiếu sai khung.
 4. **Chấm trái nhau thì theo căn cứ, không theo số đông.** Bếp trưởng ghi lý do chọn vào `tong-hop.md`.
 5. **Còn lỗi Chặn sau lượt 3** thì ghi vào `tong-hop.md` cách đổi (sửa bản, đổi người chấm, hay bổ sung căn cứ) rồi chạy lượt 4, 5. Đổi người hay đổi căn cứ mà bản không đổi thì ghi dòng `- Lớp <số> · mở lượt <số> · <đã đổi gì>` để lệnh cho chạy. **Còn Chặn 5 lượt liền thì phải thu hẹp phạm vi:** tách phần kẹt thành việc sau, ghi vào `viec-sau.md` của việc đó, rồi ghi dòng `- Lớp <số> · thu hẹp · lượt <số> · <phần đã tách>`. Phần tách ra mà đề có nêu thì sửa đề theo luật 7. Chỉ dòng thu hẹp hoặc một lượt sạch mới đếm lại từ đầu. Minh thấy `viec-sau.md` khi duyệt. Chỉ hỏi Minh khi đó là quyết định kinh doanh, dữ kiện chỉ Minh biết, hoặc bước khó đảo ngược.
-6. **Minh duyệt đúng bản mà mọi lớp còn giá trị trên đó.** Trước khi trình, chạy lệnh `kiem`: lệnh đối chiếu từng lớp với mã của `ban-cuoi.md` và in ra lớp được bỏ, lớp được giữ kết quả để Minh thấy. `ket-qua.md` ghi mã của bản được duyệt. **Sửa sau khi Minh duyệt thì thành bản khác, Minh chưa duyệt bản đó.** Chấm lại theo luật 2, chạy `kiem`, rồi trình Minh duyệt mã mới trước khi dùng. Chỉ sửa câu chữ không đổi nghĩa (dòng 6 của bảng) thì không cần duyệt lại, nhưng phải báo Minh đã sửa gì.
+6. **Minh duyệt đúng bản mà mọi lớp còn giá trị trên đó.** Trước khi trình, chạy lệnh `kiem`: lệnh đối chiếu từng lớp với mã của `ban-cuoi.md` và in ra lớp được bỏ, lớp được giữ kết quả để Minh thấy. `ket-qua.md` ghi mã của bản được duyệt. **Sửa sau khi Minh duyệt thì thành bản khác, Minh chưa duyệt bản đó.** Chấm lại theo luật 2, chạy `kiem`, rồi trình Minh duyệt mã mới trước khi dùng. Không có ngoại lệ, kể cả sửa câu chữ; khi trình lại chỉ nêu phần đã đổi để Minh xem nhanh.
 7. **Phần mới thêm giữa lớp thì tính lượt lại từ đầu cho phần đó**, dù do Minh nói thêm, do đề đổi hay do bếp trưởng thêm khi sửa lỗi. Phần mới là một luật, một mục hay một kết luận chưa từng có trong bản; sửa đúng chỗ phiếu nêu, kể cả bằng một luật mới để lấp khoảng trống phiếu chỉ ra, thì không tính, vì người nêu kiểm chỗ đó ở lượt sau. Bếp trưởng ghi `- Lớp <số> · tính lượt từ <số> · <phần mới>`, lệnh đòi đủ 3 lượt kể từ lượt đó. Minh nói thêm thì ghi lời mới vào `de-tho.md`, sửa đề, chạy thêm lượt lớp 0 và đóng lại, rồi theo luật 2. Lời mới là một đầu ra khác thì tách thành việc riêng.
-8. **Tình huống chưa có luật thì chọn cách chặt hơn.** Không rõ kết quả của một lớp còn dùng được không thì coi như hết: ghi dòng mở lại, chấm lại. Không rõ một sửa đổi có cần Minh duyệt lại không thì trình. *Vì chấm thừa một lượt rẻ hơn nhiều so với dùng nhầm một bản chưa ai kiểm.*
+8. **Tình huống chưa có luật thì chọn cách chặt hơn.** Không rõ kết quả của một lớp còn dùng được không thì coi như hết: ghi dòng mở lại, chấm lại. Danh sách tình huống hồ sơ hỏng ở luật 1 và 2 chưa đủ và không cố liệt kê cho hết; luật này là mặc định cho phần còn lại. *Vì chấm thừa một lượt rẻ hơn nhiều so với dùng nhầm một bản chưa ai kiểm.*
 
 ## D. Luật chấm
 
@@ -186,6 +186,7 @@ Bếp trưởng lập bảng bốn điều, ChatGPT đối chiếu từng bằng
 
 ## Nhật ký
 
+- 18/12/2026 · 5.14 · Theo lượt 16 lớp Logic: mọi bản sửa sau khi Minh duyệt đều trình lại, bỏ ngoại lệ câu chữ; đổi quyền của vai thì lớp 1 cũng chấm lại; dòng 7 của bảng C2 gồm cả dòng lớp, luật D và mẫu phiếu.
 - 18/12/2026 · 5.13 · Theo lượt 15 lớp Logic: bản sửa sau khi Minh duyệt phải trình duyệt lại; tiêu chuẩn chấm đổi thì lớp dùng tiêu chuẩn đó phải chấm lại dù bản giữ nguyên; luật 8 cho tình huống chưa có luật.
 - 18/12/2026 · 5.12 · Theo lượt 14 lớp Logic: mở lại một lớp thì phiếu Giữ và phiếu chấm lại dựa trên lần đóng cũ hết giá trị.
 - 18/12/2026 · 5.11 · Theo lượt 13 lớp Logic: lệnh `lap-cuoi` lập bản cuối trước khi chụp ảnh; dòng “mở lại” để ngưng dùng kết quả của một lớp khi căn cứ bị bác.
