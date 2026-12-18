@@ -127,7 +127,7 @@ cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 2      # lớp 2, lượt 
 cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 6      # lớp 6 và 7 cùng lượt, lượt 1 chấm ban-gop-5.md, lượt 2, 3 chấm ban-cuoi.md
 BAN=ban-cuoi cong-cu/chay-viec.sh cham viec/... 3            # chấm lại lớp 3 trên bản đã sửa (luật C2)
 BAN=ban-gop-2.cai-loi cong-cu/chay-viec.sh cham viec/... 3   # lượt chấm riêng trên bản có lỗi cài
-AI="claude" cong-cu/chay-viec.sh cham viec/... 6             # đổi phụ bếp chấm một lớp
+AI_LOP_6="claude" cong-cu/chay-viec.sh cham viec/... 6      # đổi phụ bếp riêng lớp 6, lớp 7 giữ mặc định
 ```
 
 Mỗi AI chạy trong một bản sao tạm chỉ gồm các file đã đưa lên Git, trừ thư mục `viec/`. Vì vậy AI không thấy bản của nhau, danh tính, lỗi cài, hay file bí mật nằm trong `.gitignore`. Lúc chấm, AI nhận đề, bản cần chấm, dòng của lớp đó trong phần B; lớp 0 nhận thêm `de-tho.md`, lớp 6 nhận thêm ảnh trong `anh/`.

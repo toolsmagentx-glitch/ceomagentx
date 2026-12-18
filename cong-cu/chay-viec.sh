@@ -6,6 +6,7 @@
 #   cong-cu/chay-viec.sh cham viec/<ngày>-<tên-việc> <1-7>  # chạy lại cho lượt 2, 3; lớp 6 chạy kèm lớp 7
 #
 #   AI="claude codex gemini" …   đổi danh sách phụ bếp làm hoặc chấm
+#   AI_LOP_6="claude" …          đổi phụ bếp riêng cho một lớp
 #   BAN=ban-cuoi …               chấm lại một lớp trên bản khác (luật C2), bỏ qua kiểm đóng lớp
 #
 # Mỗi AI chạy trong một bản sao tạm chỉ gồm file đã đưa lên Git, trừ viec/:
@@ -92,6 +93,9 @@ buoc_lam() {
 
 # Phụ bếp chấm mặc định cho từng lớp, theo phần B của quy trình.
 lop_ai_mac_dinh() {
+  # Đổi riêng một lớp: AI_LOP_6="claude" (ví dụ khi Gemini hết lượt).
+  local rieng=""; case "$1" in [0-7]) eval "rieng=\"\${AI_LOP_$1:-}\"" ;; esac
+  [ -n "$rieng" ] && { echo "$rieng"; return; }
   case "$1" in
     0) echo "codex" ;;          # Đề
     1) echo "claude codex" ;;   # Đúng đề: chấm chéo các bản làm
@@ -100,7 +104,7 @@ lop_ai_mac_dinh() {
     3) echo "codex" ;;          # Chuyên môn
     4) echo "claude" ;;         # Nhất quán
     5) echo "codex" ;;          # An toàn
-    6) echo "gemini" ;;         # Giao diện. Gemini hết lượt thì chạy AI="claude"
+    6) echo "gemini" ;;         # Giao diện. Gemini hết lượt thì chạy AI_LOP_6="claude"
     7) echo "codex" ;;          # Văn phong
   esac
 }

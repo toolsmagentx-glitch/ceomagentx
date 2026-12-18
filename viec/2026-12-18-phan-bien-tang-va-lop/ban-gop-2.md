@@ -131,7 +131,7 @@ cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 2      # lớp 2, lượt 
 cong-cu/chay-viec.sh cham viec/2026-12-18-pham-vi-erp 6      # lớp 6 và 7 cùng lượt, lượt 1 chấm ban-gop-5.md, lượt 2, 3 chấm ban-cuoi.md
 BAN=ban-cuoi cong-cu/chay-viec.sh cham viec/... 3            # chấm lại lớp 3 trên bản đã sửa (luật C2)
 BAN=ban-gop-2.cai-loi cong-cu/chay-viec.sh cham viec/... 3   # lượt chấm riêng trên bản có lỗi cài
-AI="claude" cong-cu/chay-viec.sh cham viec/... 6             # đổi phụ bếp chấm một lớp
+AI_LOP_6="claude" cong-cu/chay-viec.sh cham viec/... 6      # đổi phụ bếp riêng lớp 6, lớp 7 giữ mặc định
 ```
 
 Mỗi AI chạy trong một bản sao tạm chỉ gồm các file đã đưa lên Git, trừ thư mục `viec/`. Vì vậy AI không thấy bản của nhau, danh tính, lỗi cài, hay file bí mật nằm trong `.gitignore`. Lúc chấm, AI nhận đề, bản cần chấm, dòng của lớp đó trong phần B; lớp 0 nhận thêm `de-tho.md`, lớp 6 nhận thêm ảnh trong `anh/`.
@@ -516,6 +516,7 @@ Mỗi lỗi Minh thấy mà tám lớp không bắt được là một lỗ hổ
 #   cong-cu/chay-viec.sh cham viec/<ngày>-<tên-việc> <1-7>  # chạy lại cho lượt 2, 3; lớp 6 chạy kèm lớp 7
 #
 #   AI="claude codex gemini" …   đổi danh sách phụ bếp làm hoặc chấm
+#   AI_LOP_6="claude" …          đổi phụ bếp riêng cho một lớp
 #   BAN=ban-cuoi …               chấm lại một lớp trên bản khác (luật C2), bỏ qua kiểm đóng lớp
 #
 # Mỗi AI chạy trong một bản sao tạm chỉ gồm file đã đưa lên Git, trừ viec/:
@@ -602,6 +603,9 @@ buoc_lam() {
 
 # Phụ bếp chấm mặc định cho từng lớp, theo phần B của quy trình.
 lop_ai_mac_dinh() {
+  # Đổi riêng một lớp: AI_LOP_6="claude" (ví dụ khi Gemini hết lượt).
+  local rieng=""; case "$1" in [0-7]) eval "rieng=\"\${AI_LOP_$1:-}\"" ;; esac
+  [ -n "$rieng" ] && { echo "$rieng"; return; }
   case "$1" in
     0) echo "codex" ;;          # Đề
     1) echo "claude codex" ;;   # Đúng đề: chấm chéo các bản làm
@@ -610,7 +614,7 @@ lop_ai_mac_dinh() {
     3) echo "codex" ;;          # Chuyên môn
     4) echo "claude" ;;         # Nhất quán
     5) echo "codex" ;;          # An toàn
-    6) echo "gemini" ;;         # Giao diện. Gemini hết lượt thì chạy AI="claude"
+    6) echo "gemini" ;;         # Giao diện. Gemini hết lượt thì chạy AI_LOP_6="claude"
     7) echo "codex" ;;          # Văn phong
   esac
 }
@@ -700,9 +704,12 @@ chay_lop() {
 ban_dang_sua() {
   case "$1" in 0) echo "de-bai" ;; 6|7) echo "ban-cuoi" ;; *) echo "ban-gop-$1" ;; esac
 }
-# Bản mà lớp chấm ở lượt 1.
+# Bản mà lớp chấm ở lượt 1: bản gộp mới nhất của các lớp trước (bỏ qua lớp không áp dụng).
 ban_dau_vao() {
-  case "$1" in 0) echo "de-bai" ;; 7) echo "ban-gop-5" ;; *) echo "ban-gop-$(( $1 - 1 ))" ;; esac
+  [ "$1" = 0 ] && { echo "de-bai"; return; }
+  local k=$(( $1 - 1 )); [ "$1" = 7 ] && k=5
+  while [ "$k" -ge 1 ]; do [ -f "$VIEC/ban-gop-$k.md" ] && { echo "ban-gop-$k"; return; }; k=$((k-1)); done
+  echo "ban-gop-$(( $1 - 1 ))"
 }
 
 mot_lop() {
