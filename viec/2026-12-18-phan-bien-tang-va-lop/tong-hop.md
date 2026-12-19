@@ -639,3 +639,13 @@ Gom sửa các góp ý còn lại của lần chấm lại thứ hai (lớp 1, 2
 | C1, C3, C5 và mẫu chưa nói rõ lúc nào ghi lại dòng đóng sau khi mở lại | Chặn | Đã sửa | Đúng. Cả ba chỗ và mẫu dùng cùng một câu | 2 |
 | "Lỗi hiển thị nặng" hẹp hơn chuẩn UI/UX | Chặn | Đã sửa | Đúng. Gồm cả trình bày khiến người đọc hiểu sai | 1, 5 |
 | Mẫu: chấm bù và gộp từ; dòng lượt xác nhận | Nên sửa | Đã sửa | — | — |
+
+## Lớp 4 · Nhất quán · lượt 3
+
+**Bản được chấm:** ban-gop-4 (quy trình 5.20) · **Phiếu:** `luot-3-ban-gop-4-boi-codex.md` · **Sau khi sửa:** quy trình 5.21
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Chấm lại hết Chặn mà chưa hãng nào chấm "Dùng được" thì đóng lại ra sao | Chặn | Đã sửa | Đúng là chưa ghi. Chọn theo điều lệnh đang làm: chấm lại đạt khi hết Chặn | 2 |
+| Hãng đã xác nhận rồi mà vắng lượt cuối vẫn bị coi là thiếu | Nên sửa | Đã sửa cả lệnh | Đúng. Xét phiếu gần nhất của từng hãng, có ca thử | 2 |
+| Phần F chưa ghi việc gửi phiếu gốc cho hãng trở lại; lớp 0 còn Chặn là đề xuất chưa phải lời Minh; tên hệ cũ ở tri thức vận hành | Nên sửa | Đã sửa | — | — |

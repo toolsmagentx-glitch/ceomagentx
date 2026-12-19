@@ -252,13 +252,15 @@ dat_chan() {
 }
 # Trần đếm từ lượt 1 của lớp, phần mới cũng nằm trong trần này.
 toi_han_luot() { [ "$2" -ge "$TOI_DA" ] && echo 1 || echo 0; }
-# Hãng đã nêu Chặn ở lượt nào thì phải có phiếu ở lượt cuối để xác nhận (luật C3).
+# Hãng nào từng nêu Chặn thì phiếu gần nhất của hãng đó phải hết Chặn (luật C3).
 du_hang_xac_nhan() { # <lớp> <lượt cuối>
-  local i ten k d="$VIEC/cham/lop-$1" c ai; for ((i=1; i<$2; i++)); do
-    while read -r ten k _; do c="$(chan_trong "$d/$ten" 2>/dev/null || echo 0)"; ai="${ten##*-boi-}"
-      [ "$c" = 0 ] || grep -q -- "-boi-$ai " "$(can_cua "$1" "$2")" || return 1
+  local i ten k c ai con=" " d="$VIEC/cham/lop-$1"
+  for ((i=1; i<=$2; i++)); do
+    while read -r ten k _; do c="$(chan_trong "$d/$ten" 2>/dev/null || echo 0)"; ai="${ten##*-boi-}"; ai="${ai%.md}"
+      con="${con/ $ai / }"; [ "$c" = 0 ] || con="$con$ai "
     done < "$(can_cua "$1" "$i")"
   done
+  [ "$con" = " " ]
 }
 # Chấm lại tới lần thứ hai mà còn Chặn cũng là tới hạn.
 toi_han_lai() { [ "$(ls "$VIEC/cham/lop-$1"/cham-lai-*.can 2>/dev/null | wc -l | tr -d ' ')" -ge 2 ] && echo 1 || echo 0; }

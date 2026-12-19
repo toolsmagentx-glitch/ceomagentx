@@ -238,7 +238,7 @@ tu_choi "bản đổi sau lượt 5" "lớp 1 chưa đóng" cham 2; duoc "bản 
 moi_viec v; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"
 duoc "Codex nêu Chặn ở lượt 1" env AI=codex CHAN=1 "$R" cham "$V" 1; ghi 1 1; echo y > "$V/ban-gop-1.md"
 for i in 2 3; do duoc "Gemini thay, lượt $i" env AI=gemini "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1
-tu_choi "hãng nêu Chặn chưa xác nhận" "lớp 1 chưa đóng" cham 2; echo z > "$V/ban-gop-1.md"; rm -f "$GHI"/*; duoc "Codex trở lại" env AI="codex gemini" "$R" cham "$V" 1; dung "Codex nhận lại phiếu mình đã nêu Chặn" grep -q "phieu-luot-truoc file=\"luot-1-" "$GHI"/codex-*; ghi 1 4; dong 1 ban-gop-1; duoc "hãng nêu lỗi đã xác nhận" cham 2
+tu_choi "hãng nêu Chặn chưa xác nhận" "lớp 1 chưa đóng" cham 2; echo z > "$V/ban-gop-1.md"; rm -f "$GHI"/*; duoc "Codex trở lại" env AI="codex gemini" "$R" cham "$V" 1; dung "Codex nhận lại phiếu mình đã nêu Chặn" grep -q "phieu-luot-truoc file=\"luot-1-" "$GHI"/codex-*; ghi 1 4; echo zz > "$V/ban-gop-1.md"; duoc "Codex vắng lượt cuối" env AI=gemini "$R" cham "$V" 1; ghi 1 5; dong 1 ban-gop-1; duoc "hãng nêu lỗi đã xác nhận ở lượt trước thì vẫn tính" cham 2
 moi_viec r; for i in 1 2 3 4 5; do echo "$i" >> "$V/de-bai.md"; duoc "lớp 0 còn Chặn, lượt $i" env CHAN=1 "$R" cham "$V" 0; ghi 0 "$i"; done; dong 0 de-bai; echo "- Lớp 0 · còn mở · lượt 5 · thiếu dữ kiện" >> "$V/tong-hop.md"
 tu_choi "đề còn Chặn thì chưa được giao làm" "Hỏi Minh trước" "$R" lam "$V"; echo "- Lớp 0 · Minh cho giao làm · được" >> "$V/tong-hop.md"; duoc "Minh cho thì giao làm" "$R" lam "$V"
 moi_viec u; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"
