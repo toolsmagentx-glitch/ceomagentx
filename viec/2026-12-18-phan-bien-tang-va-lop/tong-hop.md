@@ -761,3 +761,20 @@ Claude đề nghị chỉ tính "Dùng được" của hãng khác Claude: khôn
 - Lớp 5 · đóng · ban-gop-5 · mã 940fa617-ad88a055
 
 Bản 5.29 là bản mới, nên lớp 1, 2, 4, 5 chấm lại trên bản này trước khi lập bản cuối.
+
+## Chấm lại lớp 1, 2, 4, 5 trên bản 5.29 · mã 6434ba4e-d3c64d9f
+
+Claude chấm lớp 2: "Dùng được". ChatGPT: lớp 1 còn 1 Chặn, lớp 2 còn 2, lớp 4 còn 1, lớp 5 còn 1. Sửa ở bản 5.30 rồi chấm lại.
+
+| Lỗi (phiếu) | Mức | Xử lý | Lý do |
+|---|---|---|---|
+| Lớp 5: CLI đọc được tài liệu chưa cho phép gửi cho hãng đó | Chặn | Đã sửa | Đúng. Chưa khoá được quyền đọc thì chỉ chạy với nội dung công khai, hoặc trên máy mà mọi tài liệu đều được phép gửi cho mọi hãng |
+| Lớp 4: kiểm máy vượt phạm vi `AGENTS.md` mục 5 | Chặn | Đã sửa | Đúng. Minh hoặc người quản lý máy xác nhận |
+| Lớp 2: đề đổi sau bước làm thì đi tiếp ra sao | Chặn | Đã sửa | Đúng. Hai nhánh rõ ràng |
+| Lớp 2: Chặn nêu ở lần chấm lại chưa đòi hãng đó xác nhận | Chặn | Đã sửa | Đúng |
+| Lớp 1: lượt xác nhận của lớp 2 chạy trước lần sửa cuối | Chặn | Ghi còn mở, trình Minh | Không chạy lại được: đề cho đúng một lượt. Bằng chứng cho bản cuối là phiếu chấm lại trên đúng mã cuối |
+| Claude: đề thô tới tay Claude trước cổng dữ liệu | Nên sửa | Đã sửa | Đúng. Minh che trước khi đưa |
+| Lượt lỗi cài và số hãng; lớp 6, 7 có chờ nhau không; lớp 1 cần tới lượt 4; "chấm mù" | Nên sửa | Đã sửa | — |
+| Sổ gửi theo từng file | Nên sửa | Không sửa | Mã bản, mã đề (gồm nguồn) và commit lúc gửi đã đủ để lần lại nội dung đã gửi |
+
+Bếp trưởng tự xem bản hiển thị ở hai khổ và sửa trước khi mở lớp 6: sơ đồ năm tầng chữ quá nhỏ, sơ đồ lượt và ghi chú trong khối lệnh bị cắt ở mép phải, luật C1 là một khối chữ dài.

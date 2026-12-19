@@ -37,13 +37,13 @@ Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, d�
 | `tieu-chuan/nhat-quan.md` | Tiêu chuẩn nhất quán: tên gọi, quyết định đã chốt, căn cứ chấm lớp Nhất quán |
 | `tieu-chuan/an-toan.md` | Tiêu chuẩn an toàn: dữ liệu, quyền, bước khó đảo ngược, căn cứ chấm lớp An toàn |
 | `tieu-chuan/ngon-ngu.md` | Tiêu chuẩn ngôn ngữ: câu chữ, văn phong, chữ trên giao diện, đề bài cho AI |
-| `quy-trinh/ra-de-va-cham-cheo.md` | Quy trình bếp trưởng ra đề, phụ bếp làm, 5 tầng, 8 lớp chấm mù, mỗi lớp ít nhất 3 lượt, Minh duyệt cuối |
+| `quy-trinh/ra-de-va-cham-cheo.md` | Quy trình bếp trưởng ra đề, phụ bếp làm, 5 tầng, 8 lớp chấm, mỗi lớp 3 đến 5 lượt, Minh duyệt cuối |
 | `quy-trinh/ra-de.md` | Luật ra đề: tám bước từ lời thô tới mục tiêu thật, nâng đề, hoạch định, tiêu chí đạt |
 | `quy-trinh/bep-truong.md` | Luật bếp trưởng: tự phản biện, chọn phụ bếp, sửa sau mỗi lớp, khi nào hỏi Minh |
 | `quy-trinh/bang-diem-ai.md` | Kết quả từng AI qua mỗi việc, căn cứ để đổi phân vai |
 | `tri-thuc/van-hanh.md` | Tri thức nghề vận hành: bản đồ Hệ điều hành, chuẩn chấm lớp Chuyên môn cho ERP |
 | `mau/` | Mẫu kế hoạch, đề bài, hồ sơ bàn giao phần mềm, phiếu chấm, tổng hợp sau mỗi lượt, kết quả duyệt. `mau/de-mau/` chứa đề mẫu theo loại việc, tạo khi có đề mẫu đầu tiên |
-| `cong-cu/chay-viec.sh` | Lệnh chạy bước làm, từng lớp, từng lượt chấm mù, và kiểm bản cuối trước khi trình |
+| `cong-cu/chay-viec.sh` | Lệnh chạy bước làm, từng lớp, từng lượt chấm, và kiểm bản cuối trước khi trình |
 | `cong-cu/thu-chay-viec.sh` | Thử lệnh trên bằng AI giả, chạy lại mỗi khi sửa lệnh |
 | `cong-cu/gop-file.sh` | Gộp nhiều file thành một bản để chấm, khi đầu ra là chính các file trong repo |
 | `viec/` | Mỗi việc một thư mục: đề, các bản làm, phiếu chấm, bản cuối, kết quả |

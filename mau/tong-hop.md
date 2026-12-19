@@ -52,4 +52,4 @@ Khi còn thiếu điều kiện đóng (luật C3, C5): lỗi Chặn thì ghi kh
 - Lớp <số> · còn mở · lượt <số> · <phần mới nào mới qua mấy lượt, hoặc hãng nào chưa xác nhận lỗi nào>
 - Lớp <số> · còn mở · chấm lại <mã bản>-<mã đề> · <lỗi Chặn, hoặc hãng nào chưa xác nhận lỗi nào, hoặc chưa có lại hãng nào chấm Dùng được, hoặc phần mới nào mới qua mấy lượt; hậu quả; cách làm tạm>
 
-Phiếu sau cho thấy đã hết thì đổi `còn mở` thành `đã hết` ngay ở dòng đó, không xoá dòng.
+Chính hãng nêu lỗi xác nhận đã hết thì đổi `còn mở` thành `đã hết` ngay ở dòng đó, không xoá dòng. Hãng khác thấy đã hết thì giữ `còn mở` và thêm “chờ <hãng> xác nhận”.

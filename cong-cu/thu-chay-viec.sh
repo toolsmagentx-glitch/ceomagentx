@@ -13,8 +13,8 @@ R=cong-cu/chay-viec.sh
 cat > "$T/bin/gia" <<'G'
 #!/usr/bin/env bash
 ten="$(basename "$0")"; ra=/dev/stdout; de=""; cp=0
-while [ $# -gt 0 ]; do case "$1" in -p) cp=1 ;; -o) ra="$2"; shift ;; *) de="$1" ;; esac; shift; done
-printf '%s' "$de" > "$GHI/$ten-$$.de"
+while [ $# -gt 0 ]; do case "$1" in -p) cp=1 ;; -o) ra="$2"; shift ;; -i) ANH="${ANH:-}x"; shift ;; --) ;; *) de="$1" ;; esac; shift; done
+printf '%s' "$de" > "$GHI/$ten-$$.de"; printf '%s' "${ANH:-}" > "$GHI/../anh-$ten"
 [ "$ten" = codex ] || [ "$cp" = 1 ] || exit 1   # claude và gemini phải được gọi bằng -p
 case " ${HONG:-} " in *" $ten "*) exit 1 ;; esac
 if [ -n "${DOI:-}" ]; then echo "đổi giữa chừng" >> "$DOI"; fi
@@ -155,6 +155,7 @@ duoc "lớp 6 thay Gemini" env AI_LOP_6="claude codex" "$R" cham "$V" 6; ghi 6 1
 dung "thay ở lớp 6: phiếu mới đúng lượt 1, lớp 7 giữ phiếu cũ, không gọi Gemini" test -f "$V/cham/lop-6/luot-1-ban-cuoi-boi-claude.md" -a "$(tail -1 "$P7")" = "<!-- dấu -->" -a ! -f "$V/cham/lop-7/luot-2.can" -a -z "$(ls "$GHI" | grep gemini)"
 duoc "lớp 6, 7 lượt 2" cham 6; ghi 6 2; ghi 7 2; duoc "lớp 6, 7 lượt 3" cham 6; ghi 6 3; ghi 7 3
 chup_anh ban-cuoi; duoc "chỉ đổi ảnh: chỉ lớp 6 chạy thêm" cham 6; ghi 6 4
+dung "Codex nhận đủ hai ảnh đính kèm" test "$(cat "$T/anh-codex")" = xx
 dung "lớp 7 đã xong thì không chạy thêm" test ! -f "$V/cham/lop-7/luot-4.can"
 dung "sổ chạy xếp lượt cuối của lớp 0 trước bước làm" test "$(grep -n 'lớp 0 · lượt 3' "$V/so-chay.txt" | tail -1 | cut -d: -f1)" -lt "$(grep -n 'làm · bắt đầu' "$V/so-chay.txt" | cut -d: -f1)"
 echo "- Lớp 6 · đóng · ban-cuoi · mã $(awk 'NR==1{print $2}' "$V/cham/lop-6/luot-4.can")" >> "$V/tong-hop.md"; tu_choi "trình khi lớp 7 chưa đóng" "lớp 7 chưa đóng" "$R" kiem "$V"

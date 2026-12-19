@@ -140,7 +140,10 @@ goi_ai() {
     cd "$noi"
     case "$ai" in
       claude) claude -p "$noi_dung" < /dev/null > "$ra" 2> "$log" ;;
-      codex)  codex exec --skip-git-repo-check --ephemeral --sandbox read-only -o "$ra" "$noi_dung" < /dev/null > "$log" 2>&1 ;;
+      codex)
+        # Codex nhận ảnh đính kèm thẳng vào đề, không phải tự tìm mở file.
+        local kem=() x; for x in anh/*.png anh/*.jpg; do [ -f "$x" ] && kem+=(-i "$x"); done
+        codex exec --skip-git-repo-check --ephemeral --sandbox read-only -o "$ra" ${kem[@]+"${kem[@]}"} -- "$noi_dung" < /dev/null > "$log" 2>&1 ;;
       gemini) gemini -p "$noi_dung" < /dev/null > "$ra" 2> "$log" ;;
       *) echo "Chưa biết cách gọi $ai" > "$log"; exit 1 ;;
     esac
