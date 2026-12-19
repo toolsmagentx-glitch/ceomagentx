@@ -18,4 +18,6 @@
 
 > việc ra đề đúng nó có rất nhiều yếu tố bao gồm từ đề đến hoạch định tốt đến tự nâng cấp đề thật sự phù hợp khi hiểu mục tiêu những gì bản thô từ brief nhận, n thứ khác, nâng cấp 1 lần nữa không
 
-> Minh chọn trên thẻ ngày 19/12/2026, câu hỏi “Đổi điều kiện đóng lớp để lớp Logic dừng được không?”: “Đổi luật, tối đa 5 lượt”
+> Minh chọn trên thẻ ngày 19/12/2026. Câu hỏi: “Đổi điều kiện đóng lớp để lớp Logic dừng được không?” Minh chọn: “Đổi luật, tối đa 5 lượt”. Phần giải thích trên thẻ: “Mỗi lớp có điểm dừng, chạy tiếp 4 lớp. Có thể lọt vài ca hiếm”; “Lỗi còn lại được ghi rõ, anh thấy hết khi duyệt”; “Ca hiếm Mun nêu sau lượt 5 sẽ chờ việc thật lộ ra”
+
+Đề xuất của bếp trưởng mà thẻ này trả lời, gửi Minh ngày 18/12/2026: “Đủ 3 lượt, ít nhất một hãng chấm ‘Dùng được’, mọi lỗi Chặn đã nêu đều được sửa và hãng nêu lỗi xác nhận đã đóng. Tối đa 5 lượt, sau đó lỗi nào còn thì ghi rõ để anh thấy lúc duyệt.”

@@ -543,3 +543,14 @@ Claude: "Dùng được", ghi lớp đóng được. ChatGPT: 2 Chặn, cùng g�
 | Lớp 0 khi Minh thêm yêu cầu lớn; dòng thu hẹp lượt 16 còn dạng lệnh đọc | Nên sửa | Đã sửa ý sau | — | — |
 
 Bếp trưởng dừng ở đây. Từ lượt 12 tới 18, mỗi lượt ChatGPT nêu 1 hoặc 2 Chặn, lần nào cũng là ca mới hoặc sinh ra từ lần sửa trước; Claude không còn Chặn từ lượt 4. Chạy tiếp tới khi sạch hay đổi điều kiện đóng lớp là quyết định về chi phí và độ chặt, nên hỏi Minh (luật bếp trưởng phần D).
+
+## Lớp 0 · Đề · lượt 11
+
+**Phiếu:** `luot-11-de-bai-boi-codex.md` · đề sửa theo luật đóng lớp Minh chốt ngày 19/12/2026
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Chưa rõ Minh chốt cho lớp Logic hay mọi lớp; lớp 0 còn Chặn mà vẫn giao làm | Chặn | Đã sửa | Chép đủ chữ trên thẻ, trong đó có "Mỗi lớp có điểm dừng", nên áp cho mọi lớp. Ý thứ hai đúng: lớp 0 còn Chặn thì hỏi Minh trước khi giao làm, lệnh từ chối, có ca thử; ghi rõ đây là đề xuất, Minh chưa chốt | 1, 2 |
+| Chưa có cách chuyển tiếp cho hồ sơ đã quá 5 lượt | Chặn | Đã sửa | Đúng. Mỗi lớp 0, 1, 2 còn đúng một lượt xác nhận | 1, 2 |
+| Phần Minh đọc thiếu giới hạn | Nên sửa | Đã sửa | Đoạn đầu quy trình liệt kê bốn giới hạn | 1 |
+| Bài thử chưa gọi thẳng `kiem` khi chạm 5 lượt | Nên sửa | Đã sửa | Thêm cặp ca | 1 |

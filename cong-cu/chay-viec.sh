@@ -157,6 +157,9 @@ buoc_lam() {
   local k0 kd; k0="$(khoa 0)"; kd="$(chup_de)"
   con_gia_tri 0 "$k0" \
     || loi "lớp 0 chưa đóng trên đúng đề và lời gốc hiện tại. Phản biện và sửa đề trước khi giao làm."
+  if ! het_chan "$(can_cua 0 "$(luot_cuoi 0)")" && ! grep -q '^- Lớp 0 · Minh cho giao làm · .' "$TH"; then
+    loi "đề còn lỗi Chặn chưa đóng. Hỏi Minh trước khi giao làm, rồi ghi dòng \"- Lớp 0 · Minh cho giao làm · <lời Minh>\"."
+  fi
   grep -q 'Loại việc:\*\* *phần mềm chạy được' "$LUU/${k0%%-*}.md" \
     && loi "lệnh này mới thu được văn bản, chưa thu được bản chạy. Làm bước bàn giao bản chạy trước (quy trình phần B)."
   { [ -f "$VIEC/danh-tinh.txt" ] || [ -d "$VIEC/cham/lop-1" ] || ls "$VIEC"/ban-gop-*.md >/dev/null 2>&1; } && loi "việc này đã làm rồi (có danh-tinh.txt, bản gộp hoặc phiếu lớp 1). Cần làm lại thì chuyển ban-lam/, danh-tinh.txt, lam-theo-de.txt, mọi ban-gop-*.md và cham/lop-1 trở đi vào một thư mục lưu, để bản gộp được lập lại từ bản làm mới."
