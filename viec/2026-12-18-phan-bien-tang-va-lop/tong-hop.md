@@ -2,6 +2,7 @@
 
 Việc này chấm chính quy trình. Theo quy trình 5.0, lớp 0 và 1 từng được ghi không áp dụng. Lượt 2 lớp Logic chỉ ra lý do đó không đứng vững (đề do bếp trưởng viết, và chưa ai đối chiếu tiêu chí nghiệm thu), nên quy trình 5.1 chỉ cho bỏ lớp 3, và lớp 0, 1 của việc này được chấm bù đủ lượt. Bản làm duy nhất, quy trình 4.0, lưu ở `ban-lam/ban-a.md` (trước đây tên là ban-gop-1).
 
+- Phạm vi gửi · hãng: claude codex · file trong repo công khai này và hồ sơ của việc này, không có dữ liệu nội bộ · Minh 18/12/2026: “cho Mun chatgpt nó check thử cái điều này”; Claude là bếp trưởng
 - Lớp 3 · không áp dụng · chưa có file tri thức nghề cho thiết kế quy trình; chuẩn nghề vận hành không áp cho tài liệu này
 
 Bản chấm tạo bằng: `cong-cu/gop-file.sh viec/2026-12-18-phan-bien-tang-va-lop/ban-gop-<số>.md quy-trinh/ra-de-va-cham-cheo.md quy-trinh/ra-de.md quy-trinh/bep-truong.md quy-trinh/bang-diem-ai.md tieu-chuan/logic.md tieu-chuan/nhat-quan.md tieu-chuan/an-toan.md tri-thuc/van-hanh.md mau/ke-hoach.md mau/de-bai.md mau/ban-giao.md mau/phieu-cham.md mau/tong-hop.md mau/ket-qua.md AGENTS.md`
@@ -699,3 +700,16 @@ Claude chấm lớp 2: "Dùng được". ChatGPT: mỗi lớp 1 Chặn. Ghi còn
 - Lớp 1 · còn mở · chấm lại 03d17fd6-6ab291ca · lượt xác nhận chuyển tiếp của lớp 2 (lượt 19) chạy trước lần sửa cuối, nên không phải bằng chứng cho bản trình; bằng chứng cho bản trình là phiếu chấm lại trên đúng mã cuối
 - Lớp 2 · còn mở · chấm lại 03d17fd6-6ab291ca · lớp còn lượt mà chấm lại bằng BAN thì chưa nói phải xét lại xác nhận của hãng nêu lỗi; sẽ sửa câu chữ ở C2
 - Lớp 4 · còn mở · chấm lại 03d17fd6-6ab291ca · luật C3 và sơ đồ chưa nhắc điều kiện phần mới phải đủ 3 lượt; lệnh đã ép; sẽ sửa câu chữ ở C3
+
+## Lớp 5 · An toàn · lượt 1
+
+**Bản được chấm:** ban-gop-4 · mã 03d17fd6-6ab291ca · **Phiếu:** `luot-1-ban-gop-4-boi-codex.md` · **Bản sau khi sửa:** ban-gop-5 (quy trình 5.25)
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Minh cho chạy thử chưa nêu tài liệu nào được gửi, hãng nào được nhận | Chặn | Đã sửa, lệnh ép | Đúng, và là lỗi an toàn quan trọng nhất tìm được. Có dòng Phạm vi gửi mới gọi AI, hãng ngoài dòng bị từ chối, có ca thử | 1, 2, 4 |
+| AI nhận cả tài liệu không cần dùng; quyền đọc ngoài bản sao | Nên sửa | Sửa phần đầu, phần sau thành việc sau | Bản sao chỉ gồm luật, tiêu chuẩn, mẫu, lệnh và nguồn ở mục 8, có ca thử. Giới hạn quyền đọc cần cài đặt máy: `viec-sau.md` mục 6 | — |
+| Mẫu bàn giao dặn để mật khẩu trong file tạo dữ liệu | Nên sửa | Đã sửa | Đúng | — |
+
+Gom sửa phần còn lại của lần chấm lại lớp 1, 2, 4 trên bản 5.24: xét lại căn cứ ở mọi lần chấm lại; điều kiện phần mới nằm trong luật C3; lớp 6 luôn chụp lại; dòng 2 bảng C2 thêm lớp 7; phần G, H; luật bếp trưởng phần D; phép tính chi phí; mẫu.
+Claude đề nghị chỉ tính "Dùng được" của hãng khác Claude: không sửa, vì Minh đã chốt "ít nhất một hãng"; C3 ghi lý do.

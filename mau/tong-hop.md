@@ -2,8 +2,9 @@
 
 Bếp trưởng ghi sau mỗi lượt chấm. Lệnh chạy đọc các dòng bắt đầu bằng "- Lớp", nên giữ đúng dạng.
 
-Dòng ghi một lần ở đầu việc, khi có:
+Dòng ghi một lần ở đầu việc. Dòng Phạm vi gửi bắt buộc, hai dòng sau khi có:
 
+- Phạm vi gửi · hãng: <claude codex gemini> · <nhóm tài liệu được gửi> · <lời Minh>
 - Lớp 3 · không áp dụng · <việc không thuộc nghề nào có file tri thức>
 - Lớp 1 · chấm bù · <nguồn của ban-gop-1.md, khi bản có sẵn từ trước bước lam>
 
@@ -21,7 +22,7 @@ Dòng ghi một lần ở đầu việc, khi có:
 
 Lập `ban-gop-1.md` thì ghi nguồn, kể cả khi chỉ chép một bản làm; mỗi bản được lấy ý một dòng:
 
-- Lớp 1 · gộp từ · <ban-a> · mã <mã bản làm trong so-chay.txt> · <lấy phần nào>
+- Lớp 1 · gộp từ · <ban-a> · mã <mã bản làm trong so-chay.txt, đúng lần làm hiện tại> · <lấy phần nào>
 - Lớp 1 · bếp trưởng thêm khi gộp · <phần nào, vì sao>
 - Lớp 1 · bản gộp đầu tiên · mã <8 ký tự đầu của sha256 ban-gop-1.md lúc vừa lập>
 
@@ -48,6 +49,6 @@ Khi còn thiếu điều kiện đóng (luật C3, C5): lỗi Chặn thì ghi kh
 - Lớp <số> · còn mở · lượt <số> · <lỗi Chặn; hậu quả khi gặp; cách làm tạm>
 - Lớp <số> · còn mở · lượt <số> · <chưa hãng nào chấm Dùng được: kết luận từng hãng, lỗi Nên sửa chính>
 - Lớp <số> · còn mở · lượt <số> · <phần mới nào mới qua mấy lượt, hoặc hãng nào chưa xác nhận lỗi nào>
-- Lớp <số> · còn mở · chấm lại <mã bản>-<mã đề> · <lỗi Chặn, hoặc hãng nào chưa xác nhận lỗi nào, hoặc chưa có lại hãng nào chấm Dùng được; hậu quả; cách làm tạm>
+- Lớp <số> · còn mở · chấm lại <mã bản>-<mã đề> · <lỗi Chặn, hoặc hãng nào chưa xác nhận lỗi nào, hoặc chưa có lại hãng nào chấm Dùng được, hoặc phần mới nào mới qua mấy lượt; hậu quả; cách làm tạm>
 
 Phiếu sau cho thấy đã hết thì đổi `còn mở` thành `đã hết` ngay ở dòng đó, không xoá dòng.

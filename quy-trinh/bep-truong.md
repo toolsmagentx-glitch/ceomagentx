@@ -1,6 +1,6 @@
 # Luật bếp trưởng · MagentX
 
-**Phiên bản 2.9 · Cập nhật gần nhất: 19/12/2026**
+**Phiên bản 2.10 · Cập nhật gần nhất: 19/12/2026**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
@@ -40,7 +40,9 @@ Chọn người chấm:
 
 ## D. Khi nào hỏi Minh
 
-Chỉ hỏi trong bốn trường hợp, và gom vào một lần:
+Trước mỗi việc trong thời gian thử, Minh cho chạy việc đó (phần H của quy trình) và cho biết phạm vi được gửi cho AI (phần A); lời Minh ghi ở `de-tho.md` và `tong-hop.md` của việc.
+
+Ngoài ra chỉ hỏi trong bốn trường hợp, và gom vào một lần:
 1. Đề dựa trên dữ kiện chỉ Minh biết: mục tiêu kinh doanh, con số nội bộ, ưu tiên.
 2. Quyết định khó đảo ngược: kiến trúc ERP, mô hình dữ liệu, phân quyền.
 3. Đề còn lỗi Chặn khi lớp 0 đã hết lượt: hỏi trước khi giao làm (luật C5; đề xuất chờ Minh chốt).
@@ -66,6 +68,7 @@ Mỗi câu hỏi trả lời được bằng đúng hoặc sai, một lựa ch�
 
 ## Nhật ký
 
+- 19/12/2026 · 2.10 · Trước mỗi việc hỏi Minh phạm vi được gửi cho AI.
 - 19/12/2026 · 2.9 · Sau 5 lượt thì ghi còn mở và chấm lại bằng `BAN=`, không mở lượt 6.
 - 19/12/2026 · 2.8 · Điều kiện đóng lớp mới do Minh chốt; xét luật C7 trước khi chấm lại.
 - 18/12/2026 · 2.7 · Thứ tự tầng 4: lập bản cuối, chụp ảnh, rồi chấm.

@@ -43,7 +43,11 @@ NHAT_KY="$VIEC/nhat-ky"; TAM="$VIEC/.tam"; LUU="$TAM/ban"   # LUU: bản chụp 
 mkdir -p "$NHAT_KY" "$TAM" "$LUU"
 
 ma() { { sha256sum "$1" 2>/dev/null || shasum -a 256 "$1"; } | cut -c1-8; }
-can_lenh() { local ai; for ai in $1; do command -v "$ai" >/dev/null || loi "máy chưa có lệnh $ai"; done; }
+# Chỉ gọi hãng mà Minh đã cho gửi tài liệu của việc này (cổng dữ liệu).
+can_lenh() {
+  local ai pv; pv=" $(sed -n 's/^- Phạm vi gửi · hãng: *\([a-z ]*\) · ..*/\1/p' "$TH" 2>/dev/null | tail -1) "
+  [ "$pv" != "  " ] || loi "tong-hop.md chưa có dòng \"- Phạm vi gửi · hãng: <claude codex gemini> · <nhóm tài liệu được gửi> · <lời Minh>\"."
+  for ai in $1; do case "$pv" in *" $ai "*) ;; *) loi "Minh chưa cho gửi tài liệu của việc này tới $ai. Hỏi Minh, rồi cập nhật dòng Phạm vi gửi." ;; esac; command -v "$ai" >/dev/null || loi "máy chưa có lệnh $ai"; done; }
 # Chép trước, tính mã trên chính bản chép, nên mã luôn khớp nội dung sẽ gửi.
 chup() { local t m; t="$(mktemp "$LUU/moi-XXXXXX")"; cp "$1" "$t"; m="$(ma "$t")"; mv "$t" "$LUU/$m.md"; echo "$m"; }
 chup_anh() {
@@ -98,11 +102,12 @@ so_hang() { echo $1 | tr ' ' '\n' | sort -u | wc -l | tr -d ' '; }
 
 # ---------- Gọi AI ----------
 
-# tao_ban_sao <ai> [mã đề]: bản sao tạm, chỉ file Git đang theo dõi và còn trên máy, trừ viec/.
+# tao_ban_sao <ai> [mã đề]: bản sao tạm, chỉ gồm luật, tiêu chuẩn, mẫu, lệnh và các nguồn nêu ở mục 8 của đề.
+# Tài liệu khác trong repo không được chép, vì lượt này không cần.
 # Nguồn nêu ở mục 8 của đề lấy từ bản chụp theo mã đề, nên mọi người chấm cùng lượt đọc cùng một nội dung.
 tao_ban_sao() {
   local dich f h; dich="$(mktemp -d "${TMPDIR:-/tmp}/st-$1-XXXXXX")"
-  (cd "$GOC" && git -c core.quotepath=off ls-files | grep -v '^viec/' \
+  (cd "$GOC" && { git -c core.quotepath=off ls-files AGENTS.md CLAUDE.md GEMINI.md quy-trinh tieu-chuan mau cong-cu; nguon_cua_de | while IFS= read -r f; do [ -z "$f" ] || git -c core.quotepath=off ls-files -- "$f"; done; } | grep -v '^viec/' | LC_ALL=C sort -u \
     | while IFS= read -r f; do [ -f "$f" ] && echo "$f"; done | tar -cf - -T -) | (cd "$dich" && tar -xf -)
   if [ -n "${2:-}" ]; then
     while read -r _ f h; do if [ -n "$f" ]; then mkdir -p "$dich/$(dirname "$f")"; cp "$LUU/$h.md" "$dich/$f" || { echo "  ✗ mất bản chụp của nguồn $f" >&2; return 1; }; fi; done <<< "$(grep '^nguồn: ' "$LUU/$2.md" || true)"

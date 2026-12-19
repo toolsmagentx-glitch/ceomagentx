@@ -48,7 +48,7 @@ dong() { echo "- Lớp $1 · đóng · $2 · mã $(khoa "$2")" >> "$V/tong-hop.m
 cham() { "$R" cham "$V" "$1"; }
 chup_anh() { mkdir -p "$V/anh"; echo "ảnh $RANDOM" > "$V/anh/may-tinh.png"; echo "ảnh" > "$V/anh/dien-thoai.png"; ma "$V/$1.md" > "$V/anh/nguon.txt"; }
 qua() { local i; for i in 1 2 3; do duoc "lớp $1 lượt $i" cham "$1"; ghi "$1" "$i"; done; dong "$1" "$2"; }
-moi_viec() { V="viec/$1"; mkdir -p "$V"; printf '**Loại việc:** tài liệu\n## 8. X\n- Tài liệu gốc: chưa có\n' > "$V/de-bai.md"; echo "lời gốc" > "$V/de-tho.md"; : > "$V/tong-hop.md"; }
+moi_viec() { V="viec/$1"; mkdir -p "$V"; printf '**Loại việc:** tài liệu\n## 8. X\n- Tài liệu gốc: chưa có\n' > "$V/de-bai.md"; echo "lời gốc" > "$V/de-tho.md"; echo "- Phạm vi gửi · hãng: claude codex gemini · thử · được" > "$V/tong-hop.md"; }
 
 for f in chay-viec.sh gop-file.sh thu-chay-viec.sh; do echo "Bản lệnh được thử: cong-cu/$f · mã $(ma "$GOC/cong-cu/$f")"; done
 echo "1. Đề và bước làm"
@@ -56,6 +56,8 @@ moi_viec a
 printf '## 8. X\n' > "$V/de-bai.md"; tu_choi "đề thiếu dòng tài liệu gốc" "Tài liệu gốc" cham 0
 printf '## 8. X\n- Tài liệu gốc: `KHONG-CO.md`\n' > "$V/de-bai.md"; tu_choi "đề dẫn tới file ở thư mục gốc chưa có" "chưa có trên Git" cham 0
 moi_viec a
+cp "$V/tong-hop.md" "$T/pv"; : > "$V/tong-hop.md"; tu_choi "chưa ghi phạm vi gửi" "Phạm vi gửi" cham 0
+echo "- Phạm vi gửi · hãng: claude · thử · được" > "$V/tong-hop.md"; tu_choi "hãng chưa được Minh cho" "chưa cho gửi" cham 0; cp "$T/pv" "$V/tong-hop.md"
 tu_choi "làm khi lớp 0 chưa đóng" "lớp 0 chưa đóng" "$R" lam "$V"
 duoc "lớp 0 lượt 1" cham 0; ghi 0 1; duoc "lớp 0 lượt 2" cham 0; ghi 0 2; dong 0 de-bai
 tu_choi "có dòng đóng mà chưa đủ 3 lượt" "lớp 0 chưa đóng" "$R" lam "$V"
@@ -207,6 +209,8 @@ duoc "đề đổi: lớp 0 chạy thêm lượt" cham 0; ghi 0 4; dong 0 de-bai
 echo "5. Kiểm người chấm, khoá bí mật, một bản làm, phần mềm"
 rm -f "$GHI"/*; echo "bản cài" > "$V/ban-gop-2.cai-loi.md"
 duoc "kiểm người chấm" env BAN=ban-gop-2.cai-loi "$R" cham "$V" 5
+mkdir -p tai-lieu-goc; echo "sop" > tai-lieu-goc/sop.md; git add tai-lieu-goc; B="$(ls -dt "${TMPDIR:-/tmp}"/st-codex-* | head -1)"; env BAN=ban-gop-2 "$R" cham "$V" 5 >/dev/null 2>&1; B="$(ls -dt "${TMPDIR:-/tmp}"/st-codex-* | head -1)"
+dung "tài liệu đề không nêu thì không được chép" test ! -e "$B/tai-lieu-goc" -a -f "$B/tieu-chuan/logic.md"; git rm -rqf tai-lieu-goc
 dung "không lộ bản có lỗi cài" test "$(sed -n '1,/<lop-cham>/p;/<ban-can-cham/p' "$GHI"/* | grep -c 'cai-loi')" = 0
 echo "AKIA""ABCDEFGHIJKLMNOP" > "$V/ban-bi-mat.md"
 tu_choi "chuỗi giống khoá bí mật" "giống khoá bí mật" env BAN=ban-bi-mat "$R" cham "$V" 5
