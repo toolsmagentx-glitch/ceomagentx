@@ -98,11 +98,22 @@ so_hang() { echo $1 | tr ' ' '\n' | sort -u | wc -l | tr -d ' '; }
 
 # ---------- Gọi AI ----------
 
+# Repo riêng tư nằm trong thư mục con của repo này, đã có trong .gitignore. erp/ là bản sao của
+# repo riêng tư magentx-erp: thiết kế ERP nội bộ không đưa lên repo công khai này.
+REPO_CON="erp"
+# file_git: file Git đang theo dõi của repo này, cộng file của từng repo con kèm tiền tố thư mục.
+file_git() {
+  git -c core.quotepath=off ls-files
+  local r; for r in $REPO_CON; do
+    if [ -d "$GOC/$r/.git" ]; then git -C "$GOC/$r" -c core.quotepath=off ls-files | sed "s#^#$r/#"; fi
+  done
+}
+
 # tao_ban_sao <ai> [mã đề]: bản sao tạm, chỉ file Git đang theo dõi và còn trên máy, trừ viec/.
 # Nguồn nêu ở mục 8 của đề lấy từ bản chụp theo mã đề, nên mọi người chấm cùng lượt đọc cùng một nội dung.
 tao_ban_sao() {
   local dich f h; dich="$(mktemp -d "${TMPDIR:-/tmp}/st-$1-XXXXXX")"
-  (cd "$GOC" && git -c core.quotepath=off ls-files | grep -v '^viec/' \
+  (cd "$GOC" && file_git | grep -v '^viec/' \
     | while IFS= read -r f; do [ -f "$f" ] && echo "$f"; done | tar -cf - -T -) | (cd "$dich" && tar -xf -)
   if [ -n "${2:-}" ]; then
     while read -r _ f h; do if [ -n "$f" ]; then mkdir -p "$dich/$(dirname "$f")"; cp "$LUU/$h.md" "$dich/$f" || { echo "  ✗ mất bản chụp của nguồn $f" >&2; return 1; }; fi; done <<< "$(grep '^nguồn: ' "$LUU/$2.md" || true)"
@@ -145,7 +156,7 @@ kiem_nguon() {
     || loi "mục 8 của de-bai.md thiếu dòng \"- Tài liệu gốc: …\". Chưa có thì ghi \"chưa có\"."
   while IFS= read -r f; do
     [ -n "$f" ] || continue
-    { [ -e "$GOC/$f" ] && (cd "$GOC" && git ls-files --error-unmatch "$f" >/dev/null 2>&1); } \
+    { [ -e "$GOC/$f" ] && (cd "$GOC" && file_git | grep -qxF "$f"); } \
       || loi "đề dẫn tới $f nhưng file này chưa có trên Git hoặc đã mất, người chấm sẽ không thấy."
   done <<< "$(nguon_cua_de)"
 }
