@@ -1,0 +1,196 @@
+2026-12-18 17:14:36 · chấm · bắt đầu · lớp 0 · lượt 7 · mã ff4aacbf · codex
+2026-12-18 17:16:03 · chấm · xong · lớp 0 · lượt 7 · mã ff4aacbf · codex · 1 Chặn
+2026-12-18 17:16:45 · chấm · bắt đầu · lớp 0 · lượt 8 · mã e8fa55b6 · codex
+2026-12-18 17:18:14 · chấm · xong · lớp 0 · lượt 8 · mã e8fa55b6 · codex · 0 Chặn
+2026-12-18 17:18:31 · chấm · bắt đầu · lớp 1 · lượt 1 · mã ccb620aa-e8fa55b6 · codex
+2026-12-18 17:18:31 · chấm · bắt đầu · lớp 2 · lượt 4 · mã ccb620aa-e8fa55b6 · claude
+2026-12-18 17:18:31 · chấm · bắt đầu · lớp 2 · lượt 4 · mã ccb620aa-e8fa55b6 · codex
+2026-12-18 17:20:42 · chấm · xong · lớp 1 · lượt 1 · mã ccb620aa-e8fa55b6 · codex · 4 Chặn
+2026-12-18 17:20:56 · chấm · xong · lớp 2 · lượt 4 · mã ccb620aa-e8fa55b6 · codex · 6 Chặn
+2026-12-18 17:23:37 · chấm · xong · lớp 2 · lượt 4 · mã ccb620aa-e8fa55b6 · claude · 0 Chặn
+2026-12-18 17:27:35 · chấm · bắt đầu · lớp 1 · lượt 2 · mã d6a66de4-e8fa55b6 · codex
+2026-12-18 17:27:36 · chấm · bắt đầu · lớp 2 · lượt 5 · mã d6a66de4-e8fa55b6 · codex
+2026-12-18 17:27:36 · chấm · bắt đầu · lớp 2 · lượt 5 · mã d6a66de4-e8fa55b6 · claude
+2026-12-18 17:30:06 · chấm · xong · lớp 2 · lượt 5 · mã d6a66de4-e8fa55b6 · codex · 6 Chặn
+2026-12-18 17:30:18 · chấm · xong · lớp 1 · lượt 2 · mã d6a66de4-e8fa55b6 · codex · 3 Chặn
+2026-12-18 17:30:33 · chấm · xong · lớp 2 · lượt 5 · mã d6a66de4-e8fa55b6 · claude · 0 Chặn
+2026-12-18 17:34:59 · chấm · bắt đầu · lớp 1 · lượt 3 · mã d1f9997f-5cbb5a7e · codex
+2026-12-18 17:34:59 · chấm · bắt đầu · lớp 2 · lượt 6 · mã d1f9997f-9f5c461c · codex
+2026-12-18 17:34:59 · chấm · bắt đầu · lớp 2 · lượt 6 · mã d1f9997f-9f5c461c · claude
+2026-12-18 17:37:29 · chấm · xong · lớp 2 · lượt 6 · mã d1f9997f-9f5c461c · codex · 5 Chặn
+2026-12-18 17:37:46 · chấm · xong · lớp 2 · lượt 6 · mã d1f9997f-9f5c461c · claude · 0 Chặn
+2026-12-18 17:38:13 · chấm · xong · lớp 1 · lượt 3 · mã d1f9997f-5cbb5a7e · codex · 3 Chặn
+2026-12-18 17:42:19 · chấm · bắt đầu · lớp 2 · lượt 7 · mã aa0a41a8-9f5c461c · codex
+2026-12-18 17:42:19 · chấm · bắt đầu · lớp 2 · lượt 7 · mã aa0a41a8-9f5c461c · claude
+2026-12-18 17:42:19 · chấm · bắt đầu · lớp 1 · lượt 4 · mã aa0a41a8-9f5c461c · codex
+2026-12-18 17:44:14 · chấm · xong · lớp 2 · lượt 7 · mã aa0a41a8-9f5c461c · claude · 0 Chặn
+2026-12-18 17:44:59 · chấm · xong · lớp 1 · lượt 4 · mã aa0a41a8-9f5c461c · codex · 2 Chặn
+2026-12-18 17:45:06 · chấm · xong · lớp 2 · lượt 7 · mã aa0a41a8-9f5c461c · codex · 4 Chặn
+2026-12-18 17:47:59 · chấm · bắt đầu · lớp 2 · lượt 8 · mã 1e898788-60c34d79 · codex
+2026-12-18 17:47:59 · chấm · bắt đầu · lớp 2 · lượt 8 · mã 1e898788-60c34d79 · claude
+2026-12-18 17:47:59 · chấm · bắt đầu · lớp 1 · lượt 5 · mã 1e898788-c31fa288 · codex
+2026-12-18 17:49:57 · chấm · xong · lớp 2 · lượt 8 · mã 1e898788-60c34d79 · claude · 0 Chặn
+2026-12-18 17:50:38 · chấm · xong · lớp 2 · lượt 8 · mã 1e898788-60c34d79 · codex · 3 Chặn
+2026-12-18 17:50:48 · chấm · xong · lớp 1 · lượt 5 · mã 1e898788-c31fa288 · codex · 1 Chặn
+2026-12-18 17:57:33 · chấm · bắt đầu · lớp 2 · lượt 9 · mã 506ca5fa-c31fa288 · codex
+2026-12-18 17:57:33 · chấm · bắt đầu · lớp 2 · lượt 9 · mã 506ca5fa-c31fa288 · claude
+2026-12-18 17:59:05 · chấm · xong · lớp 2 · lượt 9 · mã 506ca5fa-c31fa288 · claude · 0 Chặn
+2026-12-18 18:00:09 · chấm · xong · lớp 2 · lượt 9 · mã 506ca5fa-c31fa288 · codex · 3 Chặn
+2026-12-18 18:04:30 · chấm · bắt đầu · lớp 0 · lượt 9 · mã 187eea23-720c4dff · codex
+2026-12-18 18:06:00 · chấm · xong · lớp 0 · lượt 9 · mã 187eea23-720c4dff · codex · 1 Chặn
+2026-12-18 18:07:47 · chấm · bắt đầu · lớp 0 · lượt 10 · mã f18b15a0-720c4dff · codex
+2026-12-18 18:09:28 · chấm · xong · lớp 0 · lượt 10 · mã f18b15a0-720c4dff · codex · 0 Chặn
+2026-12-18 18:09:48 · chấm · bắt đầu · lớp 2 · lượt 10 · mã c6cde136-73040fe3 · codex
+2026-12-18 18:09:48 · chấm · bắt đầu · lớp 2 · lượt 10 · mã c6cde136-73040fe3 · claude
+2026-12-18 18:09:48 · bằng chứng gửi lớp 1 · 774314cb · codex
+2026-12-18 18:09:48 · chấm bù · bắt đầu · lớp 1 · lượt 6 · mã c6cde136-73040fe3 · codex
+2026-12-18 18:11:43 · chấm · xong · lớp 2 · lượt 10 · mã c6cde136-73040fe3 · claude · 0 Chặn
+2026-12-18 18:11:48 · chấm bù · xong · lớp 1 · lượt 6 · mã c6cde136-73040fe3 · codex · 1 Chặn
+2026-12-18 18:12:11 · chấm · xong · lớp 2 · lượt 10 · mã c6cde136-73040fe3 · codex · 0 Chặn
+2026-12-18 18:16:12 · bằng chứng gửi lớp 1 · be813306 · codex
+2026-12-18 18:16:12 · chấm bù · bắt đầu · lớp 1 · lượt 7 · mã 52f3accf-6fe178de · codex
+2026-12-18 18:17:48 · chấm bù · xong · lớp 1 · lượt 7 · mã 52f3accf-6fe178de · codex · 0 Chặn
+2026-12-18 18:17:58 · chấm · bắt đầu · lớp 2 · lượt 11 · mã 52f3accf-6fe178de · claude
+2026-12-18 18:17:58 · chấm · bắt đầu · lớp 2 · lượt 11 · mã 52f3accf-6fe178de · codex
+2026-12-18 18:19:38 · chấm · xong · lớp 2 · lượt 11 · mã 52f3accf-6fe178de · claude · 0 Chặn
+2026-12-18 18:20:08 · chấm · xong · lớp 2 · lượt 11 · mã 52f3accf-6fe178de · codex · 1 Chặn
+2026-12-18 18:20:41 · chấm · bắt đầu · lớp 2 · lượt 12 · mã aa8d8619-19c35252 · codex
+2026-12-18 18:20:41 · chấm · bắt đầu · lớp 2 · lượt 12 · mã aa8d8619-19c35252 · claude
+2026-12-18 18:21:51 · chấm · xong · lớp 2 · lượt 12 · mã aa8d8619-19c35252 · codex · 2 Chặn
+2026-12-18 18:22:51 · chấm · xong · lớp 2 · lượt 12 · mã aa8d8619-19c35252 · claude · 0 Chặn
+2026-12-18 18:27:05 · chấm · bắt đầu · lớp 2 · lượt 13 · mã 1b10f7de-2748ac67 · claude
+2026-12-18 18:27:05 · chấm · bắt đầu · lớp 2 · lượt 13 · mã 1b10f7de-2748ac67 · codex
+2026-12-18 18:28:13 · chấm · xong · lớp 2 · lượt 13 · mã 1b10f7de-2748ac67 · codex · 2 Chặn
+2026-12-18 18:29:07 · chấm · xong · lớp 2 · lượt 13 · mã 1b10f7de-2748ac67 · claude · 0 Chặn
+2026-12-18 18:33:04 · chấm · bắt đầu · lớp 2 · lượt 14 · mã 7f4409f5-1a550697 · claude
+2026-12-18 18:33:04 · chấm · bắt đầu · lớp 2 · lượt 14 · mã 7f4409f5-1a550697 · codex
+2026-12-18 18:34:19 · chấm · xong · lớp 2 · lượt 14 · mã 7f4409f5-1a550697 · claude · 0 Chặn
+2026-12-18 18:34:21 · chấm · xong · lớp 2 · lượt 14 · mã 7f4409f5-1a550697 · codex · 1 Chặn
+2026-12-18 18:38:31 · chấm · bắt đầu · lớp 2 · lượt 15 · mã 92817771-6be4d6e0 · claude
+2026-12-18 18:38:31 · chấm · bắt đầu · lớp 2 · lượt 15 · mã 92817771-6be4d6e0 · codex
+2026-12-18 18:39:38 · chấm · xong · lớp 2 · lượt 15 · mã 92817771-6be4d6e0 · codex · 1 Chặn
+2026-12-18 18:40:00 · chấm · xong · lớp 2 · lượt 15 · mã 92817771-6be4d6e0 · claude · 0 Chặn
+2026-12-18 18:42:51 · chấm · bắt đầu · lớp 2 · lượt 16 · mã b43d2d1c-dfee028c · claude
+2026-12-18 18:42:51 · chấm · bắt đầu · lớp 2 · lượt 16 · mã b43d2d1c-dfee028c · codex
+2026-12-18 18:44:03 · chấm · xong · lớp 2 · lượt 16 · mã b43d2d1c-dfee028c · codex · 2 Chặn
+2026-12-18 18:44:26 · chấm · xong · lớp 2 · lượt 16 · mã b43d2d1c-dfee028c · claude · 0 Chặn
+2026-12-18 18:46:54 · chấm · bắt đầu · lớp 2 · lượt 17 · mã 5478aadb-17f1a0b1 · claude
+2026-12-18 18:46:54 · chấm · bắt đầu · lớp 2 · lượt 17 · mã 5478aadb-17f1a0b1 · codex
+2026-12-18 18:47:58 · chấm · xong · lớp 2 · lượt 17 · mã 5478aadb-17f1a0b1 · claude · 0 Chặn
+2026-12-18 18:48:14 · chấm · xong · lớp 2 · lượt 17 · mã 5478aadb-17f1a0b1 · codex · 1 Chặn
+2026-12-18 18:48:44 · chấm · bắt đầu · lớp 2 · lượt 18 · mã 2ca61345-feb1c72d · codex
+2026-12-18 18:48:44 · chấm · bắt đầu · lớp 2 · lượt 18 · mã 2ca61345-feb1c72d · claude
+2026-12-18 18:49:55 · chấm · xong · lớp 2 · lượt 18 · mã 2ca61345-feb1c72d · codex · 2 Chặn
+2026-12-18 18:50:07 · chấm · xong · lớp 2 · lượt 18 · mã 2ca61345-feb1c72d · claude · 0 Chặn
+2026-12-19 08:59:20 · chấm · bắt đầu · lớp 0 · lượt 11 · mã d77e1d62-6eb9e0de · codex
+2026-12-19 09:00:32 · chấm · xong · lớp 0 · lượt 11 · mã d77e1d62-6eb9e0de · codex · 2 Chặn
+2026-12-19 09:08:00 · chấm · bắt đầu · lớp 0 · lượt 12 · mã 7d69a7b2-f3e3f42b · codex
+2026-12-19 09:09:12 · chấm · xong · lớp 0 · lượt 12 · mã 7d69a7b2-f3e3f42b · codex · 2 Chặn
+2026-12-19 09:11:55 · chấm · bắt đầu · lớp 2 · lượt 19 · mã f9931f01-2218924e · codex
+2026-12-19 09:11:55 · chấm · bắt đầu · lớp 2 · lượt 19 · mã f9931f01-2218924e · claude
+2026-12-19 09:13:02 · chấm · xong · lớp 2 · lượt 19 · mã f9931f01-2218924e · codex · 3 Chặn
+2026-12-19 09:14:23 · chấm · xong · lớp 2 · lượt 19 · mã f9931f01-2218924e · claude · 1 Chặn
+2026-12-19 09:17:47 · bằng chứng gửi lớp 1 · ca925223 · codex
+2026-12-19 09:17:47 · chấm bù · bắt đầu · lớp 1 · lượt lai · mã fa3b923f-53872a8d-00c59e44 · codex
+2026-12-19 09:19:47 · chấm bù · xong · lớp 1 · lượt lai · mã fa3b923f-53872a8d-00c59e44 · codex · 2 Chặn
+2026-12-19 09:19:48 · chấm · bắt đầu · lớp 2 · lượt lai · mã fa3b923f-53872a8d · claude
+2026-12-19 09:19:48 · chấm · bắt đầu · lớp 2 · lượt lai · mã fa3b923f-53872a8d · codex
+2026-12-19 09:20:44 · chấm · xong · lớp 2 · lượt lai · mã fa3b923f-53872a8d · codex · 3 Chặn
+2026-12-19 09:22:25 · chấm · xong · lớp 2 · lượt lai · mã fa3b923f-53872a8d · claude · 1 Chặn
+2026-12-19 09:29:01 · bằng chứng gửi lớp 1 · 34bc12e0 · codex
+2026-12-19 09:29:01 · chấm bù · bắt đầu · lớp 1 · lượt lai · mã 3deb31b2-6f63e556-5bab07ba · codex
+2026-12-19 09:31:02 · chấm bù · xong · lớp 1 · lượt lai · mã 3deb31b2-6f63e556-5bab07ba · codex · 1 Chặn
+2026-12-19 09:31:03 · chấm · bắt đầu · lớp 2 · lượt lai · mã 3deb31b2-6f63e556 · codex
+2026-12-19 09:31:03 · chấm · bắt đầu · lớp 2 · lượt lai · mã 3deb31b2-6f63e556 · claude
+2026-12-19 09:32:01 · chấm · xong · lớp 2 · lượt lai · mã 3deb31b2-6f63e556 · codex · 3 Chặn
+2026-12-19 09:33:11 · chấm · xong · lớp 2 · lượt lai · mã 3deb31b2-6f63e556 · claude · 0 Chặn
+2026-12-19 09:33:39 · chấm · bắt đầu · lớp 4 · lượt 1 · mã 3deb31b2-6f63e556 · codex
+2026-12-19 09:34:48 · chấm · xong · lớp 4 · lượt 1 · mã 3deb31b2-6f63e556 · codex · 3 Chặn
+2026-12-19 09:37:52 · chấm · bắt đầu · lớp 4 · lượt 2 · mã ea8bef83-8113d356 · codex
+2026-12-19 09:38:59 · chấm · xong · lớp 4 · lượt 2 · mã ea8bef83-8113d356 · codex · 2 Chặn
+2026-12-19 09:39:21 · chấm · bắt đầu · lớp 4 · lượt 3 · mã 6ece7992-2652e1f7 · codex
+2026-12-19 09:40:44 · chấm · xong · lớp 4 · lượt 3 · mã 6ece7992-2652e1f7 · codex · 1 Chặn
+2026-12-19 09:43:29 · chấm · bắt đầu · lớp 4 · lượt 4 · mã b016865c-ef3752c5 · codex
+2026-12-19 09:44:45 · chấm · xong · lớp 4 · lượt 4 · mã b016865c-ef3752c5 · codex · 2 Chặn
+2026-12-19 09:47:31 · chấm · bắt đầu · lớp 4 · lượt 5 · mã f2e260ce-2157598e · codex
+2026-12-19 09:49:01 · chấm · xong · lớp 4 · lượt 5 · mã f2e260ce-2157598e · codex · 2 Chặn
+2026-12-19 09:49:31 · bằng chứng gửi lớp 1 · 1da252e9 · codex
+2026-12-19 09:49:31 · chấm bù · bắt đầu · lớp 1 · lượt lai · mã 77177690-e4d7a36e-96aacdb0 · codex
+2026-12-19 09:51:24 · chấm bù · xong · lớp 1 · lượt lai · mã 77177690-e4d7a36e-96aacdb0 · codex · 1 Chặn
+2026-12-19 09:51:24 · chấm · bắt đầu · lớp 2 · lượt lai · mã 77177690-e4d7a36e · codex
+2026-12-19 09:51:24 · chấm · bắt đầu · lớp 2 · lượt lai · mã 77177690-e4d7a36e · claude
+2026-12-19 09:52:30 · chấm · xong · lớp 2 · lượt lai · mã 77177690-e4d7a36e · codex · 2 Chặn
+2026-12-19 09:54:09 · chấm · xong · lớp 2 · lượt lai · mã 77177690-e4d7a36e · claude · 0 Chặn
+2026-12-19 09:54:10 · chấm · bắt đầu · lớp 4 · lượt lai · mã 77177690-e4d7a36e · codex
+2026-12-19 09:55:17 · chấm · xong · lớp 4 · lượt lai · mã 77177690-e4d7a36e · codex · 2 Chặn
+2026-12-19 09:58:34 · bằng chứng gửi lớp 1 · 66db0f5c · codex
+2026-12-19 09:58:34 · chấm bù · bắt đầu · lớp 1 · lượt lai · mã 03d17fd6-6ab291ca-d784511a · codex
+2026-12-19 10:00:43 · chấm bù · xong · lớp 1 · lượt lai · mã 03d17fd6-6ab291ca-d784511a · codex · 1 Chặn
+2026-12-19 10:00:43 · chấm · bắt đầu · lớp 2 · lượt lai · mã 03d17fd6-6ab291ca · claude
+2026-12-19 10:00:43 · chấm · bắt đầu · lớp 2 · lượt lai · mã 03d17fd6-6ab291ca · codex
+2026-12-19 10:01:50 · chấm · xong · lớp 2 · lượt lai · mã 03d17fd6-6ab291ca · codex · 1 Chặn
+2026-12-19 10:03:20 · chấm · xong · lớp 2 · lượt lai · mã 03d17fd6-6ab291ca · claude · 0 Chặn
+2026-12-19 10:03:21 · chấm · bắt đầu · lớp 4 · lượt lai · mã 03d17fd6-6ab291ca · codex
+2026-12-19 10:04:45 · chấm · xong · lớp 4 · lượt lai · mã 03d17fd6-6ab291ca · codex · 1 Chặn
+2026-12-19 10:05:01 · chấm · bắt đầu · lớp 5 · lượt 1 · mã 03d17fd6-6ab291ca · codex
+2026-12-19 10:05:46 · chấm · xong · lớp 5 · lượt 1 · mã 03d17fd6-6ab291ca · codex · 1 Chặn
+2026-12-19 10:11:37 · chấm · bắt đầu · lớp 5 · lượt 2 · mã 42e7c341-dd450e0e · codex
+2026-12-19 10:12:21 · chấm · xong · lớp 5 · lượt 2 · mã 42e7c341-dd450e0e · codex · 2 Chặn
+2026-12-19 10:15:16 · chấm · bắt đầu · lớp 5 · lượt 3 · mã 22a5b842-4fb35150 · codex
+2026-12-19 10:16:35 · chấm · xong · lớp 5 · lượt 3 · mã 22a5b842-4fb35150 · codex · 2 Chặn
+2026-12-19 10:19:28 · chấm · bắt đầu · lớp 5 · lượt 4 · mã 8c547303-9234f3fe · codex
+2026-12-19 10:20:33 · chấm · xong · lớp 5 · lượt 4 · mã 8c547303-9234f3fe · codex · 1 Chặn
+2026-12-19 10:23:25 · chấm · bắt đầu · lớp 5 · lượt 5 · mã 940fa617-ad88a055 · codex · repo d9e3455
+2026-12-19 10:24:24 · chấm · xong · lớp 5 · lượt 5 · mã 940fa617-ad88a055 · codex · 2 Chặn
+2026-12-19 10:24:52 · chấm · bắt đầu · lớp 5 · lượt lai · mã 6434ba4e-d3c64d9f · codex · repo acf1f05
+2026-12-19 10:25:40 · chấm · xong · lớp 5 · lượt lai · mã 6434ba4e-d3c64d9f · codex · 1 Chặn
+2026-12-19 10:25:41 · chấm · bắt đầu · lớp 4 · lượt lai · mã 6434ba4e-d3c64d9f · codex · repo acf1f05
+2026-12-19 10:26:40 · chấm · xong · lớp 4 · lượt lai · mã 6434ba4e-d3c64d9f · codex · 1 Chặn
+2026-12-19 10:26:41 · bằng chứng gửi lớp 1 · b4ef4e5b · codex
+2026-12-19 10:26:41 · chấm bù · bắt đầu · lớp 1 · lượt lai · mã 6434ba4e-d3c64d9f-d3cc44c6 · codex · repo acf1f05
+2026-12-19 10:28:47 · chấm bù · xong · lớp 1 · lượt lai · mã 6434ba4e-d3c64d9f-d3cc44c6 · codex · 1 Chặn
+2026-12-19 10:28:47 · chấm · bắt đầu · lớp 2 · lượt lai · mã 6434ba4e-d3c64d9f · claude · repo acf1f05
+2026-12-19 10:28:47 · chấm · bắt đầu · lớp 2 · lượt lai · mã 6434ba4e-d3c64d9f · codex · repo acf1f05
+2026-12-19 10:29:55 · chấm · xong · lớp 2 · lượt lai · mã 6434ba4e-d3c64d9f · codex · 2 Chặn
+2026-12-19 10:31:10 · chấm · xong · lớp 2 · lượt lai · mã 6434ba4e-d3c64d9f · claude · 0 Chặn
+2026-12-19 10:38:00 · chấm · bắt đầu · lớp 5 · lượt lai · mã 2e47688a-e1459ce8 · codex · repo a2895d2
+2026-12-19 10:38:54 · chấm · xong · lớp 5 · lượt lai · mã 2e47688a-e1459ce8 · codex · 2 Chặn
+2026-12-19 10:38:55 · chấm · bắt đầu · lớp 4 · lượt lai · mã 2e47688a-e1459ce8 · codex · repo a2895d2
+2026-12-19 10:39:53 · chấm · xong · lớp 4 · lượt lai · mã 2e47688a-e1459ce8 · codex · 2 Chặn
+2026-12-19 10:39:53 · bằng chứng gửi lớp 1 · bff57abc · codex
+2026-12-19 10:39:53 · chấm bù · bắt đầu · lớp 1 · lượt lai · mã 2e47688a-e1459ce8-426183d6 · codex · repo a2895d2
+2026-12-19 10:41:54 · chấm bù · xong · lớp 1 · lượt lai · mã 2e47688a-e1459ce8-426183d6 · codex · 1 Chặn
+2026-12-19 10:41:55 · chấm · bắt đầu · lớp 2 · lượt lai · mã 2e47688a-e1459ce8 · claude · repo a2895d2
+2026-12-19 10:41:55 · chấm · bắt đầu · lớp 2 · lượt lai · mã 2e47688a-e1459ce8 · codex · repo a2895d2
+2026-12-19 10:43:05 · chấm · xong · lớp 2 · lượt lai · mã 2e47688a-e1459ce8 · codex · 2 Chặn
+2026-12-19 10:44:13 · chấm · xong · lớp 2 · lượt lai · mã 2e47688a-e1459ce8 · claude · 0 Chặn
+2026-12-19 10:45:13 · chấm · bắt đầu · lớp 7 · lượt 1 · mã 2e47688a-e1459ce8 · codex · repo b6833e5
+2026-12-19 10:45:13 · chấm · bắt đầu · lớp 6 · lượt 1 · mã 2e47688a-e1459ce8-23838e22 · codex · repo b6833e5
+2026-12-19 10:45:13 · chấm · bắt đầu · lớp 6 · lượt 1 · mã 2e47688a-e1459ce8-23838e22 · claude · repo b6833e5
+2026-12-19 10:46:06 · chấm · xong · lớp 6 · lượt 1 · mã 2e47688a-e1459ce8-23838e22 · codex · 1 Chặn
+2026-12-19 10:46:10 · chấm · xong · lớp 7 · lượt 1 · mã 2e47688a-e1459ce8 · codex · 0 Chặn
+2026-12-19 10:47:27 · chấm · xong · lớp 6 · lượt 1 · mã 2e47688a-e1459ce8-23838e22 · claude · 0 Chặn
+2026-12-19 10:54:12 · chấm · bắt đầu · lớp 0 · lượt lai · mã 7d69a7b2-da69e734 · codex · repo 1328c8f
+2026-12-19 10:55:17 · chấm · xong · lớp 0 · lượt lai · mã 7d69a7b2-da69e734 · codex · 1 Chặn
+2026-12-19 10:55:35 · chấm · bắt đầu · lớp 0 · lượt lai · mã 3c2a1cd4-da69e734 · codex · repo 41fcda2
+2026-12-19 10:56:33 · chấm · xong · lớp 0 · lượt lai · mã 3c2a1cd4-da69e734 · codex · 1 Chặn
+2026-12-19 10:56:47 · chấm · bắt đầu · lớp 6 · lượt 2 · mã c18a9c03-41a7b6be-841087d1 · codex · repo bf78f0e
+2026-12-19 10:56:47 · chấm · bắt đầu · lớp 6 · lượt 2 · mã c18a9c03-41a7b6be-841087d1 · claude · repo bf78f0e
+2026-12-19 10:56:47 · chấm · bắt đầu · lớp 7 · lượt 2 · mã c18a9c03-41a7b6be · codex · repo bf78f0e
+2026-12-19 10:57:50 · chấm · xong · lớp 6 · lượt 2 · mã c18a9c03-41a7b6be-841087d1 · codex · 0 Chặn
+2026-12-19 10:57:58 · chấm · xong · lớp 7 · lượt 2 · mã c18a9c03-41a7b6be · codex · 0 Chặn
+2026-12-19 10:59:11 · chấm · xong · lớp 6 · lượt 2 · mã c18a9c03-41a7b6be-841087d1 · claude · 0 Chặn
+2026-12-19 11:05:50 · chấm · bắt đầu · lớp 6 · lượt 3 · mã 94537b54-9ded22d4-7e2dfe46 · codex · repo 963a68e
+2026-12-19 11:05:50 · chấm · bắt đầu · lớp 7 · lượt 3 · mã 94537b54-9ded22d4 · codex · repo 963a68e
+2026-12-19 11:05:50 · chấm · bắt đầu · lớp 6 · lượt 3 · mã 94537b54-9ded22d4-7e2dfe46 · claude · repo 963a68e
+2026-12-19 11:06:51 · chấm · xong · lớp 7 · lượt 3 · mã 94537b54-9ded22d4 · codex · 1 Chặn
+2026-12-19 11:07:08 · chấm · xong · lớp 6 · lượt 3 · mã 94537b54-9ded22d4-7e2dfe46 · codex · 0 Chặn
+2026-12-19 11:08:15 · chấm · xong · lớp 6 · lượt 3 · mã 94537b54-9ded22d4-7e2dfe46 · claude · 0 Chặn
+2026-12-19 11:12:48 · chấm · bắt đầu · lớp 0 · lượt lai · mã 3c2a1cd4-125cbc8a · codex · repo 3e440a0
+2026-12-19 11:13:52 · chấm · xong · lớp 0 · lượt lai · mã 3c2a1cd4-125cbc8a · codex · 1 Chặn
+2026-12-19 11:14:06 · chấm · bắt đầu · lớp 7 · lượt 4 · mã 247fafd9-99f8c9a4 · codex · repo 7af8880+đang sửa
+2026-12-19 11:14:06 · chấm · bắt đầu · lớp 6 · lượt 4 · mã 247fafd9-99f8c9a4-88df4fd0 · codex · repo 7af8880+đang sửa
+2026-12-19 11:14:06 · chấm · bắt đầu · lớp 6 · lượt 4 · mã 247fafd9-99f8c9a4-88df4fd0 · claude · repo 7af8880+đang sửa
+2026-12-19 11:16:20 · chấm · xong · lớp 6 · lượt 4 · mã 247fafd9-99f8c9a4-88df4fd0 · claude · 0 Chặn
+2026-12-19 11:16:55 · chấm · bắt đầu · lớp 2 · lượt lai · mã 74a1907f-99f8c9a4 · claude · repo 7af8880+đang sửa
+2026-12-19 11:18:56 · chấm · xong · lớp 2 · lượt lai · mã 74a1907f-99f8c9a4 · claude · 1 Chặn
