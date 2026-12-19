@@ -1,6 +1,6 @@
 # Luật ra đề · MagentX
 
-**Phiên bản 1.2 · Cập nhật gần nhất: 18/12/2026**
+**Phiên bản 1.3 · Cập nhật gần nhất: 19/12/2026**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
@@ -45,7 +45,7 @@ Trước khi chốt, viết **ít nhất hai cách đặt đề khác nhau** r�
 Mọi chỗ đề khác lời thô ghi vào mục "Khác với lời thô": Minh nói gì, đề làm gì, vì sao. Đổi hướng lớn thì hỏi Minh theo `quy-trinh/bep-truong.md` phần D.
 
 ### 5. Hoạch định
-Một đề chỉ một đầu ra, một lượt làm đọc xong. Việc lớn hơn thì lập `ke-hoach.md` theo `mau/ke-hoach.md`:
+Mỗi đề giao một đầu ra, làm xong được trong một lượt. Cần nhiều đầu ra phụ thuộc nhau thì lập `ke-hoach.md` theo `mau/ke-hoach.md` và tách thành các đề riêng:
 - Chia phase và việc con. Mỗi việc con là một đề riêng, đi riêng qua tám lớp.
 - Thứ tự theo phụ thuộc: việc sau không cần đầu ra của việc chưa làm.
 - Đánh dấu **điểm Minh duyệt**: chỗ quyết định khó đảo ngược, trước khi việc sau xây lên.
@@ -63,7 +63,7 @@ Một đề chỉ một đầu ra, một lượt làm đọc xong. Việc lớn 
 - Rồi qua lớp 0 · Đề, ít nhất 3 lượt, do hãng khác Claude chấm, có kèm lời gốc. Lớp 0 đóng mới được giao làm.
 
 ### 8. Học sau mỗi việc
-Sau khi Minh duyệt, bếp trưởng nhìn lại đề:
+Sau khi Minh quyết định, dù duyệt hay trả lại, bếp trưởng nhìn lại đề:
 - Bản cuối khác đề ở đâu? Lỗi nào ở lớp 1 đến 7 bắt nguồn từ đề? Minh trả lại vì hiểu sai mục tiêu không?
 - Ghi vào bảng **Chất lượng đề** trong `quy-trinh/bang-diem-ai.md`.
 - Đề của việc được duyệt mà ít lỗi do đề thì lưu làm **đề mẫu** cho loại việc đó trong `mau/de-mau/<loại-việc>.md`. Đề sau cùng loại bắt đầu từ đề mẫu, không từ mẫu trống.
@@ -85,6 +85,7 @@ Sau khi Minh duyệt, bếp trưởng nhìn lại đề:
 
 ## Nhật ký
 
+- 19/12/2026 · 1.3 · Nói rõ khi nào tách đề.
 - 18/12/2026 · 1.2 · Cách chọn số phụ bếp trỏ về luật bếp trưởng; Minh trả lời sau thì sửa đề và chấm lại theo luật C7.
 - 18/12/2026 · 1.1 · Nối với cổng dữ liệu và số lượt của quy trình 5.1; phương án mặc định không áp cho quyết định khó đảo ngược.
 - 18/12/2026 · 1.0 · Bản đầu: tám bước ra đề, năm câu kiểm đề tốt, đề mẫu và bảng chất lượng đề.

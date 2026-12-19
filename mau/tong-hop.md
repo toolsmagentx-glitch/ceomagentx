@@ -1,42 +1,84 @@
-# Tổng hợp: <tên việc>
+# Tổng hợp: [tên việc]
 
-Bếp trưởng ghi sau mỗi lượt chấm. Lệnh chạy đọc các dòng bắt đầu bằng "- Lớp", nên giữ đúng dạng.
+Bếp trưởng ghi sau mỗi lượt chấm. Lệnh chạy đọc các dòng bắt đầu bằng `- Lớp` và `- Phạm vi gửi`, nên chép nguyên dòng mẫu, gồm cả dấu gạch đầu dòng, và thay phần trong ngoặc nhọn. Một dòng mẫu là một dòng khi ghi, dù màn hình hẹp hiện thành nhiều dòng. Xoá phần hướng dẫn khi điền.
 
-Dòng ghi một lần ở đầu việc, khi có:
+## Đầu việc
 
-- Lớp 3 · không áp dụng · <việc không thuộc nghề nào có file tri thức>
-- Lớp 1 · chấm bù · <nguồn của ban-gop-1.md, khi bản có sẵn từ trước bước lam>
+**Bắt buộc:** mỗi hãng sẽ gọi một dòng.
 
-## Lớp <số> · <tên lớp> · lượt <số>
+* `- Phạm vi gửi · hãng: <hãng> · <nhóm> · <căn cứ>`
 
-**Bản được chấm:** <tên bản> · mã <mã phiên bản> · **Phiếu:** <danh sách file>
+`<hãng>`: claude, codex hay gemini. `<nhóm>`: nhóm tài liệu hãng này được nhận. `<căn cứ>`: lời Minh cho đúng cặp hãng và nhóm này, hoặc “đã công khai, commit …”.
 
+**Khi có:**
+
+* `- Minh cho công khai · <file> · mã <mã> · <lời>`
+* `- Lớp 3 · không áp dụng · <lý do>`
+* `- Lớp 1 · chấm bù · <nguồn>`
+
+`<mã>`: 8 ký tự đầu của sha256 đúng bản sẽ đăng. `<lý do>`: việc không thuộc nghề nào có file tri thức. `<nguồn>`: bản có sẵn từ trước bước `lam` lấy ở đâu.
+
+## Nguồn của ban-gop-1.md
+
+Ghi lúc lập bản gộp, kể cả khi chỉ chép một bản làm. Mỗi bản được lấy ý một dòng. Bản chấm bù chỉ ghi dòng cuối.
+
+* `- Lớp 1 · gộp từ · <bản> · mã <mã> · <phần>`
+* `- Lớp 1 · bếp trưởng thêm khi gộp · <phần>`
+* `- Lớp 1 · bản gộp đầu tiên · mã <mã>`
+
+`<bản>`: ban-a, ban-b… `<mã>` ở dòng đầu: mã bản làm trong `so-chay.txt`, đúng lần làm hiện tại; ở dòng cuối: 8 ký tự đầu của sha256 lúc vừa lập. `<phần>`: lấy hoặc thêm phần nào, vì sao.
+
+Đề hay nguồn đổi sau bước `lam` mà bản làm cũ vẫn dùng được (luật C7): giữ các dòng trên, ghi thêm:
+
+* `- Lớp 1 · dùng lại bản làm · <cũ> → <mới> · <lý do>`
+
+`<cũ>`, `<mới>`: mã đề trước và sau. `<lý do>`: vì sao bản vẫn đáp ứng đề mới.
+
+## Mỗi lượt
+
+Ba phần, theo thứ tự: tiêu đề, bản được chấm, bảng lỗi.
+
+* `## Lớp <số> · <tên lớp> · lượt <số>`
+* `**Bản được chấm:** <tên bản> · mã <mã phiên bản> · **Phiếu:** <danh sách file>`
+
+Bảng lỗi có năm cột. Trên điện thoại, kéo ngang khung để thấy cột cuối “Lớp bị ảnh hưởng”.
+
+```
 | Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
 |---|---|---|---|---|
-| | Chặn | Đã sửa / Không sửa / Chuyển việc sau | | |
+| … | Chặn | Đã sửa / Không sửa / Chuyển việc sau | … | … |
+```
 
-Đóng lớp: từ lượt 3, hết Chặn, có ít nhất một hãng chấm “Dùng được”, và không sửa thêm. Mã chép từ đầu phiếu của lượt cuối:
+## Đóng lớp
 
-- Lớp <số> · đóng · <tên bản> · mã <mã phiên bản>
+Đủ bốn điều ở luật C3 và không sửa thêm. Mã chép từ đầu phiếu của lượt cuối.
 
-Lập `ban-gop-1.md` thì ghi nguồn, kể cả khi chỉ chép một bản làm; mỗi bản được lấy ý một dòng:
+* `- Lớp <số> · đóng · <tên bản> · mã <mã phiên bản>`
 
-- Lớp 1 · gộp từ · <ban-a> · mã <mã bản làm trong so-chay.txt>
-- Lớp 1 · bản gộp đầu tiên · mã <8 ký tự đầu của sha256 ban-gop-1.md lúc vừa lập>
+## Chạy thêm lượt
 
-Kết quả cũ của lớp bị bác mà bản không đổi (luật C1). Dòng này là đủ để chạy thêm lượt; hết Chặn thì ghi lại dòng đóng:
+| Khi nào | Dòng cần ghi |
+|---|---|
+| Có phần mới, tính đủ 3 lượt từ lượt đầu chấm phần đó (luật C7) | `- Lớp <số> · tính lượt từ <số> · <phần mới>` |
+| Bản không đổi, chỉ đổi người hay đổi căn cứ (luật C5) | `- Lớp <số> · mở lượt <số của lượt sắp chạy> · <đã đổi gì>` |
+| Kết quả cũ bị bác mà bản không đổi (luật C1) | `- Lớp <số> · mở lại · <phiếu hay bằng chứng nào sai>` |
+| Việc bắt đầu trước 19/12/2026, lớp đã quá 5 lượt | `- Lớp <số> · lượt xác nhận <số của lượt sắp chạy> · chuyển tiếp` |
 
-- Lớp <số> · mở lại · <phiếu hay bằng chứng nào sai>
+Sau dòng mở lại: lớp còn lượt thì chạy thêm lượt, hết lượt thì chấm lại bằng `BAN=`. Đủ bốn điều ở luật C3, hoặc chấm lại đạt, hoặc lớp đã tới hạn và đã ghi mọi điều còn mở, thì ghi lại dòng đóng để kết thúc lần mở lại.
 
-Thêm phần mới giữa lớp (luật C7), tính đủ 3 lượt kể từ lượt đầu tiên chấm phần mới:
+## Điều còn mở
 
-- Lớp <số> · tính lượt từ <số> · <phần mới>
+Ghi khi lớp đã tới hạn mà còn thiếu điều kiện đóng (luật C5). Tới hạn là đủ 5 lượt hoặc hết lượt xác nhận; với lần chấm lại thì lớp phải hết lượt và đây là lần chấm lại thứ hai trở đi. Điều đã có nay mất căn cứ thì ghi ngay từ lần chấm lại đầu tiên. Mỗi điều một dòng.
 
-Chạy thêm lượt mà bản không đổi (luật C5):
+* `- Lớp <số> · còn mở · lượt <số> · <điều>`
+* `- Lớp <số> · còn mở · chấm lại <mã> · <điều>`
 
-- Lớp <số> · mở lượt <số của lượt sắp chạy> · <đã đổi người hay đổi căn cứ nào>
+`<mã>`: mã bản, gạch nối, mã đề, chép từ đầu phiếu. `<điều>`: điều còn thiếu; hậu quả khi gặp; cách làm tạm.
 
-Đủ 5 lượt, hoặc tới lần chấm lại thứ hai, mà còn Chặn (luật C5). Mỗi lỗi một dòng, rồi ghi dòng đóng:
+| Điều còn thiếu | Đổi `còn mở` thành `đã hết` khi có |
+|---|---|
+| Lỗi Chặn, hoặc hãng nêu lỗi chưa xác nhận | Phiếu của chính hãng đó xác nhận trên đúng bản |
+| Chưa hãng nào chấm “Dùng được” | Phiếu “Dùng được” trên đúng mã |
+| Phần mới chưa đủ 3 lượt | Đủ lượt, hoặc phần đó đã tách khỏi bản |
 
-- Lớp <số> · còn mở · lượt <số> · <lỗi; hậu quả khi gặp; cách làm tạm>
-- Lớp <số> · còn mở · chấm lại <8 ký tự đầu của mã bản> · <lỗi; hậu quả khi gặp; cách làm tạm>
+Không xoá dòng. Hãng khác thấy lỗi đã hết thì giữ `còn mở` và thêm “chờ (tên hãng) xác nhận”.

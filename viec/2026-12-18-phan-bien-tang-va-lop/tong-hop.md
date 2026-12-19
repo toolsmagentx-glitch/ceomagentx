@@ -2,6 +2,8 @@
 
 Việc này chấm chính quy trình. Theo quy trình 5.0, lớp 0 và 1 từng được ghi không áp dụng. Lượt 2 lớp Logic chỉ ra lý do đó không đứng vững (đề do bếp trưởng viết, và chưa ai đối chiếu tiêu chí nghiệm thu), nên quy trình 5.1 chỉ cho bỏ lớp 3, và lớp 0, 1 của việc này được chấm bù đủ lượt. Bản làm duy nhất, quy trình 4.0, lưu ở `ban-lam/ban-a.md` (trước đây tên là ban-gop-1).
 
+- Phạm vi gửi · hãng: codex · luật, tiêu chuẩn, mẫu, lệnh và hồ sơ của việc này · từ 17:24 ngày 18/12/2026: đã công khai, đẩy lên nhánh trước mỗi lượt, commit ghi trong sổ chạy hoặc tra theo giờ trong Git. Trước giờ đó: Minh 18/12/2026 “cho Mun chatgpt nó check thử cái điều này”
+- Phạm vi gửi · hãng: claude · luật, tiêu chuẩn, mẫu, lệnh và hồ sơ của việc này · từ 17:24 ngày 18/12/2026: đã công khai như dòng trên. Trước giờ đó: chưa có lời Minh cho riêng việc gửi, ghi là chưa xác nhận được; nội dung không có dữ liệu nhạy cảm
 - Lớp 3 · không áp dụng · chưa có file tri thức nghề cho thiết kế quy trình; chuẩn nghề vận hành không áp cho tài liệu này
 
 Bản chấm tạo bằng: `cong-cu/gop-file.sh viec/2026-12-18-phan-bien-tang-va-lop/ban-gop-<số>.md quy-trinh/ra-de-va-cham-cheo.md quy-trinh/ra-de.md quy-trinh/bep-truong.md quy-trinh/bang-diem-ai.md tieu-chuan/logic.md tieu-chuan/nhat-quan.md tieu-chuan/an-toan.md tri-thuc/van-hanh.md mau/ke-hoach.md mau/de-bai.md mau/ban-giao.md mau/phieu-cham.md mau/tong-hop.md mau/ket-qua.md AGENTS.md`
@@ -571,3 +573,304 @@ Bếp trưởng dừng ở đây. Từ lượt 12 tới 18, mỗi lượt ChatGP
 - Lớp 0 · còn mở · lượt 12 · đề chưa nói rõ lượt xác nhận tính là tới hạn; hậu quả: hồ sơ chuyển tiếp có thể bị kẹt; đã sửa ở quy trình C5 và lệnh, Mun chưa xác nhận
 - Lớp 0 · còn mở · lượt 12 · tiêu chí của đề chưa bắt buộc có hãng chấm "Dùng được"; hậu quả: người nghiệm thu chỉ đọc đề có thể bỏ sót điều kiện này; quy trình C3 và lệnh đã ép, có ca thử
 - Lớp 0 · đóng · de-bai · mã 7d69a7b2-f3e3f42b
+
+## Lớp 2 · Logic · lượt 19
+
+**Phiếu:** `luot-19-ban-gop-2-boi-claude.md`, `luot-19-ban-gop-2-boi-codex.md` (quy trình 5.16) · mã f9931f01-2218924e · lượt xác nhận
+
+Hai lỗi Chặn của lượt 18 đã được ChatGPT xác nhận đóng. Các Chặn dưới đây đều ở luật đóng lớp mới viết.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Cả hai: trần 5 lượt và luật "đủ 3 lượt cho phần mới" vướng nhau | Chặn | Sửa ở bản 5.17, chấm lại | Đúng. Trần đếm từ phần mới nhất, ghi rõ là lựa chọn của bếp trưởng | 1, 2 |
+| ChatGPT: lượt 5 hết Chặn mà chưa hãng nào chấm "Dùng được" (Claude: Nên sửa) | Chặn | Sửa ở bản 5.17, chấm lại | Đúng. Phải ghi dòng còn mở, lệnh ép, có ca thử | 1, 2 |
+| ChatGPT: hãng nêu lỗi đã được thay thì ai xác nhận (Claude: Gợi ý) | Chặn | Sửa ở bản 5.17, chấm lại | Đúng | 1, 2 |
+| Lớp 0 khi có yêu cầu mới; giá trị của kết quả tới hạn; C1, mẫu, phần B, luật bếp trưởng D | Nên sửa, Gợi ý | Đã sửa | — | — |
+
+- Lớp 2 · còn mở · lượt 19 · Claude: trần 5 lượt vướng luật phần mới; đã sửa ở bản 5.17
+- Lớp 2 · còn mở · lượt 19 · ChatGPT: trần 5 lượt vướng luật phần mới; đã sửa ở bản 5.17
+- Lớp 2 · đã hết · lượt 19 · ChatGPT: thiếu cách đóng khi lượt 5 hết Chặn mà chưa hãng nào chấm Dùng được; đã sửa ở bản 5.17
+- Lớp 2 · còn mở · lượt 19 · ChatGPT: thiếu cách xác nhận khi hãng nêu lỗi đã được thay; đã sửa ở bản 5.17
+- Lớp 2 · đóng · ban-gop-2 · mã f9931f01-2218924e
+
+Bản 5.17 thành bản mới, nên lớp 1 và lớp 2 chấm lại trên bản này trước khi mở lớp 4.
+
+## Chấm lại lớp 1 và 2 trên bản 5.17 · lần một
+
+**Bản được chấm:** ban-gop-2 · mã fa3b923f-53872a8d · **Phiếu:** `cham/lop-1/cham-lai-fa3b923f-…-boi-codex.md`, `cham/lop-2/cham-lai-fa3b923f-…-boi-claude.md`, `…-boi-codex.md`
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do |
+|---|---|---|---|
+| Cả ba phiếu: đếm lại trần khi có phần mới làm mất điểm dừng Minh chốt | Chặn | Đã sửa, rút lại cách đếm | Đúng. Bếp trưởng không được nới điều Minh chốt. Trần cứng 5 lượt từ lượt 1; phần chưa đủ lượt ghi còn mở |
+| ChatGPT (lớp 1, 2): người thay xác nhận hộ hãng nêu lỗi | Chặn | Đã sửa | Đúng. Phải là hãng đó xác nhận; vắng thì chỉ đóng khi tới hạn, có ghi. Lệnh kiểm, có ca thử |
+| ChatGPT: lớp đóng khi còn Chặn thì lấy bản nào làm gốc đối chiếu | Chặn | Đã sửa | Không có gốc, phải chấm lại. Lệnh làm vậy, có ca thử |
+| Ba chỗ nói khác nhau về lệnh kiểm gì giữa các lượt; `lam` khi đề còn Chặn chưa có trong phần F; chi phí chưa có mức trần; mẫu chỉ nói Chặn | Nên sửa | Đã sửa | — |
+| Claude: ai xếp một chỗ sửa là phần mới | Nên sửa | Sửa gọn | Không chắc thì coi là mới |
+| Claude: thêm cách bác một Chặn không có căn cứ | Nên sửa | Không sửa | Cho bếp trưởng bác Chặn là mở lại đường tự khai. Trần 5 lượt đã chặn việc kéo dài; lỗi bếp trưởng không đồng ý thì ghi còn mở kèm ý kiến để Minh thấy |
+
+## Chấm lại lớp 1 và 2 trên bản 5.18 · lần hai, tới hạn
+
+**Bản được chấm:** ban-gop-2 · mã 3deb31b2-6f63e556 · Claude chấm lớp 2: "Dùng được". ChatGPT: lớp 1 còn 1 Chặn, lớp 2 còn 3 Chặn. Theo luật C5, ghi còn mở và đi tiếp. Các chỗ sửa được bằng câu chữ gom vào bản sửa sau lượt 1 lớp 4.
+
+- Lớp 1 · còn mở · chấm lại 3deb31b2-6f63e556 · hồ sơ thiếu dòng lượt xác nhận chuyển tiếp của lớp 1; lớp 1 đóng ở lượt 7, lần chấm lại này chính là lượt xác nhận của nó
+- Lớp 2 · còn mở · chấm lại 3deb31b2-6f63e556 · lớp hết lượt mà bị mở lại trên đúng mã cũ thì C1 chưa ghi đường đi; lệnh đã cho chấm lại bằng BAN; sẽ sửa câu chữ ở lớp 4
+- Lớp 2 · còn mở · chấm lại 3deb31b2-6f63e556 · hãng nêu Chặn rồi vắng một lượt, khi trở lại có thể không nhận được phiếu gốc của mình; cách làm tạm: bếp trưởng gửi kèm phiếu cũ; sẽ sửa lệnh
+- Lớp 2 · còn mở · chấm lại 3deb31b2-6f63e556 · C2, C5 và luật bếp trưởng chưa thống nhất sau lần chấm lại thứ nhất và thứ hai; sẽ sửa câu chữ ở lớp 4
+
+## Lớp 4 · Nhất quán · lượt 1
+
+**Bản được chấm:** ban-gop-2 · mã 3deb31b2-6f63e556 · **Phiếu:** `luot-1-ban-gop-2-boi-codex.md` · **Bản sau khi sửa:** ban-gop-4 (quy trình 5.19)
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Luật bếp trưởng còn dặn chạy thêm lượt sau lượt 5 | Chặn | Đã sửa | Đúng, câu sót từ luật cũ. Claude và ChatGPT ở lớp 2 cũng nêu | 2 |
+| Hết lượt mà kết quả bị bác trên đúng bản cũ thì chưa có đường đi | Chặn | Đã sửa | Đúng. C1, C5 và mẫu cùng ghi: chấm lại bằng `BAN=`. Lệnh đã làm vậy | 2 |
+| Bản còn lỗi giao diện nặng vẫn được giao dùng, trái tiêu chuẩn UI/UX đã duyệt | Chặn | Đã sửa, chặt hơn | Đúng. Tách "trình được" và "dùng được"; thêm cả lỗi an toàn | 1, 2, 5 |
+| Cách ghi nguồn bản gộp khác nhau ở bốn chỗ | Nên sửa | Đã sửa | Một dòng cho mỗi bản được dùng, kèm phần được lấy | 1 |
+| Ví dụ ở phần F bỏ qua lớp 3 tới 5 | Nên sửa | Đã sửa | — | — |
+| Lớp 0 có hai tên | Nên sửa | Đã sửa | "Lớp 0 · Đề" ở mọi nơi | — |
+
+Gom sửa các góp ý còn lại của lần chấm lại thứ hai (lớp 1, 2): lượt xác nhận tính là tới hạn; hãng trở lại sau khi vắng nhận đúng phiếu mình đã nêu (sửa lệnh, có ca thử); giới hạn của mốc hết bản thử ở phần H; chi phí; câu lặp.
+
+## Lớp 4 · Nhất quán · lượt 2
+
+**Bản được chấm:** ban-gop-4 (quy trình 5.19) · **Phiếu:** `luot-2-ban-gop-4-boi-codex.md` · **Sau khi sửa:** quy trình 5.20
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| C1, C3, C5 và mẫu chưa nói rõ lúc nào ghi lại dòng đóng sau khi mở lại | Chặn | Đã sửa | Đúng. Cả ba chỗ và mẫu dùng cùng một câu | 2 |
+| "Lỗi hiển thị nặng" hẹp hơn chuẩn UI/UX | Chặn | Đã sửa | Đúng. Gồm cả trình bày khiến người đọc hiểu sai | 1, 5 |
+| Mẫu: chấm bù và gộp từ; dòng lượt xác nhận | Nên sửa | Đã sửa | — | — |
+
+## Lớp 4 · Nhất quán · lượt 3
+
+**Bản được chấm:** ban-gop-4 (quy trình 5.20) · **Phiếu:** `luot-3-ban-gop-4-boi-codex.md` · **Sau khi sửa:** quy trình 5.21
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Chấm lại hết Chặn mà chưa hãng nào chấm "Dùng được" thì đóng lại ra sao | Chặn | Đã sửa | Đúng là chưa ghi. Chọn theo điều lệnh đang làm: chấm lại đạt khi hết Chặn | 2 |
+| Hãng đã xác nhận rồi mà vắng lượt cuối vẫn bị coi là thiếu | Nên sửa | Đã sửa cả lệnh | Đúng. Xét phiếu gần nhất của từng hãng, có ca thử | 2 |
+| Phần F chưa ghi việc gửi phiếu gốc cho hãng trở lại; lớp 0 còn Chặn là đề xuất chưa phải lời Minh; tên hệ cũ ở tri thức vận hành | Nên sửa | Đã sửa | — | — |
+
+## Lớp 4 · Nhất quán · lượt 4
+
+**Bản được chấm:** ban-gop-4 (quy trình 5.21) · **Phiếu:** `luot-4-ban-gop-4-boi-codex.md` · **Sau khi sửa:** quy trình 5.22
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Phiếu "Dùng được" bị bác mà đóng lại không cần có lại | Chặn | Đã sửa | Đúng. Điều nào bị bác thì phải có lại, không thì ghi còn mở | 2 |
+| Xác nhận cũ được dùng cho bản đã đổi | Chặn | Đã sửa, quay lại cách chặt hơn | Đúng. Hãng nêu lỗi phải có phiếu ở lượt cuối. Bỏ cách nới ở bản 5.21 | 2 |
+| Gửi thêm phiếu gốc cũ hơn cho hãng trở lại | Nên sửa | Không sửa | Luật D bắt ghi lại mọi lỗi chưa đóng vào bảng của phiếu mới nhất, nên phiếu gần nhất của hãng đã có đủ lỗi còn chờ | — |
+| Bảng năm tầng chưa nói nhánh một bản làm; dòng còn mở thiếu mã đề | Nên sửa | Đã sửa, gồm cả lệnh | — | — |
+
+## Lớp 4 · Nhất quán · lượt 5
+
+**Bản được chấm:** ban-gop-4 · mã f2e260ce-2157598e (quy trình 5.22) · **Phiếu:** `luot-5-ban-gop-4-boi-codex.md` · hết lượt, đóng theo luật C5
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Bằng chứng của phiếu "Dùng được" bị bác mà C5 chỉ nói tới khi chính phiếu bị bác | Chặn | Sửa ở bản 5.23, chấm lại | Đúng. Thay các trường hợp riêng bằng một nguyên tắc: xét từng điều ở luật C3 còn căn cứ không | 2 |
+| Xác nhận cũ khi chỗ sửa đã đổi ở lần chấm lại | Chặn | Sửa ở bản 5.23, chấm lại | Cùng nguyên tắc | 2 |
+| C3 buộc gọi lại hãng dù xác nhận cũ còn đủ căn cứ | Nên sửa | Không sửa | Lượt 3 và lượt 4 của lớp này đòi hai chiều ngược nhau. Chọn chiều chặt và dễ kiểm bằng lệnh; trần 5 lượt đã giới hạn chi phí | — |
+| Khi nào ghi lại dòng đóng | Nên sửa | Đã sửa ở mẫu | — | — |
+| Số lượt ước tính | Nên sửa | Ghi rõ phép tính, giữ con số 28 | Cộng lại: 3 + 4 + 6 + 15 = 28. Phiếu tính ra 26 vì thiếu lượt chấm chéo của lớp 1 | — |
+
+- Lớp 4 · còn mở · lượt 5 · bằng chứng của phiếu "Dùng được" bị bác thì lớp có thể đóng lại mà Minh không được báo; đã sửa ở bản 5.23
+- Lớp 4 · còn mở · lượt 5 · xác nhận cũ của hãng nêu lỗi được dùng khi chỗ sửa đã đổi; đã sửa ở bản 5.23
+- Lớp 4 · đóng · ban-gop-4 · mã f2e260ce-2157598e
+
+Bản 5.23 là bản mới, nên lớp 1, 2, 4 chấm lại trên bản này trước khi mở lớp 5.
+
+## Chấm lại lớp 1, 2, 4 trên bản 5.23 · mã 77177690-e4d7a36e
+
+Claude chấm lớp 2: "Dùng được". ChatGPT: lớp 1 còn 1 Chặn, lớp 2 còn 2, lớp 4 còn 2. Sửa ở bản 5.24 rồi chấm lại.
+
+| Lỗi (phiếu) | Mức | Xử lý | Lý do |
+|---|---|---|---|
+| Lớp 1: hồ sơ thiếu lượt xác nhận chuyển tiếp | Chặn | Sẽ chạy lượt 8 có ghi dòng xác nhận, sau lần sửa cuối của lớp 7 | Đề ghi lượt này chạy sau lần sửa cuối, nên chưa tới lúc |
+| Lớp 2: lớp 0 hết lượt, chấm lại rồi mà mẫu không cho ghi dòng đóng mới | Chặn | Đã sửa | Phiếu chấm lại dùng thay dòng đóng; lệnh vốn làm vậy |
+| Lớp 2: lời Minh cho giao làm dùng lại được cho đề khác | Chặn | Đã sửa cả lệnh | Đúng, quan trọng. Lời Minh gắn với đúng mã đề, có ca thử |
+| Lớp 4: có phiếu đúng bản chưa chắc đã xác nhận từng lỗi | Chặn | Đã sửa | Phiếu phải ghi trạng thái từng Chặn; lệnh tự gọi lại hãng đã nêu, có ca thử |
+| Lớp 4: mẫu chỉ ghi còn mở từ lần chấm lại thứ hai | Chặn | Đã sửa | — |
+| Chi phí chưa có dữ liệu thật; nguồn bản gộp; trạng thái chờ Minh chốt; sơ đồ; căn cứ trùng bản chấm | Nên sửa, Gợi ý | Đã sửa | — |
+
+## Chấm lại lớp 1, 2, 4 trên bản 5.24 · mã 03d17fd6-6ab291ca · tới hạn
+
+Claude chấm lớp 2: "Dùng được". ChatGPT: mỗi lớp 1 Chặn. Ghi còn mở theo luật C5; phần sửa gom vào bản sau lượt 1 lớp 5.
+
+- Lớp 1 · còn mở · chấm lại 03d17fd6-6ab291ca · lượt xác nhận chuyển tiếp của lớp 2 (lượt 19) chạy trước lần sửa cuối, nên không phải bằng chứng cho bản trình; bằng chứng cho bản trình là phiếu chấm lại trên đúng mã cuối
+- Lớp 2 · còn mở · chấm lại 03d17fd6-6ab291ca · lớp còn lượt mà chấm lại bằng BAN thì chưa nói phải xét lại xác nhận của hãng nêu lỗi; sẽ sửa câu chữ ở C2
+- Lớp 4 · còn mở · chấm lại 03d17fd6-6ab291ca · luật C3 và sơ đồ chưa nhắc điều kiện phần mới phải đủ 3 lượt; lệnh đã ép; sẽ sửa câu chữ ở C3
+
+## Lớp 5 · An toàn · lượt 1
+
+**Bản được chấm:** ban-gop-4 · mã 03d17fd6-6ab291ca · **Phiếu:** `luot-1-ban-gop-4-boi-codex.md` · **Bản sau khi sửa:** ban-gop-5 (quy trình 5.25)
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Minh cho chạy thử chưa nêu tài liệu nào được gửi, hãng nào được nhận | Chặn | Đã sửa, lệnh ép | Đúng, và là lỗi an toàn quan trọng nhất tìm được. Có dòng Phạm vi gửi mới gọi AI, hãng ngoài dòng bị từ chối, có ca thử | 1, 2, 4 |
+| AI nhận cả tài liệu không cần dùng; quyền đọc ngoài bản sao | Nên sửa | Sửa phần đầu, phần sau thành việc sau | Bản sao chỉ gồm luật, tiêu chuẩn, mẫu, lệnh và nguồn ở mục 8, có ca thử. Giới hạn quyền đọc cần cài đặt máy: `viec-sau.md` mục 6 | — |
+| Mẫu bàn giao dặn để mật khẩu trong file tạo dữ liệu | Nên sửa | Đã sửa | Đúng | — |
+
+Gom sửa phần còn lại của lần chấm lại lớp 1, 2, 4 trên bản 5.24: xét lại căn cứ ở mọi lần chấm lại; điều kiện phần mới nằm trong luật C3; lớp 6 luôn chụp lại; dòng 2 bảng C2 thêm lớp 7; phần G, H; luật bếp trưởng phần D; phép tính chi phí; mẫu.
+Claude đề nghị chỉ tính "Dùng được" của hãng khác Claude: không sửa, vì Minh đã chốt "ít nhất một hãng"; C3 ghi lý do.
+
+## Lớp 5 · An toàn · lượt 2
+
+**Bản được chấm:** ban-gop-5 (quy trình 5.25) · **Phiếu:** `luot-2-ban-gop-5-boi-codex.md` · **Sau khi sửa:** quy trình 5.26
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Dòng phạm vi gửi ghi hãng mà lời Minh không nhắc tới | Chặn | Đã sửa | Đúng. Lời Minh phải nói tới từng hãng. Dòng của việc này đã dẫn lời Minh cho cả hai hãng; mọi file của việc đều đã công khai | 1, 2, 4 |
+| Đưa SOP nội bộ lên repo công khai chưa có điểm Minh duyệt | Chặn | Đã sửa | Đúng, và áp ngay cho việc ERP. Quy trình A, `AGENTS.md` mục 4, tiêu chuẩn an toàn. Thêm `viec-sau.md` mục 7 để Minh chọn nơi để tài liệu | 1, 2, 4 |
+| Quyền đọc của tiến trình còn rộng | Nên sửa | Ghi điều kiện tạm, cấu hình máy là việc sau | Trong thời gian thử chỉ chạy nơi không có dữ liệu nhạy cảm thật | — |
+
+## Lớp 5 · An toàn · lượt 3
+
+**Bản được chấm:** ban-gop-5 (quy trình 5.26) · **Phiếu:** `luot-3-ban-gop-5-boi-codex.md` · **Sau khi sửa:** quy trình 5.27
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Lời Minh về vai trò bị dùng làm lời cho phép gửi | Chặn | Đã sửa | Đúng, và dòng của việc này đã mắc đúng lỗi đó. Nay cho phép theo từng cặp hãng và nhóm tài liệu. Căn cứ của việc này là nội dung đã công khai | 1, 2, 4 |
+| File công khai đang sửa thêm vẫn được coi là công khai | Chặn | Đã sửa | Đúng. Chỉ đúng nội dung đã đẩy lên mới tính. Ở việc này, các lượt từ 18/12/2026 17:24 đều đẩy lên trước khi chấm. Trước giờ đó, hồ sơ của các lượt đầu được gửi cho ChatGPT khi chưa đẩy lên; nội dung không có dữ liệu nhạy cảm và nay đã công khai | 1, 2, 4 |
+| Thư mục sạch trên máy chung chưa đủ | Nên sửa | Đã sửa | Đòi máy hoặc tài khoản máy riêng | — |
+
+## Lớp 5 · An toàn · lượt 4
+
+**Bản được chấm:** ban-gop-5 (quy trình 5.27) · **Phiếu:** `luot-4-ban-gop-5-boi-codex.md` · **Sau khi sửa:** quy trình 5.28
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Gọi thử AI ngay trong thư mục repo trước khi qua cổng dữ liệu | Chặn | Đã sửa | Đúng. Gọi từ thư mục rỗng, chỉ gọi hãng đã được phép | 2 |
+| Hồ sơ thiếu commit cho từng lượt; các lượt gửi trước khi công khai | Nên sửa | Đã sửa lệnh, ghi rõ phần không xác nhận được | Từ nay sổ chạy ghi commit lúc gửi. Với việc này: các phiếu trước 17:24 ngày 18/12/2026 (lớp 0 lượt 1 tới 8, lớp 1 lượt 1, lớp 2 lượt 2 tới 4) gửi cho ChatGPT và Claude khi bản sửa chưa đẩy lên. Căn cứ lúc đó là Minh nhờ Mun soi chính bản này; nội dung không có dữ liệu nhạy cảm. Các lượt sau chạy ngay sau khi đẩy, commit tra được theo giờ trong Git | — |
+| Quyền đọc, ghi của tiến trình | Nên sửa | Thêm phép thử bằng file giả | Cấu hình máy vẫn là `viec-sau.md` mục 6 | — |
+
+## Lớp 5 · An toàn · lượt 5
+
+**Bản được chấm:** ban-gop-5 · mã 940fa617-ad88a055 (quy trình 5.28) · **Phiếu:** `luot-5-ban-gop-5-boi-codex.md` · hết lượt, đóng theo luật C5
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Gọi CLI thật rồi mới kiểm máy có đọc rộng không | Chặn | Sửa ở bản 5.29, chấm lại | Đúng. Kiểm máy bằng tay trước, rồi ghi phạm vi, rồi mới gọi | 2 |
+| Lỗi an toàn chưa được xác nhận vẫn có thể giao dùng | Chặn | Sửa ở bản 5.29, chấm lại | Đúng | 1, 2 |
+| Hai dòng Phạm vi gửi của việc này trái với phần xử lý lượt 4 | Nên sửa | Đã sửa, ghi rõ phần không xác nhận được | — | — |
+| Giới hạn quyền đọc, ghi của tiến trình | Nên sửa | Việc sau | `viec-sau.md` mục 6 | — |
+
+- Lớp 5 · còn mở · lượt 5 · gọi thử AI trước khi kiểm máy; đã sửa ở bản 5.29
+- Lớp 5 · còn mở · lượt 5 · lỗi an toàn chưa được hãng nêu xác nhận vẫn có thể giao dùng; đã sửa ở bản 5.29
+- Lớp 5 · đóng · ban-gop-5 · mã 940fa617-ad88a055
+
+Bản 5.29 là bản mới, nên lớp 1, 2, 4, 5 chấm lại trên bản này trước khi lập bản cuối.
+
+## Chấm lại lớp 1, 2, 4, 5 trên bản 5.29 · mã 6434ba4e-d3c64d9f
+
+Claude chấm lớp 2: "Dùng được". ChatGPT: lớp 1 còn 1 Chặn, lớp 2 còn 2, lớp 4 còn 1, lớp 5 còn 1. Sửa ở bản 5.30 rồi chấm lại.
+
+| Lỗi (phiếu) | Mức | Xử lý | Lý do |
+|---|---|---|---|
+| Lớp 5: CLI đọc được tài liệu chưa cho phép gửi cho hãng đó | Chặn | Đã sửa | Đúng. Chưa khoá được quyền đọc thì chỉ chạy với nội dung công khai, hoặc trên máy mà mọi tài liệu đều được phép gửi cho mọi hãng |
+| Lớp 4: kiểm máy vượt phạm vi `AGENTS.md` mục 5 | Chặn | Đã sửa | Đúng. Minh hoặc người quản lý máy xác nhận |
+| Lớp 2: đề đổi sau bước làm thì đi tiếp ra sao | Chặn | Đã sửa | Đúng. Hai nhánh rõ ràng |
+| Lớp 2: Chặn nêu ở lần chấm lại chưa đòi hãng đó xác nhận | Chặn | Đã sửa | Đúng |
+| Lớp 1: lượt xác nhận của lớp 2 chạy trước lần sửa cuối | Chặn | Ghi còn mở, trình Minh | Không chạy lại được: đề cho đúng một lượt. Bằng chứng cho bản cuối là phiếu chấm lại trên đúng mã cuối |
+| Claude: đề thô tới tay Claude trước cổng dữ liệu | Nên sửa | Đã sửa | Đúng. Minh che trước khi đưa |
+| Lượt lỗi cài và số hãng; lớp 6, 7 có chờ nhau không; lớp 1 cần tới lượt 4; "chấm mù" | Nên sửa | Đã sửa | — |
+| Sổ gửi theo từng file | Nên sửa | Không sửa | Mã bản, mã đề (gồm nguồn) và commit lúc gửi đã đủ để lần lại nội dung đã gửi |
+
+Bếp trưởng tự xem bản hiển thị ở hai khổ và sửa trước khi mở lớp 6: sơ đồ năm tầng chữ quá nhỏ, sơ đồ lượt và ghi chú trong khối lệnh bị cắt ở mép phải, luật C1 là một khối chữ dài.
+
+## Chấm lại lớp 1, 2, 4, 5 trên bản 5.30 · mã 2e47688a-e1459ce8 · tới hạn
+
+Ghi còn mở theo luật C5. Phần sửa gom vào bản sau lượt 1 lớp 6 và 7.
+
+- Lớp 1 · còn mở · chấm lại 2e47688a-e1459ce8 · lượt xác nhận chuyển tiếp của lớp 2 đã dùng trước lần sửa cuối; cần Minh cho biết chấp nhận phiếu chấm lại trên mã cuối thay thế không
+- Lớp 2 · còn mở · chấm lại 2e47688a-e1459ce8 · lớp còn lượt mà hai lần chấm lại đều còn Chặn thì chưa được đi tiếp; sẽ sửa C5
+- Lớp 2 · còn mở · chấm lại 2e47688a-e1459ce8 · nhánh giữ bản làm khi đề đổi chưa khớp giữa phần B, C7 và F; sẽ sửa
+- Lớp 4 · còn mở · chấm lại 2e47688a-e1459ce8 · như lớp 2, lớp còn lượt mà đi tiếp; sẽ sửa C5
+- Lớp 4 · còn mở · chấm lại 2e47688a-e1459ce8 · như lớp 2, nhánh giữ bản làm khi đề đổi; sẽ sửa
+- Lớp 5 · còn mở · chấm lại 2e47688a-e1459ce8 · điều kiện quyền đọc phải áp từ lần gọi thử đầu tiên và tính cả file ghi nhớ của CLI; sẽ sửa phần F
+- Lớp 5 · còn mở · chấm lại 2e47688a-e1459ce8 · thêm nội dung nội bộ vào file đã công khai cũng phải Minh duyệt; sẽ sửa phần A và AGENTS.md
+
+## Lớp 6 · Giao diện · lượt 1
+
+**Bản được chấm:** ban-cuoi · mã 2e47688a-e1459ce8 (quy trình 5.30) · **Phiếu:** `luot-1-ban-cuoi-boi-claude.md`, `luot-1-ban-cuoi-boi-codex.md` · **Sau khi sửa:** quy trình 5.31
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Cả hai: `<file>` và `<ban-a>` trong mẫu tổng hợp biến mất khi hiển thị (ChatGPT: Chặn, Claude: Nên sửa) | Chặn | Đã sửa | Đúng. Mọi dòng mẫu đưa vào khung mã; soát cả `mau/phieu-cham.md` | 4 |
+| Claude: chữ trong sơ đồ lượt dưới 12 px trên điện thoại | Nên sửa | Đã sửa | Gộp nhánh thành một ô điều kiện | — |
+| Claude: chi phí nằm sâu ở phần B | Nên sửa | Đã sửa | Đưa lên đoạn đầu; phần B thành bảng | — |
+| ChatGPT: cột người chấm khuất bên phải trên điện thoại (Claude: Gợi ý) | Nên sửa | Đã sửa | Đưa thành cột thứ hai, thêm câu dặn kéo ngang. GitHub không cho giữ cột khi cuộn | — |
+| ChatGPT: lệnh dài bị cắt trên điện thoại | Nên sửa | Đã sửa | Đặt tên ngắn cho lệnh và thư mục việc | — |
+| Claude: đoạn dài ở C2, phần B; đuôi ảnh | Gợi ý | Đã sửa | — | 7 |
+
+## Lớp 7 · Văn phong · lượt 1
+
+**Bản được chấm:** ban-cuoi · mã 2e47688a-e1459ce8 · **Phiếu:** `luot-1-ban-cuoi-boi-codex.md` · không có Chặn
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| "`kiem` xác nhận qua đủ các lớp" dễ hiểu là đều đạt; "gộp các lớp lại"; câu dồn ở phần F; tên cột "Minh"; câu "một lượt làm đọc xong" | Nên sửa | Đã sửa cả năm | Đúng | 0 (vì `quy-trinh/ra-de.md` đổi) |
+
+Gom sửa các điều còn mở của lần chấm lại trên bản 5.30: lớp còn lượt thì phải dùng lượt, lệnh cũng sửa theo; nhánh dùng lại bản làm có dòng riêng; quyền đọc áp từ lần gọi thử; duyệt công khai theo nội dung, không theo file.
+
+## Chấm lại lớp 0 · mã 7d69a7b2-da69e734 · lần một
+
+`quy-trinh/ra-de.md` đổi nên lớp 0 chấm lại. ChatGPT: 1 Chặn.
+
+| Lỗi | Mức | Xử lý | Lý do |
+|---|---|---|---|
+| Tiêu chí chưa bắt kiểm hai điều kiện đóng trước hạn | Chặn | Đã sửa đề | Đúng. Hai ca đã có sẵn trong bài thử, nay thành tiêu chí |
+| Ngoại lệ lớp 0 còn Chặn; ca liền mạch bằng AI giả | Nên sửa | Đã sửa đề | Bài thử đã có cả hai |
+
+## Chấm lại lớp 0 · mã 3c2a1cd4-da69e734 · lần hai, tới hạn
+
+Giữ nguyên đề. Hai góp ý Nên sửa (ngoại lệ chuyển tiếp là đề xuất của bếp trưởng; chi phí bước làm) được nêu khi trình Minh.
+
+- Lớp 0 · còn mở · chấm lại 3c2a1cd4-da69e734 · đề chưa có tiêu chí cho ca phiếu "Dùng được" nằm ở bản cũ; hậu quả: người nghiệm thu chỉ đọc đề có thể bỏ sót; lệnh đã xét phiếu của lượt cuối, có ca thử thiếu "Dùng được" trước hạn và tới hạn
+
+## Lớp 6 · Giao diện · lượt 2
+
+**Bản được chấm:** ban-cuoi (quy trình 5.31) · **Phiếu:** `luot-2-ban-cuoi-boi-claude.md`, `luot-2-ban-cuoi-boi-codex.md` · cả hai kết luận "Dùng được", không có Chặn · **Sau khi sửa:** quy trình 5.32
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Cả hai: dòng mẫu trong khung mã bị cắt ở điện thoại | Nên sửa | Đã sửa | Nhãn ngắn trong khung, giải nghĩa ngay dưới khung | 7 |
+| ChatGPT: lời dặn kéo ngang nằm sau bảng; chú thích lệnh bị cắt; sơ đồ hỏi "bốn điều" trước khi có dòng đóng | Nên sửa | Đã sửa | — | — |
+| Claude: gạch dài ở C5 | Gợi ý | Đã sửa | Tách thành từng nhánh | 7 |
+| Claude: sơ đồ năm tầng để trống bên phải trên máy tính; bảng góp ý hẹp trên điện thoại | Gợi ý | Giữ, thêm lời dặn kéo ngang | Đổi hướng ngang thì chữ lại nhỏ trên điện thoại | — |
+
+## Lớp 7 · Văn phong · lượt 2
+
+**Bản được chấm:** ban-cuoi (quy trình 5.31) · **Phiếu:** `luot-2-ban-cuoi-boi-codex.md` · không có Chặn
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Lượt tiếp theo chấm bản nào; ghi còn mở rồi đóng khi nào; "nhiều nhất khoảng 75"; điều kiện gọi AI gộp chung; mẫu kết quả ghi "duyệt" cả khi trả lại; phần đầu thiếu ngoại lệ | Nên sửa | Đã sửa cả sáu | Đúng | 2 |
+
+## Lớp 6 · Giao diện · lượt 3
+
+**Bản được chấm:** ban-cuoi (quy trình 5.32) · **Phiếu:** `luot-3-ban-cuoi-boi-claude.md`, `luot-3-ban-cuoi-boi-codex.md` · cả hai kết luận "Dùng được", không có Chặn · Chưa đóng, vì lớp 7 có lỗi Chặn phải sửa trên cùng bản · **Sau khi sửa:** quy trình 5.33
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| ChatGPT: sơ đồ lượt thiếu điều kiện hãng nêu Chặn xác nhận | Nên sửa | Đã sửa | Ô hỏi dẫn về luật C3, điều kiện ghi ngay dưới sơ đồ | 2, 7 |
+| ChatGPT: khung "Mỗi lượt" khuất tên phiếu và cột cuối | Nên sửa | Đã sửa | Đưa dòng "Bản được chấm" ra ngoài khung, dặn kéo ngang | — |
+| ChatGPT: bảng A, B khuất cột bên phải | Nên sửa | Sửa một phần | Rút gọn tiêu đề cột; giữ câu hỏi đứng trước căn cứ ở bảng B, vì người đọc cần biết lớp hỏi gì trước | — |
+| Claude: bảng G và bảng lỗi trong `mau/ket-qua.md` chưa có lời dặn | Gợi ý | Đã sửa | — | — |
+| Claude: chữ phụ trong sơ đồ sát ngưỡng 12 px | Gợi ý | Không sửa | Vẫn đọc được, phóng to được | — |
+
+## Lớp 7 · Văn phong · lượt 3
+
+**Bản được chấm:** ban-cuoi (quy trình 5.32) · **Phiếu:** `luot-3-ban-cuoi-boi-codex.md`
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| C5 chỉ sai tên file cho lớp 6, 7 khi còn lượt | Chặn | Đã sửa | Ghi tên file theo từng lớp | 2 |
+| Sơ đồ lượt; mã trong `ket-qua.md` khi trả lại; "sau khi Minh duyệt" ở `ra-de.md` và bảng điểm | Nên sửa | Đã sửa cả ba | Đúng | 0, 2 |
+
+## Chấm lại lớp 0 trên `ra-de.md` sửa theo lượt 3 lớp Văn phong
+
+Phiếu `cham-lai-3c2a1cd4-125cbc8a-de-bai-boi-codex.md`: 1 Chặn, 2 Nên sửa. Lớp đã hết lượt, đây là lần chấm lại thứ hai trở đi, nên ghi còn mở và giữ nguyên đề.
+
+- Lớp 0 · còn mở · chấm lại 3c2a1cd4-125cbc8a · tiêu chí của đề chưa có ca lượt 5 không còn Chặn mà cũng chưa hãng nào chấm "Dùng được"; hậu quả: người nghiệm thu chỉ đọc đề có thể bỏ sót; lệnh đã đòi dòng còn mở cho điều này và có ca thử

@@ -1,10 +1,10 @@
 # Tri thức nghề: vận hành · MagentX
 
-**Phiên bản 1.1 · Cập nhật gần nhất: 18/12/2026**
+**Phiên bản 1.2 · Cập nhật gần nhất: 19/12/2026**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
-Loại việc đầu tiên Superthinking tập trung làm giỏi: hệ điều hành của công ty, đích là ERP MagentX. Bếp trưởng đọc file này khi ra đề, phụ bếp đọc khi chấm lớp 3 · Chuyên môn.
+Loại việc đầu tiên hệ thống nhiều AI của MagentX tập trung làm giỏi: hệ điều hành của công ty, đích là ERP MagentX. Bếp trưởng đọc file này khi ra đề, phụ bếp đọc khi chấm lớp 3 · Chuyên môn.
 
 ## A. Bản đồ tầng Hệ điều hành
 
@@ -58,5 +58,6 @@ Bản khởi đầu do Claude soạn từ thực hành quản trị phổ biến
 
 ## Nhật ký
 
+- 19/12/2026 · 1.2 · Bỏ tên hệ cũ ở câu mở đầu.
 - 18/12/2026 · 1.1 · Đổi "vòng 2" thành lớp 3 · Chuyên môn theo quy trình 3.0.
 - 18/12/2026 · 1.0 · Bản đầu: bản đồ tầng Hệ điều hành từ ảnh Minh gửi, 11 chuẩn chuyên môn khởi đầu cho vòng 2.
