@@ -27,7 +27,7 @@ BUOC="${1:-}"
 VIEC="${2:-}"
 LOP="${3:-}"
 SO_LUOT=3      # số lượt tối thiểu của mỗi lớp
-TOI_DA=5       # còn Chặn chừng này lượt liền thì phải thu hẹp phạm vi (luật C5)
+TOI_DA=5       # đủ chừng này lượt mà còn Chặn thì ghi lỗi còn mở rồi đóng (luật C5)
 
 loi() { echo "Lỗi: $*" >&2; exit 1; }
 # Máy đặt ngôn ngữ C thì grep coi chữ Việt là dữ liệu nhị phân và không in dòng khớp. -a tắt việc đó.
@@ -231,6 +231,26 @@ het_chan() { # <file .can>: mọi phiếu đúng khung và không còn Chặn
   while read -r ten k _; do n="$(chan_trong "$d/$ten")" && [ "$n" = 0 ] || return 1; done < "$1"
 }
 
+# Ít nhất một hãng ở lượt này kết luận "Dùng được" (luật C3).
+co_dung_duoc() {
+  local d ten k; d="$(dirname "$1")"
+  while read -r ten k _; do
+    awk '/^## /{t=($0 ~ /^## Kết luận/); next} t && NF {gsub(/[*_]/,""); sub(/^[ ]+/,""); print; exit}' "$d/$ten" | grep -q '^Dùng được' && return 0
+  done < "$1"; return 1
+}
+
+# dat_chan <lớp> <file .can> <nhãn> <1 nếu đã tới hạn>: hết Chặn; hoặc đã tới hạn và mỗi lỗi Chặn có một dòng "còn mở".
+dat_chan() {
+  het_chan "$2" && return 0
+  [ "$4" = 1 ] || return 1
+  local d ten k c tong=0; d="$(dirname "$2")"
+  while read -r ten k _; do c="$(chan_trong "$d/$ten")" || return 1; tong=$((tong+c)); done < "$2"
+  [ "$(grep -c "^- Lớp $1 · còn mở · $3 · ." "$TH" 2>/dev/null || true)" -ge "$tong" ]
+}
+toi_han_luot() { [ $(($2 - $(moc_luot "$1") + 1)) -ge "$TOI_DA" ] && echo 1 || echo 0; }
+# Chấm lại tới lần thứ hai mà còn Chặn cũng là tới hạn.
+toi_han_lai() { [ "$(ls "$VIEC/cham/lop-$1"/cham-lai-*.can 2>/dev/null | wc -l | tr -d ' ')" -ge 2 ] && echo 1 || echo 0; }
+
 luot_cuoi() { # <lớp>: số lượt lớn nhất đã mở, 0 nếu chưa có
   local f n max=0
   for f in "$VIEC/cham/lop-$1"/luot-*.can; do
@@ -249,7 +269,8 @@ duoc_bo() { [ "$1" = 3 ] && [ -f "$TH" ] && ! sed -n '/^## 8\./,$p' "$VIEC/de-ba
 # Phần mới thêm giữa lớp thì tính lượt từ lúc thêm (luật C7).
 moc_luot() { local m; m="$(sed -n "s/^- Lớp $1 · tính lượt từ \([0-9]*\) · ..*/\1/p" "$TH" 2>/dev/null | sort -n | tail -1)"; echo "${m:-1}"; }
 
-# Lớp đóng: đủ số lượt kể từ phần mới nhất, lượt nào cũng đủ phiếu, lượt cuối không còn Chặn,
+# Lớp đóng: đủ số lượt kể từ phần mới nhất, lượt nào cũng đủ phiếu; lượt cuối không còn Chặn và có ít nhất
+# một hãng chấm Dùng được, hoặc đã đủ 5 lượt và mọi Chặn còn lại được ghi là còn mở;
 # và dòng đóng mang đúng mã phiên bản đã chấm ở lượt cuối.
 lop_da_dong() {
   duoc_bo "$1" && return 0
@@ -257,11 +278,12 @@ lop_da_dong() {
   [ $((n - $(moc_luot "$1") + 1)) -ge "$SO_LUOT" ] || return 1
   for ((i=1; i<=n; i++)); do du_phieu "$(can_cua "$1" "$i")" && dung_khung "$(can_cua "$1" "$i")" || return 1; done
   # Dòng cuối cùng về trạng thái lớp phải là dòng đóng; dòng "mở lại" sau đó làm kết quả cũ hết dùng được.
-  het_chan "$(can_cua "$1" "$n")" && grep -E "^- Lớp $1 · (đóng|mở lại) · " "$TH" 2>/dev/null | tail -1 | grep -q "^- Lớp $1 · đóng · .*mã $(khoa_luot "$1" "$n")\$"
+  local c h; c="$(can_cua "$1" "$n")"; h="$(toi_han_luot "$1" "$n")"
+  dat_chan "$1" "$c" "lượt $n" "$h" && { [ "$h" = 1 ] || co_dung_duoc "$c"; } && grep -E "^- Lớp $1 · (đóng|mở lại) · " "$TH" 2>/dev/null | tail -1 | grep -q "^- Lớp $1 · đóng · .*mã $(khoa_luot "$1" "$n")\$"
 }
 
 # Mã này có phiếu chấm lại còn dở hoặc còn Chặn: kết quả cũ của mã đó không dùng được nữa.
-bi_bac() { local c="$VIEC/cham/lop-$1/cham-lai-$2.can"; [ -f "$c" ] && ! { du_phieu "$c" && het_chan "$c"; }; }
+bi_bac() { local c="$VIEC/cham/lop-$1/cham-lai-$2.can"; [ -f "$c" ] && ! { du_phieu "$c" && dat_chan "$1" "$c" "chấm lại ${2%%-*}" "$(toi_han_lai "$1")"; }; }
 
 # moc <lớp>: mã phiên bản duy nhất được dùng làm gốc đối chiếu, là lần chấm sạch gần nhất của lớp:
 # lượt đóng, hoặc lần chấm lại sau đó. Lớp đang bị đòi chấm lại thì không có gốc nào.
@@ -529,13 +551,12 @@ chuan_bi() {
     local tinh=$((luot - $(moc_luot "$lop") + 1))
     if [ "$tinh" -gt "$SO_LUOT" ] && [ "$n" != "$luot" ] && ! dang_mo_lai "$lop" && ! grep -q "^- Lớp $lop · mở lượt $luot · ." "$TH"; then
       [ "$(khoa_luot "$lop" "$n")" != "$(khoa "$lop" "$file")" ] \
-        || loi "lớp $lop đã đủ lượt trên đúng bản này. Không còn Chặn thì ghi dòng đóng. Còn Chặn thì sửa bản, hoặc đổi người, đổi căn cứ và ghi dòng \"- Lớp $lop · mở lượt $luot · <đã đổi gì>\"."
+        || loi "lớp $lop đã đủ lượt trên đúng bản này. Hết Chặn và có hãng chấm Dùng được thì ghi dòng đóng. Còn Chặn thì sửa bản, hoặc đổi người, đổi căn cứ và ghi dòng \"- Lớp $lop · mở lượt $luot · <đã đổi gì>\"."
     fi
-    # Trần: 5 lượt liên tiếp còn Chặn, tính từ lượt sạch gần nhất hoặc từ lần thu hẹp gần nhất.
-    if [ "$n" != "$luot" ] && ! het_chan "$(can_cua "$lop" "$n")"; then
-      local i chuoi=0 hep; hep="$(sed -n "s/^- Lớp $lop · thu hẹp · lượt \([0-9]*\) · ..*/\1/p" "$TH" | sort -n | tail -1)"
-      for ((i=n; i>=${hep:-1}; i--)); do if het_chan "$(can_cua "$lop" "$i")"; then break; fi; chuoi=$((chuoi+1)); done
-      [ "$chuoi" -lt "$TOI_DA" ] || loi "lớp $lop còn Chặn $chuoi lượt liền. Theo luật C5: thu hẹp phạm vi, rồi ghi dòng \"- Lớp $lop · thu hẹp · lượt $luot · <đã tách phần nào, ghi việc sau ở đâu>\"."
+    # Trần (Minh chốt 19/12/2026): đủ 5 lượt mà lượt cuối còn Chặn thì không chấm thêm, ghi lỗi còn mở rồi đóng.
+    if [ "$n" != "$luot" ] && ! dang_mo_lai "$lop" && ! het_chan "$(can_cua "$lop" "$n")"; then
+      [ $((n - $(moc_luot "$lop") + 1)) -lt "$TOI_DA" ] \
+        || loi "lớp $lop đã đủ $TOI_DA lượt mà còn Chặn. Theo luật C5: giữ nguyên bản, ghi mỗi lỗi một dòng \"- Lớp $lop · còn mở · lượt $n · <lỗi>\", rồi ghi dòng đóng."
     fi
   fi
   if [ -z "$ds" ]; then
@@ -568,7 +589,8 @@ mo_cheo() {
 # Lớp đã đủ lượt, hết Chặn trên đúng bản hiện tại: không cần chạy thêm.
 xong_tren_ban() { # <lớp> <file bản>
   local n; n="$(luot_cuoi "$1")"
-  [ $((n - $(moc_luot "$1") + 1)) -ge "$SO_LUOT" ] && du_phieu "$(can_cua "$1" "$n")" && het_chan "$(can_cua "$1" "$n")" \
+  [ $((n - $(moc_luot "$1") + 1)) -ge "$SO_LUOT" ] && du_phieu "$(can_cua "$1" "$n")" && dat_chan "$1" "$(can_cua "$1" "$n")" "lượt $n" "$(toi_han_luot "$1" "$n")" \
+    && { [ "$(toi_han_luot "$1" "$n")" = 1 ] || co_dung_duoc "$(can_cua "$1" "$n")"; } \
     && [ "$(khoa_luot "$1" "$n")" = "$(khoa "$1" "$2")" ]
 }
 dang_do() { local n; n="$(luot_cuoi "$1")"; [ "$n" -gt 0 ] && ! du_phieu "$(can_cua "$1" "$n")"; }
@@ -754,6 +776,7 @@ buoc_kiem() {
   so_chay "kiểm · đủ điều kiện · mã $m"
   echo "Đủ điều kiện · ban-cuoi.md · mã $m"
   grep '^- Lớp 3 · không áp dụng' "$TH" || true
+  if grep -q '^- Lớp [0-7] · còn mở · ' "$TH"; then echo "Lỗi Chặn còn mở, chép vào ket-qua.md để Minh thấy khi duyệt:"; grep '^- Lớp [0-7] · còn mở · ' "$TH"; fi
   local l k; for l in 1 2 3 4 5 6 7; do
     k="$(khoa "$l" "$file")"
     if ! duoc_bo "$l" && [ "$(khoa_luot "$l" "$(luot_cuoi "$l")")" != "$k" ] && [ ! -f "$VIEC/cham/lop-$l/cham-lai-$k.can" ]; then

@@ -21,7 +21,7 @@ if [ -n "${DOI:-}" ]; then echo "đổi giữa chừng" >> "$DOI"; fi
 if printf '%s' "$de" | grep -q 'đối chiếu hai phiên bản'; then
   { echo "Dòng thay đổi: ${DONG:-0}"; echo "| Lớp | Kết luận | Căn cứ |"; echo "|---|---|---|"; for l in 1 2 3 4 5 6 7; do echo "| $l | ${DC:-Giữ} | x |"; done; } > "$ra"; exit 0
 fi
-{ echo "**Ảnh đã xem:**"; [ -z "${SOT:-}" ] || { echo "## Căn cứ"; echo "Mẫu dòng Ảnh đã xem:"; }; for a in $(ls anh 2>/dev/null); do if [ "$a" = "${QUEN:-}" ]; then echo "$a · không mở được (chưa ghi được: $a · đã mở)"; elif [ "$a" = "${VIDU:-}" ]; then echo "Ví dụ: $a · đã mở"; else echo "$a · đã mở"; fi; done; echo "## Lỗi của bản này"
+{ echo "**Ảnh đã xem:**"; [ -z "${SOT:-}" ] || { echo "## Căn cứ"; echo "Mẫu dòng Ảnh đã xem:"; }; for a in $(ls anh 2>/dev/null); do if [ "$a" = "${QUEN:-}" ]; then echo "$a · không mở được (chưa ghi được: $a · đã mở)"; elif [ "$a" = "${VIDU:-}" ]; then echo "Ví dụ: $a · đã mở"; else echo "$a · đã mở"; fi; done; echo "## Kết luận"; echo "**${KL:-Dùng được}.** x"; echo "## Lỗi của bản này"
   if [ -n "${THUA:-}" ]; then echo "| Mức | Vị trí | Lỗi | Căn cứ | Cách sửa |"; echo "|---|---|---|---|---|"; echo "| Chặn | — | Không có | — | — | ${THUA#1}"; KHUNG=sai; fi
   if [ -n "${GACHSAI:-}" ]; then echo "| Mức | Vị trí | Lỗi | Căn cứ | Cách sửa |"; echo "|---|---|x|---|---|"; echo "| Chặn | — | Không có | — | — |"; KHUNG=sai; fi
   if [ -n "${GACH:-}" ]; then echo "| Mức | Vị trí | Lỗi | Căn cứ | Cách sửa |"; echo "| Chặn | — | Không có | — | — |"; KHUNG=sai; fi
@@ -106,10 +106,10 @@ duoc "sửa file giữa lúc chấm" env DOI="$T/repo/$V/ban-gop-2.md" "$R" cham
 echo "- Lớp 3 · không áp dụng · không có file tri thức" >> "$V/tong-hop.md"
 tu_choi "đóng trên bản bị sửa giữa lúc chấm" "lớp 2 chưa đóng" cham 4
 duoc "lớp 2 lượt 4 còn Chặn" env CHAN=1 "$R" cham "$V" 2; ghi 2 4; dong 2 ban-gop-2
-tu_choi "đóng khi còn Chặn" "lớp 2 chưa đóng" cham 4
+tu_choi "đóng khi còn Chặn" "lớp 2 chưa đóng" cham 4; echo "- Lớp 2 · còn mở · lượt 4 · x" >> "$V/tong-hop.md"; tu_choi "ghi còn mở trước lượt 5 thì không được" "lớp 2 chưa đóng" cham 4
 tu_choi "lượt 5 khi bản chưa đổi" "đã đủ lượt trên đúng bản này" cham 2
-echo "- Lớp 2 · mở lượt 5 · đổi người chấm" >> "$V/tong-hop.md"; duoc "lượt 5 có ghi lý do" env CHAN=1 "$R" cham "$V" 2; ghi 2 5
-echo "sửa 2b" > "$V/ban-gop-2.md"; echo "- Lớp 2 · mở lượt 6 · đổi người" >> "$V/tong-hop.md"; duoc "lượt 6: mới 2 lượt liền còn Chặn" cham 2; ghi 2 6; dong 2 ban-gop-2
+echo "- Lớp 2 · mở lượt 5 · đổi người chấm" >> "$V/tong-hop.md"; duoc "lượt 5 có ghi lý do" cham 2; ghi 2 5
+echo "sửa 2b" > "$V/ban-gop-2.md"; echo "- Lớp 2 · mở lượt 6 · đổi người" >> "$V/tong-hop.md"; duoc "lượt 6 chạy được vì lượt 5 đã sạch" cham 2; ghi 2 6; dong 2 ban-gop-2
 echo "- Lớp 2 · tính lượt từ 5 · phần mới nữa" >> "$V/tong-hop.md"; tu_choi "phần mới chưa đủ 3 lượt" "lớp 2 chưa đóng" cham 4
 sed -i.bak '/tính lượt từ 5/d' "$V/tong-hop.md"
 
@@ -226,9 +226,14 @@ dung "bù phiếu dùng lại bộ bằng chứng của lượt" test "$(grep 'b
 echo "- Lớp 1 · tính lượt từ 4 · phần mới" >> "$V/tong-hop.md"; ghi 1 1
 for i in 2 3 4 5 6 7 8; do echo "$i" >> "$V/ban-gop-1.md"; duoc "lượt $i tính theo mốc" cham 1; ghi 1 "$i"; done
 echo 9 >> "$V/ban-gop-1.md"; duoc "lượt 9 chạy được vì lượt 8 đã sạch" env CHAN=1 "$R" cham "$V" 1; ghi 1 9
-for i in 10 11 12 13; do echo "$i" >> "$V/ban-gop-1.md"; duoc "lượt $i còn Chặn" env CHAN=1 "$R" cham "$V" 1; ghi 1 "$i"; done
-echo 14 >> "$V/ban-gop-1.md"; echo "- Lớp 1 · mở lượt 14 · đổi người" >> "$V/tong-hop.md"; tu_choi "5 lượt liền còn Chặn, đổi người không dời trần" "thu hẹp phạm vi" cham 1
-echo "- Lớp 1 · thu hẹp · lượt 14 · bỏ phần x" >> "$V/tong-hop.md"; duoc "lượt 14 sau khi thu hẹp" cham 1
+for i in 10 11 12 13; do echo "$i" >> "$V/ban-gop-1.md"; echo "- Lớp 1 · tính lượt từ 9 · phần mới" >> "$V/tong-hop.md"; duoc "lượt $i còn Chặn" env CHAN=1 "$R" cham "$V" 1; ghi 1 "$i"; done
+echo 14 >> "$V/ban-gop-1.md"; echo "- Lớp 1 · mở lượt 14 · đổi người" >> "$V/tong-hop.md"; tu_choi "đủ 5 lượt còn Chặn thì không chấm thêm" "còn mở" cham 1
+moi_viec q; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"
+for i in 1 2 3; do duoc "chỉ Sửa rồi dùng, lượt $i" env KL="Sửa rồi dùng" "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1
+tu_choi "hết Chặn nhưng chưa hãng nào chấm Dùng được" "lớp 1 chưa đóng" cham 2
+for i in 4 5; do echo "$i" >> "$V/ban-gop-1.md"; duoc "lượt $i còn Chặn" env CHAN=1 "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1
+tu_choi "đủ 5 lượt, còn Chặn mà chưa ghi còn mở" "lớp 1 chưa đóng" cham 2
+echo "- Lớp 1 · còn mở · lượt 5 · hỏng · chưa sửa" >> "$V/tong-hop.md"; duoc "đủ 5 lượt, đã ghi còn mở thì đóng được" cham 2
 moi_viec e; sed -i.bak 's#chưa có$#`AGENTS.md`#' "$V/de-bai.md"; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"; duoc "lớp 1 lượt 1" cham 1; ghi 1 1
 K1="$(awk '{print $2}' "$V/cham/lop-1/luot-1.can")"; echo "nguồn đổi" >> AGENTS.md; duoc "lớp 1 lượt 2 sau khi nguồn đổi" cham 1
 dung "người chấm đọc nguồn theo bản chụp" grep -q "nguồn đổi" "$V/.tam/ban/$(grep "^nguồn: AGENTS.md" "$V/.tam/ban/$(awk '{print $2}' "$V/cham/lop-1/luot-2.can" | cut -d- -f2).md" | cut -d" " -f3).md"

@@ -32,6 +32,7 @@ Bếp trưởng và phụ bếp đọc để làm đúng. Minh (CEO, không chuy
 | Quyết định đã chốt | Ít nhất 3 lượt chấm và sửa qua lại. Giao diện và văn phong luôn soi, soi kỹ. Mỗi thứ cần soi là một lớp riêng | Minh, 18/12/2026, `de-tho.md` |
 | Quyết định đã chốt | ChatGPT (Minh gọi là Mun) phản biện thiết kế này trước khi chốt, qua lại ít nhất 3 lần | Minh, 18/12/2026. Ba lượt thực hiện yêu cầu này là lớp 2 · Logic, vì lớp này phản biện cả thiết kế |
 | Lựa chọn thiết kế, Minh chưa chốt | Năm tầng, tám lớp, hãng khác Claude ở mọi lớp được chấm, ba lượt cho mỗi lớp | Lý do ở mục 5. Minh chốt khi duyệt bản cuối |
+| Quyết định đã chốt | Đóng lớp khi đủ 3 lượt, ít nhất một hãng chấm “Dùng được”, mọi Chặn đã sửa và hãng nêu lỗi xác nhận. Tối đa 5 lượt, lỗi còn lại ghi rõ để Minh thấy khi duyệt | Minh chọn trên thẻ, 19/12/2026 |
 | Quyết định đã chốt | Loại việc đầu tiên là vận hành | Minh, 18/12/2026. Minh nói ERP là việc “có thể” làm, nên phạm vi ERP còn chờ Minh duyệt ở việc riêng |
 | Giả định | Nhiều hãng, nhiều lượt đáng với chi phí bỏ ra | Bảng điểm và lỗi cài qua 5 việc đầu cho biết quy trình này bắt và để lọt gì, tốn bao nhiêu lượt. Muốn nói hơn cách khác thì phải chạy hai cách trên cùng một bản có lỗi đã biết |
 
@@ -62,10 +63,10 @@ Thứ tự làm: luật ra đề và luật bếp trưởng trước, vì mọi 
 - [ ] Tập trung một loại việc trước: vận hành, có file tri thức nghề làm căn cứ chấm
 - [ ] Mỗi thứ cần soi là một lớp riêng, có căn cứ riêng
 - [ ] Logic, giao diện, văn phong không bao giờ được bỏ
-- [ ] Mỗi lớp được chấm qua ít nhất 3 lượt, giữa các lượt có sửa và kiểm lại lỗi cũ. Chỉ lớp 3 được miễn, khi việc không có file tri thức nghề, và có ghi lý do. Việc này được miễn lớp 3
+- [ ] Mỗi lớp được chấm qua ít nhất 3 lượt, tối đa 5 lượt rồi ghi rõ lỗi còn lại (Minh chốt 19/12/2026), giữa các lượt có sửa và kiểm lại lỗi cũ. Chỉ lớp 3 được miễn, khi việc không có file tri thức nghề, và có ghi lý do. Việc này được miễn lớp 3
 - [ ] Mỗi lớp được chấm có hãng khác Claude; Minh chỉ duyệt bản cuối
 - [ ] Lớp 2 có ít nhất ba phiếu của ChatGPT trên ba bản khác nhau, và `tong-hop.md` ghi xử lý giữa các lượt
-- [ ] Lệnh `kiem` từ chối trình khi có một trong ba: lớp chưa đủ 3 lượt, kết quả không thuộc đúng bản cuối, phiếu cuối còn Chặn; và cho qua khi lớp 3 được miễn đúng cách. Bài thử `cong-cu/thu-chay-viec.sh` gọi thẳng `kiem` cho từng điều kiện, mỗi ca chỉ hỏng đúng một điều, kèm một ca được trình. Kết quả chạy bài thử in ra “trượt 0”, lưu ở `ket-qua-bai-thu.txt`, chạy sau lần sửa lệnh cuối: mã ba file lệnh ghi đầu kết quả khớp mã các file đang giao. Tiêu chí này chấm theo các ca thử và kết quả chạy, không soi thêm mã lệnh
+- [ ] Lệnh `kiem` từ chối trình khi có một trong ba: lớp chưa đủ 3 lượt, kết quả không thuộc đúng bản cuối, phiếu cuối còn Chặn mà chưa tới hạn hoặc chưa ghi là còn mở; và cho qua khi lớp 3 được miễn đúng cách. Bài thử `cong-cu/thu-chay-viec.sh` gọi thẳng `kiem` cho từng điều kiện, mỗi ca chỉ hỏng đúng một điều, kèm một ca được trình. Kết quả chạy bài thử in ra “trượt 0”, lưu ở `ket-qua-bai-thu.txt`, chạy sau lần sửa lệnh cuối: mã ba file lệnh ghi đầu kết quả khớp mã các file đang giao. Tiêu chí này chấm theo các ca thử và kết quả chạy, không soi thêm mã lệnh
 - [ ] Thứ tự được lệnh ép: chưa đóng lớp 0 trên đúng đề hiện tại thì không giao làm được, có ca thử
 - [ ] Mỗi phụ bếp có vai mặc định theo lớp và cách thay khi hết lượt. Bài thử có ca gọi Gemini giả đúng cú pháp `gemini -p`, và ca Gemini hết lượt ở lớp 6, vai mặc định của nó: AI khác bù đúng phiếu thiếu trong cùng lượt, lớp 7 chạy kèm giữ phiếu cũ
 - [ ] Phần trước mục A của quy trình cho thấy đủ: ai làm gì, 5 tầng, 8 lớp, lặp mấy lượt, Minh duyệt lúc nào

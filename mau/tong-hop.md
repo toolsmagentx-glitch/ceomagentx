@@ -15,7 +15,7 @@ Dòng ghi một lần ở đầu việc, khi có:
 |---|---|---|---|---|
 | | Chặn | Đã sửa / Không sửa / Chuyển việc sau | | |
 
-Sau lượt cuối (từ lượt 3) không còn Chặn và không sửa thêm. Mã chép từ đầu phiếu của lượt cuối:
+Đóng lớp: từ lượt 3, hết Chặn, có ít nhất một hãng chấm “Dùng được”, và không sửa thêm. Mã chép từ đầu phiếu của lượt cuối:
 
 - Lớp <số> · đóng · <tên bản> · mã <mã phiên bản>
 
@@ -36,6 +36,7 @@ Chạy thêm lượt mà bản không đổi (luật C5):
 
 - Lớp <số> · mở lượt <số của lượt sắp chạy> · <đã đổi người hay đổi căn cứ nào>
 
-Còn Chặn 5 lượt liền, phải thu hẹp phạm vi (luật C5):
+Đủ 5 lượt, hoặc tới lần chấm lại thứ hai, mà còn Chặn (luật C5). Mỗi lỗi một dòng, rồi ghi dòng đóng:
 
-- Lớp <số> · thu hẹp · lượt <số của lượt sắp chạy> · <phần đã tách, ghi ở viec-sau.md>
+- Lớp <số> · còn mở · lượt <số> · <lỗi; hậu quả khi gặp; cách làm tạm>
+- Lớp <số> · còn mở · chấm lại <8 ký tự đầu của mã bản> · <lỗi; hậu quả khi gặp; cách làm tạm>

@@ -17,3 +17,5 @@
 > nếu MIn đang giao xuống Mun thì rõ ràng cầng 3 lần check tầng với nhau chứ ko chỉ phản biện 1 lần r sửa phải làm nhiều lớp
 
 > việc ra đề đúng nó có rất nhiều yếu tố bao gồm từ đề đến hoạch định tốt đến tự nâng cấp đề thật sự phù hợp khi hiểu mục tiêu những gì bản thô từ brief nhận, n thứ khác, nâng cấp 1 lần nữa không
+
+> Minh chọn trên thẻ ngày 19/12/2026, câu hỏi “Đổi điều kiện đóng lớp để lớp Logic dừng được không?”: “Đổi luật, tối đa 5 lượt”
