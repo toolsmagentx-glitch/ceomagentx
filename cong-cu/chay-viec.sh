@@ -252,12 +252,12 @@ dat_chan() {
 }
 # Trần đếm từ lượt 1 của lớp, phần mới cũng nằm trong trần này.
 toi_han_luot() { [ "$2" -ge "$TOI_DA" ] && echo 1 || echo 0; }
-# Hãng nào từng nêu Chặn thì phiếu gần nhất của hãng đó phải hết Chặn (luật C3).
+# Hãng nào từng nêu Chặn thì phải có phiếu ở lượt cuối, tức là xác nhận trên đúng bản đem đóng (luật C3).
 du_hang_xac_nhan() { # <lớp> <lượt cuối>
   local i ten k c ai con=" " d="$VIEC/cham/lop-$1"
   for ((i=1; i<=$2; i++)); do
     while read -r ten k _; do c="$(chan_trong "$d/$ten" 2>/dev/null || echo 0)"; ai="${ten##*-boi-}"; ai="${ai%.md}"
-      con="${con/ $ai / }"; [ "$c" = 0 ] || con="$con$ai "
+      [ "$c" = 0 ] || grep -q -- "-boi-$ai\.md " "$(can_cua "$1" "$2")" || con="$con$ai "
     done < "$(can_cua "$1" "$i")"
   done
   [ "$con" = " " ]
@@ -301,7 +301,7 @@ lop_da_dong() {
 }
 
 # Mã này có phiếu chấm lại còn dở hoặc còn Chặn: kết quả cũ của mã đó không dùng được nữa.
-bi_bac() { local c="$VIEC/cham/lop-$1/cham-lai-$2.can"; [ -f "$c" ] && ! { du_phieu "$c" && dat_chan "$1" "$c" "chấm lại ${2%%-*}" "$(toi_han_lai "$1")"; }; }
+bi_bac() { local c="$VIEC/cham/lop-$1/cham-lai-$2.can"; [ -f "$c" ] && ! { du_phieu "$c" && dat_chan "$1" "$c" "chấm lại $(echo "$2" | cut -d- -f1,2)" "$(toi_han_lai "$1")"; }; }
 
 # moc <lớp>: mã phiên bản duy nhất được dùng làm gốc đối chiếu, là lần chấm sạch gần nhất của lớp:
 # lượt đóng, hoặc lần chấm lại sau đó. Lớp đang bị đòi chấm lại, hay đóng khi còn Chặn, thì không có gốc nào:

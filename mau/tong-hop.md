@@ -24,7 +24,7 @@ Lập `ban-gop-1.md` thì ghi nguồn, kể cả khi chỉ chép một bản là
 - Lớp 1 · gộp từ · <ban-a> · mã <mã bản làm trong so-chay.txt> · <lấy phần nào>
 - Lớp 1 · bản gộp đầu tiên · mã <8 ký tự đầu của sha256 ban-gop-1.md lúc vừa lập>
 
-Kết quả cũ của lớp bị bác mà bản không đổi (luật C1). Lớp còn lượt thì dòng này là đủ để chạy thêm lượt; hết 5 lượt thì chấm lại bằng `BAN=`; đủ bốn điều ở luật C3, hoặc chấm lại đạt (hết Chặn), hoặc đã ghi mọi điều còn mở theo luật C5, thì ghi lại dòng đóng để kết thúc lần mở lại. Mở lại vì phần mới thì ghi thêm dòng tính lượt từ:
+Kết quả cũ của lớp bị bác mà bản không đổi (luật C1). Lớp còn lượt thì dòng này là đủ để chạy thêm lượt; hết 5 lượt thì chấm lại bằng `BAN=`; đủ bốn điều ở luật C3, hoặc chấm lại đạt (hết Chặn), hoặc đã ghi mọi điều còn mở theo luật C5, thì ghi lại dòng đóng để kết thúc lần mở lại. Điều bị bác (phiếu “Dùng được”, xác nhận của hãng) phải có lại ở phiếu mới, không thì ghi còn mở trước. Mở lại vì phần mới thì ghi thêm dòng tính lượt từ:
 
 - Lớp <số> · mở lại · <phiếu hay bằng chứng nào sai>
 
@@ -47,6 +47,6 @@ Việc bắt đầu trước 19/12/2026 mà lớp đã quá 5 lượt, được 
 - Lớp <số> · còn mở · lượt <số> · <lỗi Chặn; hậu quả khi gặp; cách làm tạm>
 - Lớp <số> · còn mở · lượt <số> · <chưa hãng nào chấm Dùng được: kết luận từng hãng, lỗi Nên sửa chính>
 - Lớp <số> · còn mở · lượt <số> · <phần mới nào mới qua mấy lượt, hoặc hãng nào chưa xác nhận lỗi nào>
-- Lớp <số> · còn mở · chấm lại <8 ký tự đầu của mã bản> · <lỗi Chặn; hậu quả; cách làm tạm>
+- Lớp <số> · còn mở · chấm lại <mã bản>-<mã đề> · <lỗi Chặn; hậu quả; cách làm tạm>
 
 Phiếu sau cho thấy đã hết thì đổi `còn mở` thành `đã hết` ngay ở dòng đó, không xoá dòng.

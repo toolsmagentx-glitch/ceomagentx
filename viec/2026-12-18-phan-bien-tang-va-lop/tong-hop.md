@@ -610,10 +610,10 @@ Bản 5.17 thành bản mới, nên lớp 1 và lớp 2 chấm lại trên bản
 
 **Bản được chấm:** ban-gop-2 · mã 3deb31b2-6f63e556 · Claude chấm lớp 2: "Dùng được". ChatGPT: lớp 1 còn 1 Chặn, lớp 2 còn 3 Chặn. Theo luật C5, ghi còn mở và đi tiếp. Các chỗ sửa được bằng câu chữ gom vào bản sửa sau lượt 1 lớp 4.
 
-- Lớp 1 · còn mở · chấm lại 3deb31b2 · hồ sơ thiếu dòng lượt xác nhận chuyển tiếp của lớp 1; lớp 1 đóng ở lượt 7, lần chấm lại này chính là lượt xác nhận của nó
-- Lớp 2 · còn mở · chấm lại 3deb31b2 · lớp hết lượt mà bị mở lại trên đúng mã cũ thì C1 chưa ghi đường đi; lệnh đã cho chấm lại bằng BAN; sẽ sửa câu chữ ở lớp 4
-- Lớp 2 · còn mở · chấm lại 3deb31b2 · hãng nêu Chặn rồi vắng một lượt, khi trở lại có thể không nhận được phiếu gốc của mình; cách làm tạm: bếp trưởng gửi kèm phiếu cũ; sẽ sửa lệnh
-- Lớp 2 · còn mở · chấm lại 3deb31b2 · C2, C5 và luật bếp trưởng chưa thống nhất sau lần chấm lại thứ nhất và thứ hai; sẽ sửa câu chữ ở lớp 4
+- Lớp 1 · còn mở · chấm lại 3deb31b2-6f63e556 · hồ sơ thiếu dòng lượt xác nhận chuyển tiếp của lớp 1; lớp 1 đóng ở lượt 7, lần chấm lại này chính là lượt xác nhận của nó
+- Lớp 2 · còn mở · chấm lại 3deb31b2-6f63e556 · lớp hết lượt mà bị mở lại trên đúng mã cũ thì C1 chưa ghi đường đi; lệnh đã cho chấm lại bằng BAN; sẽ sửa câu chữ ở lớp 4
+- Lớp 2 · còn mở · chấm lại 3deb31b2-6f63e556 · hãng nêu Chặn rồi vắng một lượt, khi trở lại có thể không nhận được phiếu gốc của mình; cách làm tạm: bếp trưởng gửi kèm phiếu cũ; sẽ sửa lệnh
+- Lớp 2 · còn mở · chấm lại 3deb31b2-6f63e556 · C2, C5 và luật bếp trưởng chưa thống nhất sau lần chấm lại thứ nhất và thứ hai; sẽ sửa câu chữ ở lớp 4
 
 ## Lớp 4 · Nhất quán · lượt 1
 
@@ -649,3 +649,14 @@ Gom sửa các góp ý còn lại của lần chấm lại thứ hai (lớp 1, 2
 | Chấm lại hết Chặn mà chưa hãng nào chấm "Dùng được" thì đóng lại ra sao | Chặn | Đã sửa | Đúng là chưa ghi. Chọn theo điều lệnh đang làm: chấm lại đạt khi hết Chặn | 2 |
 | Hãng đã xác nhận rồi mà vắng lượt cuối vẫn bị coi là thiếu | Nên sửa | Đã sửa cả lệnh | Đúng. Xét phiếu gần nhất của từng hãng, có ca thử | 2 |
 | Phần F chưa ghi việc gửi phiếu gốc cho hãng trở lại; lớp 0 còn Chặn là đề xuất chưa phải lời Minh; tên hệ cũ ở tri thức vận hành | Nên sửa | Đã sửa | — | — |
+
+## Lớp 4 · Nhất quán · lượt 4
+
+**Bản được chấm:** ban-gop-4 (quy trình 5.21) · **Phiếu:** `luot-4-ban-gop-4-boi-codex.md` · **Sau khi sửa:** quy trình 5.22
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Phiếu "Dùng được" bị bác mà đóng lại không cần có lại | Chặn | Đã sửa | Đúng. Điều nào bị bác thì phải có lại, không thì ghi còn mở | 2 |
+| Xác nhận cũ được dùng cho bản đã đổi | Chặn | Đã sửa, quay lại cách chặt hơn | Đúng. Hãng nêu lỗi phải có phiếu ở lượt cuối. Bỏ cách nới ở bản 5.21 | 2 |
+| Gửi thêm phiếu gốc cũ hơn cho hãng trở lại | Nên sửa | Không sửa | Luật D bắt ghi lại mọi lỗi chưa đóng vào bảng của phiếu mới nhất, nên phiếu gần nhất của hãng đã có đủ lỗi còn chờ | — |
+| Bảng năm tầng chưa nói nhánh một bản làm; dòng còn mở thiếu mã đề | Nên sửa | Đã sửa, gồm cả lệnh | — | — |
