@@ -822,3 +822,9 @@ Gom sửa các điều còn mở của lần chấm lại trên bản 5.30: lớ
 |---|---|---|---|
 | Tiêu chí chưa bắt kiểm hai điều kiện đóng trước hạn | Chặn | Đã sửa đề | Đúng. Hai ca đã có sẵn trong bài thử, nay thành tiêu chí |
 | Ngoại lệ lớp 0 còn Chặn; ca liền mạch bằng AI giả | Nên sửa | Đã sửa đề | Bài thử đã có cả hai |
+
+## Chấm lại lớp 0 · mã 3c2a1cd4-da69e734 · lần hai, tới hạn
+
+Giữ nguyên đề. Hai góp ý Nên sửa (ngoại lệ chuyển tiếp là đề xuất của bếp trưởng; chi phí bước làm) được nêu khi trình Minh.
+
+- Lớp 0 · còn mở · chấm lại 3c2a1cd4-da69e734 · đề chưa có tiêu chí cho ca phiếu "Dùng được" nằm ở bản cũ; hậu quả: người nghiệm thu chỉ đọc đề có thể bỏ sót; lệnh đã xét phiếu của lượt cuối, có ca thử thiếu "Dùng được" trước hạn và tới hạn
