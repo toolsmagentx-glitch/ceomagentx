@@ -691,3 +691,11 @@ Claude chấm lớp 2: "Dùng được". ChatGPT: lớp 1 còn 1 Chặn, lớp 2
 | Lớp 4: có phiếu đúng bản chưa chắc đã xác nhận từng lỗi | Chặn | Đã sửa | Phiếu phải ghi trạng thái từng Chặn; lệnh tự gọi lại hãng đã nêu, có ca thử |
 | Lớp 4: mẫu chỉ ghi còn mở từ lần chấm lại thứ hai | Chặn | Đã sửa | — |
 | Chi phí chưa có dữ liệu thật; nguồn bản gộp; trạng thái chờ Minh chốt; sơ đồ; căn cứ trùng bản chấm | Nên sửa, Gợi ý | Đã sửa | — |
+
+## Chấm lại lớp 1, 2, 4 trên bản 5.24 · mã 03d17fd6-6ab291ca · tới hạn
+
+Claude chấm lớp 2: "Dùng được". ChatGPT: mỗi lớp 1 Chặn. Ghi còn mở theo luật C5; phần sửa gom vào bản sau lượt 1 lớp 5.
+
+- Lớp 1 · còn mở · chấm lại 03d17fd6-6ab291ca · lượt xác nhận chuyển tiếp của lớp 2 (lượt 19) chạy trước lần sửa cuối, nên không phải bằng chứng cho bản trình; bằng chứng cho bản trình là phiếu chấm lại trên đúng mã cuối
+- Lớp 2 · còn mở · chấm lại 03d17fd6-6ab291ca · lớp còn lượt mà chấm lại bằng BAN thì chưa nói phải xét lại xác nhận của hãng nêu lỗi; sẽ sửa câu chữ ở C2
+- Lớp 4 · còn mở · chấm lại 03d17fd6-6ab291ca · luật C3 và sơ đồ chưa nhắc điều kiện phần mới phải đủ 3 lượt; lệnh đã ép; sẽ sửa câu chữ ở C3
