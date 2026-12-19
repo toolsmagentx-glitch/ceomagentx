@@ -778,3 +778,15 @@ Claude chấm lớp 2: "Dùng được". ChatGPT: lớp 1 còn 1 Chặn, lớp 2
 | Sổ gửi theo từng file | Nên sửa | Không sửa | Mã bản, mã đề (gồm nguồn) và commit lúc gửi đã đủ để lần lại nội dung đã gửi |
 
 Bếp trưởng tự xem bản hiển thị ở hai khổ và sửa trước khi mở lớp 6: sơ đồ năm tầng chữ quá nhỏ, sơ đồ lượt và ghi chú trong khối lệnh bị cắt ở mép phải, luật C1 là một khối chữ dài.
+
+## Chấm lại lớp 1, 2, 4, 5 trên bản 5.30 · mã 2e47688a-e1459ce8 · tới hạn
+
+Ghi còn mở theo luật C5. Phần sửa gom vào bản sau lượt 1 lớp 6 và 7.
+
+- Lớp 1 · còn mở · chấm lại 2e47688a-e1459ce8 · lượt xác nhận chuyển tiếp của lớp 2 đã dùng trước lần sửa cuối; cần Minh cho biết chấp nhận phiếu chấm lại trên mã cuối thay thế không
+- Lớp 2 · còn mở · chấm lại 2e47688a-e1459ce8 · lớp còn lượt mà hai lần chấm lại đều còn Chặn thì chưa được đi tiếp; sẽ sửa C5
+- Lớp 2 · còn mở · chấm lại 2e47688a-e1459ce8 · nhánh giữ bản làm khi đề đổi chưa khớp giữa phần B, C7 và F; sẽ sửa
+- Lớp 4 · còn mở · chấm lại 2e47688a-e1459ce8 · như lớp 2, lớp còn lượt mà đi tiếp; sẽ sửa C5
+- Lớp 4 · còn mở · chấm lại 2e47688a-e1459ce8 · như lớp 2, nhánh giữ bản làm khi đề đổi; sẽ sửa
+- Lớp 5 · còn mở · chấm lại 2e47688a-e1459ce8 · điều kiện quyền đọc phải áp từ lần gọi thử đầu tiên và tính cả file ghi nhớ của CLI; sẽ sửa phần F
+- Lớp 5 · còn mở · chấm lại 2e47688a-e1459ce8 · thêm nội dung nội bộ vào file đã công khai cũng phải Minh duyệt; sẽ sửa phần A và AGENTS.md
