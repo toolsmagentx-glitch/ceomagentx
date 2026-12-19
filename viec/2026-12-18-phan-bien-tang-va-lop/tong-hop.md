@@ -790,3 +790,26 @@ Ghi còn mở theo luật C5. Phần sửa gom vào bản sau lượt 1 lớp 6 
 - Lớp 4 · còn mở · chấm lại 2e47688a-e1459ce8 · như lớp 2, nhánh giữ bản làm khi đề đổi; sẽ sửa
 - Lớp 5 · còn mở · chấm lại 2e47688a-e1459ce8 · điều kiện quyền đọc phải áp từ lần gọi thử đầu tiên và tính cả file ghi nhớ của CLI; sẽ sửa phần F
 - Lớp 5 · còn mở · chấm lại 2e47688a-e1459ce8 · thêm nội dung nội bộ vào file đã công khai cũng phải Minh duyệt; sẽ sửa phần A và AGENTS.md
+
+## Lớp 6 · Giao diện · lượt 1
+
+**Bản được chấm:** ban-cuoi · mã 2e47688a-e1459ce8 (quy trình 5.30) · **Phiếu:** `luot-1-ban-cuoi-boi-claude.md`, `luot-1-ban-cuoi-boi-codex.md` · **Sau khi sửa:** quy trình 5.31
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Cả hai: `<file>` và `<ban-a>` trong mẫu tổng hợp biến mất khi hiển thị (ChatGPT: Chặn, Claude: Nên sửa) | Chặn | Đã sửa | Đúng. Mọi dòng mẫu đưa vào khung mã; soát cả `mau/phieu-cham.md` | 4 |
+| Claude: chữ trong sơ đồ lượt dưới 12 px trên điện thoại | Nên sửa | Đã sửa | Gộp nhánh thành một ô điều kiện | — |
+| Claude: chi phí nằm sâu ở phần B | Nên sửa | Đã sửa | Đưa lên đoạn đầu; phần B thành bảng | — |
+| ChatGPT: cột người chấm khuất bên phải trên điện thoại (Claude: Gợi ý) | Nên sửa | Đã sửa | Đưa thành cột thứ hai, thêm câu dặn kéo ngang. GitHub không cho giữ cột khi cuộn | — |
+| ChatGPT: lệnh dài bị cắt trên điện thoại | Nên sửa | Đã sửa | Đặt tên ngắn cho lệnh và thư mục việc | — |
+| Claude: đoạn dài ở C2, phần B; đuôi ảnh | Gợi ý | Đã sửa | — | 7 |
+
+## Lớp 7 · Văn phong · lượt 1
+
+**Bản được chấm:** ban-cuoi · mã 2e47688a-e1459ce8 · **Phiếu:** `luot-1-ban-cuoi-boi-codex.md` · không có Chặn
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| "`kiem` xác nhận qua đủ các lớp" dễ hiểu là đều đạt; "gộp các lớp lại"; câu dồn ở phần F; tên cột "Minh"; câu "một lượt làm đọc xong" | Nên sửa | Đã sửa cả năm | Đúng | 0 (vì `quy-trinh/ra-de.md` đổi) |
+
+Gom sửa các điều còn mở của lần chấm lại trên bản 5.30: lớp còn lượt thì phải dùng lượt, lệnh cũng sửa theo; nhánh dùng lại bản làm có dòng riêng; quyền đọc áp từ lần gọi thử; duyệt công khai theo nội dung, không theo file.

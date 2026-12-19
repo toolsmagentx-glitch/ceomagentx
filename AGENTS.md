@@ -19,7 +19,7 @@ Câu trả lời, tài liệu, tin nhắn, chữ trên giao diện, đề bài g
 - Một thứ một tên ở mọi nơi. Không gắn "final", "moi", "v2" vào tên file; phiên bản và ngày ghi trong file.
 
 ## 4. Bảo mật
-Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, dữ liệu khách hàng, lương, số liệu tài chính nội bộ. Cần dùng thì đặt ở biến môi trường hoặc file nằm trong `.gitignore`. SOP, quy trình và tài liệu nội bộ chưa từng công khai, kể cả đề mẫu và hồ sơ trong `viec/`, thì Minh duyệt đúng bản sẽ đăng rồi mới commit (`quy-trinh/ra-de-va-cham-cheo.md` phần A).
+Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, dữ liệu khách hàng, lương, số liệu tài chính nội bộ. Cần dùng thì đặt ở biến môi trường hoặc file nằm trong `.gitignore`. Nội dung nội bộ chưa từng công khai (SOP, quy trình, tài liệu), kể cả đoạn mới thêm vào file đã công khai, đề mẫu và hồ sơ trong `viec/`, thì Minh duyệt đúng bản sẽ đăng rồi mới commit (`quy-trinh/ra-de-va-cham-cheo.md` phần A).
 
 ## 5. Cách làm việc
 - Viết bằng tiếng Việt. Giờ Việt Nam, tiền VND.

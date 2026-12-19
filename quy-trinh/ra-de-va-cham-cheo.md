@@ -1,12 +1,12 @@
 # Quy trình ra đề và chấm chéo · MagentX
 
-**Phiên bản 5.30 · Cập nhật gần nhất: 19/12/2026 · Trạng thái: bản thử, theo phần H**
+**Phiên bản 5.31 · Cập nhật gần nhất: 19/12/2026 · Trạng thái: bản thử, theo phần H**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
 Một việc đi qua **5 tầng** theo thứ tự, và bị soi bởi **8 lớp chấm**, mỗi lớp một câu hỏi, một căn cứ, một phiếu chấm riêng. **Mỗi lớp qua ít nhất 3 lượt chấm** trước khi đóng, và chỉ đóng trên đúng bản vừa được chấm. Bếp trưởng (Claude) ra đề và sửa, phụ bếp của nhiều hãng làm và chấm, Minh chỉ duyệt bản cuối. *Vì nhiều phiên bản của cùng một model kiểm nhau vẫn chung một lối nghĩ, và một lần chấm soi mọi thứ cùng lúc thì soi thứ gì cũng nông.*
 
-**Đang là bản thử.** Lần trình này Minh quyết một trong hai: cho thử quy trình với đúng một tài liệu vận hành kế tiếp, hoặc trả lại. Sau đó chạy thêm việc nào cũng hỏi Minh. Điều kiện hết bản thử ở phần H. Giới hạn đã biết:
+**Đang là bản thử.** Lần trình này Minh quyết một trong hai: cho thử quy trình với đúng một tài liệu vận hành kế tiếp, hoặc trả lại. Một việc dự trù 40 đến 50 lượt gọi AI, nhiều nhất khoảng 75 (phần B). Chạy thêm việc nào cũng hỏi Minh. Điều kiện hết bản thử ở phần H. Giới hạn đã biết:
 
 - Chưa việc nào đi đúng thứ tự từ đầu bằng AI thật; chính quy trình này được chấm bù.
 - Mã lệnh chạy chưa được soi riêng (phần F), và chưa dùng được cho việc viết phần mềm (phần B).
@@ -29,13 +29,13 @@ Trong mỗi lớp:
 
 ```mermaid
 flowchart TB
-  L1["<b>Lượt 1</b> · soi mới"] -->|bếp trưởng sửa| L2["<b>Lượt 2</b> · kiểm lỗi cũ, soi tiếp"]
-  L2 -->|bếp trưởng sửa| L3["<b>Lượt 3</b> · như lượt 2"]
-  L3 -->|đủ bốn điều ở luật C3| D["Đóng lớp"]
-  L3 -->|chưa đủ| L4["<b>Lượt 4, rồi lượt 5</b>"]
-  L4 -->|đủ bốn điều| D
-  L4 -->|hết lượt 5 mà chưa đủ| G["Ghi điều còn mở cho Minh thấy"]
-  G --> D
+  L1["<b>Lượt 1</b><br/>soi mới"] -->|sửa| L2["<b>Lượt 2</b><br/>kiểm lỗi cũ, soi tiếp"]
+  L2 -->|sửa| L3["<b>Lượt 3</b><br/>như lượt 2"]
+  L3 --> Q{"Đủ bốn điều<br/>ở luật C3?"}
+  Q -->|đủ| D["<b>Đóng lớp</b>"]
+  Q -->|chưa, còn lượt| L4["<b>Lượt 4, 5</b>"]
+  L4 --> Q
+  Q -->|hết lượt 5| G["Ghi điều còn mở<br/>cho Minh thấy"] --> D
 ```
 
 Bản đóng lớp luôn là bản vừa được chấm. Trước khi mở lớp sau, bếp trưởng xử lý các lớp trước bị ảnh hưởng (luật C2). Lớp 6 và 7 chấm song song.
@@ -48,13 +48,13 @@ Bản đóng lớp luôn là bản vừa được chấm. Trước khi mở lớ
 | **2 · Làm** | Phụ bếp được chọn theo `quy-trinh/bep-truong.md` phần B làm cùng một đề, không thấy bản của nhau | Phụ bếp | `ban-lam/ban-a.md`, `ban-b.md`… ; `danh-tinh.txt` |
 | **3 · Nội dung** | Lớp 1 đến 5, mỗi lớp ít nhất 3 lượt. Nhiều bản làm thì lượt 1 của lớp 1 chấm chéo rồi bếp trưởng gộp thành một; một bản làm thì chép thành bản gộp trước lượt 1 (phần B) | Phụ bếp chấm, bếp trưởng sửa | `cham/lop-<số>/luot-<số>-…`, `ban-gop-1.md` … `ban-gop-5.md`, `tong-hop.md` theo `mau/tong-hop.md` |
 | **4 · Hình thức** | Lớp 6 và 7 chấm song song, mỗi lớp ít nhất 3 lượt, trên bản hiển thị thật | Phụ bếp chấm, bếp trưởng sửa | `ban-cuoi.md`, chép từ bản Nội dung đã đóng bằng lệnh `lap-cuoi`; rồi `anh/` ảnh chụp từ bản này |
-| **5 · Duyệt và học** | Lệnh `kiem` xác nhận bản cuối qua đủ các lớp, rồi Minh duyệt. Lỗi Minh thấy được tìm nguyên nhân trước, rồi sửa đúng chỗ gây ra | Minh, bếp trưởng | `ket-qua.md` theo `mau/ket-qua.md`, bảng điểm |
+| **5 · Duyệt và học** | Chạy `kiem` để biết bản cuối đủ điều kiện trình chưa và lấy danh sách điều còn mở, rồi trình Minh quyết. Lỗi Minh thấy được tìm nguyên nhân trước, rồi sửa đúng chỗ gây ra | Minh, bếp trưởng | `ket-qua.md` theo `mau/ket-qua.md`, bảng điểm |
 
 **Phạm vi gửi.** Gửi tài liệu cho một hãng AI là gửi ra ngoài, không thu hồi được. Thứ Minh tự đưa cho bếp trưởng (Claude) thì Claude đã nhận, nên Minh che phần nhạy cảm trước khi đưa; các hãng khác thì chưa. Trước lần gọi đầu tiên, Minh cho phép theo từng cặp: hãng nào được nhận nhóm tài liệu nào, gồm cả hãng dự phòng. Bếp trưởng ghi mỗi hãng một dòng vào `tong-hop.md`: `- Phạm vi gửi · hãng: <claude, codex hay gemini> · <nhóm tài liệu> · <lời Minh cho đúng cặp này>`. Lời Minh chỉ nói về vai trò hay số lượt thì chưa phải lời cho phép gửi; chưa rõ thì dừng và hỏi.
 - Nội dung **đã công khai đúng từng chữ** (trùng với bản đã đẩy lên repo công khai) thì hãng nào cũng được nhận, ghi “đã công khai, commit <mã>” thay cho lời Minh. File đã công khai mà đang sửa thêm thì phần mới chưa công khai, phải xét như nội dung nội bộ.
 - Trước mỗi lần gửi, kể cả khi bù phiếu, bếp trưởng so bộ file của lượt với các dòng này. Lệnh từ chối hãng không có dòng, và ghi vào sổ chạy commit của repo lúc gửi, kèm chữ “đang sửa” hay “chưa đẩy” nếu có; việc so nội dung là của bếp trưởng.
 
-**Đưa lên repo công khai** cũng là gửi ra ngoài, ai cũng chép được trước khi kịp gỡ. Áp cho SOP, tài liệu gốc, đề, đề mẫu và cả hồ sơ trong `viec/`. Nội dung nội bộ chưa từng công khai thì Minh duyệt đúng bản sẽ đăng rồi mới commit và push; ghi `- Minh cho công khai · <file> · mã <8 ký tự> · <lời Minh>` vào `tong-hop.md`. Chưa được duyệt thì để ngoài repo và chỉ dùng bản trích đã duyệt. *Che tên khách chưa đủ, vì bản thân quy trình nội bộ cũng là thông tin.*
+**Đưa lên repo công khai** cũng là gửi ra ngoài, ai cũng chép được trước khi kịp gỡ. Áp cho SOP, tài liệu gốc, đề, đề mẫu và cả hồ sơ trong `viec/`. Xét theo nội dung, không theo file: thêm một đoạn nội bộ vào file đã công khai thì đoạn đó vẫn phải duyệt. Có nội dung nội bộ chưa từng công khai thì Minh duyệt đúng bản sẽ đăng rồi mới commit và push; ghi `- Minh cho công khai · <file> · mã <8 ký tự> · <lời Minh>` vào `tong-hop.md`. Chưa được duyệt thì để ngoài repo và chỉ dùng bản trích đã duyệt. *Che tên khách chưa đủ, vì bản thân quy trình nội bộ cũng là thông tin.*
 
 **Cổng dữ liệu**, trước lần gọi AI đầu tiên: bếp trưởng kiểm đề thô, dữ liệu và tệp đính kèm theo `tieu-chuan/an-toan.md` phần A. Dữ liệu thật nhạy cảm thay bằng dữ liệu giả hoặc đã che. Trong `de-tho.md`, chỗ che ghi `[đã che: loại dữ liệu]`, phần còn lại giữ nguyên văn; bản chưa che không nằm trong repo. Thứ phát sinh sau đó và cũng được gửi cho AI (`tong-hop.md`, phiếu chấm, ảnh trong `anh/`) qua cùng cổng này trước mỗi lượt. *Vì lớp 5 kiểm sản phẩm, còn dữ liệu đã gửi cho AI thì không lấy lại được.*
 
@@ -64,16 +64,18 @@ Bản đóng lớp luôn là bản vừa được chấm. Trước khi mở lớ
 
 Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức Gợi ý để lớp sau xử lý. **Mọi lớp luôn chạy**, kể cả việc nhỏ, trừ một trường hợp: lớp 3 được bỏ khi việc không thuộc nghề nào có file tri thức. Khi đó bếp trưởng ghi dòng `- Lớp 3 · không áp dụng · <lý do>` vào `tong-hop.md`, và Minh thấy dòng này khi duyệt. Việc chỉ có một bản làm thì chép bản đó thành `ban-gop-1.md`, lớp 1 chấm bản này theo tiêu chí nghiệm thu. Bản có sẵn từ trước, không qua bước `lam`, thì ghi dòng `- Lớp 1 · chấm bù · <nguồn>` vào `tong-hop.md`; việc đó không được tính là chạy đúng thứ tự (phần H), và sổ chạy ghi “chấm bù”. Dòng này thay cho dòng “gộp từ” nêu dưới; mã bản gộp đầu tiên vẫn ghi. Lập `ban-gop-1.md` từ một hay nhiều bản làm đều ghi nguồn vào `tong-hop.md` theo `mau/tong-hop.md`: mỗi bản làm được dùng một dòng `- Lớp 1 · gộp từ · <ban-a> · mã <mã bản làm trong sổ của lần làm hiện tại> · <lấy phần nào>`, một dòng cho phần bếp trưởng tự thêm khi gộp nếu có, và một dòng mã của bản gộp đầu tiên. Chép nguyên một bản thì hai mã phải trùng nhau. Lệnh từ chối lớp 1 khi bản gộp không rõ nguồn. Tiêu chí nào cần phiếu hay hồ sơ nằm trong thư mục việc để kiểm thì liệt kê các file đó ở `bang-chung.txt`, file trong repo ghi `repo:<đường dẫn>`, lệnh gửi kèm cho lớp 1.
 
-| Lớp | Câu hỏi | Căn cứ chấm | Phụ bếp chấm mặc định | Lỗi Chặn điển hình |
+| Lớp | Ai chấm mặc định | Câu hỏi | Căn cứ chấm | Lỗi Chặn điển hình |
 |---|---|---|---|---|
-| **0 · Đề** | Đề có đúng việc Minh cần, đủ để làm mà không phải đoán không? | `de-tho.md` (lời gốc của Minh), `quy-trinh/ra-de.md`, nhất là năm câu ở phần B, `mau/de-bai.md` | ChatGPT | Đề hỏi sai việc, thiếu dữ kiện quyết định, tiêu chí nghiệm thu không kiểm được |
-| **1 · Đúng đề** | Bản làm có đúng đề và đủ đầu ra không? | Mục 7 của `de-bai.md` | Nhiều bản làm: lượt 1 Claude và ChatGPT chấm chéo, từ lượt 2 ChatGPT chấm `ban-gop-1.md`. Một bản làm: Claude và ChatGPT chấm `ban-gop-1.md` từ lượt 1 | Sai đề, thiếu đầu ra, bịa số liệu, giả định không ghi là giả định |
-| **2 · Logic** | Lập luận có đứng vững trước người phản biện giỏi nhất không? | `tieu-chuan/logic.md` | Claude và ChatGPT. Luôn ít nhất hai hãng | Kết luận không căn cứ, tự mâu thuẫn, thứ tự sai phụ thuộc |
-| **3 · Chuyên môn** | Chuyên gia của nghề này có chấp nhận không? | File tri thức của loại việc, ví dụ `tri-thuc/van-hanh.md` | ChatGPT | Trái chuẩn nghề, bỏ sót phần nghề nào cũng cần |
-| **4 · Nhất quán** | Có khớp tên gọi, số liệu, quyết định đã chốt của cả hệ thống không? | `tieu-chuan/nhat-quan.md`, tài liệu gốc ghi ở mục 8 của đề | ChatGPT | Đi ngược quyết định đã chốt mà không nói, một thứ hai tên |
-| **5 · An toàn** | Có lộ dữ liệu, sai quyền, hay bước không đảo ngược được không? | `tieu-chuan/an-toan.md` | ChatGPT | Lộ dữ liệu nhạy cảm, bước khó đảo ngược không có điểm duyệt |
-| **6 · Giao diện** | Nhìn bản thật, mắt có đi đúng chỗ quan trọng không? | `tieu-chuan/ui-ux.md`, ảnh trong `anh/` | Gemini. Khi Gemini hết lượt: Claude và ChatGPT | Kết luận chìm, sai hình thức trình bày, lỗi hiển thị |
-| **7 · Văn phong** | Đọc có nắm ngay, đúng nghĩa, đúng giọng không? | `tieu-chuan/ngon-ngu.md` | ChatGPT | Sai nghĩa, câu mơ hồ ở chỗ cần quyết định |
+| **0 · Đề** | ChatGPT | Đề có đúng việc Minh cần, đủ để làm mà không phải đoán không? | `de-tho.md` (lời gốc của Minh), `quy-trinh/ra-de.md`, nhất là năm câu ở phần B, `mau/de-bai.md` | Đề hỏi sai việc, thiếu dữ kiện quyết định, tiêu chí nghiệm thu không kiểm được |
+| **1 · Đúng đề** | Nhiều bản làm: lượt 1 Claude và ChatGPT chấm chéo, từ lượt 2 ChatGPT chấm `ban-gop-1.md`. Một bản làm: Claude và ChatGPT chấm `ban-gop-1.md` từ lượt 1 | Bản làm có đúng đề và đủ đầu ra không? | Mục 7 của `de-bai.md` | Sai đề, thiếu đầu ra, bịa số liệu, giả định không ghi là giả định |
+| **2 · Logic** | Claude và ChatGPT. Luôn ít nhất hai hãng | Lập luận có đứng vững trước người phản biện giỏi nhất không? | `tieu-chuan/logic.md` | Kết luận không căn cứ, tự mâu thuẫn, thứ tự sai phụ thuộc |
+| **3 · Chuyên môn** | ChatGPT | Chuyên gia của nghề này có chấp nhận không? | File tri thức của loại việc, ví dụ `tri-thuc/van-hanh.md` | Trái chuẩn nghề, bỏ sót phần nghề nào cũng cần |
+| **4 · Nhất quán** | ChatGPT | Có khớp tên gọi, số liệu, quyết định đã chốt của cả hệ thống không? | `tieu-chuan/nhat-quan.md`, tài liệu gốc ghi ở mục 8 của đề | Đi ngược quyết định đã chốt mà không nói, một thứ hai tên |
+| **5 · An toàn** | ChatGPT | Có lộ dữ liệu, sai quyền, hay bước không đảo ngược được không? | `tieu-chuan/an-toan.md` | Lộ dữ liệu nhạy cảm, bước khó đảo ngược không có điểm duyệt |
+| **6 · Giao diện** | Gemini. Khi Gemini hết lượt: Claude và ChatGPT | Nhìn bản thật, mắt có đi đúng chỗ quan trọng không? | `tieu-chuan/ui-ux.md`, ảnh trong `anh/` | Kết luận chìm, sai hình thức trình bày, lỗi hiển thị |
+| **7 · Văn phong** | ChatGPT | Đọc có nắm ngay, đúng nghĩa, đúng giọng không? | `tieu-chuan/ngon-ngu.md` | Sai nghĩa, câu mơ hồ ở chỗ cần quyết định |
+
+Trên điện thoại, kéo ngang bảng để xem đủ cột.
 
 **Vì sao thứ tự này.** Đề sai thì mọi lớp sau chấm đúng một bài sai, nên lớp 0 đứng trước khi làm. Nội dung trước hình thức, vì sửa câu chữ, bố cục khi nội dung chưa đứng vững là sửa hai lần. An toàn đứng cuối tầng nội dung để soi bản đã đủ ý.
 
@@ -81,11 +83,21 @@ Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức G
 
 **Lượt cuối là lượt kiểm.** Sau lượt 3, đủ điều kiện đóng ở luật C3 thì bếp trưởng chọn một: đóng lớp trên đúng bản vừa chấm, lỗi Nên sửa còn lại ghi lý do không sửa hoặc chuyển thành việc sau; hoặc sửa tiếp và chạy thêm một lượt.
 
-**Phụ bếp chấm mặc định** là giả định ban đầu, lấy từ nhận xét của Minh. Mỗi lớp giao cho phụ bếp hợp nhất thay vì mọi phụ bếp chấm mọi lớp. Với hai phụ bếp làm và đúng 3 lượt mỗi lớp thì một việc tốn khoảng 30 lượt gọi AI: làm 2; lớp 1 là 4, lớp 2 là 6, sáu lớp còn lại mỗi lớp 3. Gộp nhiều bản làm mà bếp trưởng thêm phần mới thì lớp 1 cần tới lượt 4. Gemini hết lượt thì lớp 6 có hai hãng, thêm 3. Vì lớp nào cũng sửa bản, gần như việc nào cũng cần thêm phiếu đối chiếu và vài lượt chấm lại theo luật C2, nên **dự trù 40 đến 50 lượt**: cộng khoảng 5 phiếu đối chiếu, mỗi lần mở lớp một phiếu, và 5 đến 15 lượt chấm lại do bảng C2 bắt. Nếu lớp nào cũng hết 5 lượt và chấm lại hai lần thì khoảng 65 đến 75, chưa kể phiếu đối chiếu và thay người. Đây là ước lượng. Lần chạy thật duy nhất là việc thiết kế quy trình này, tới 19/12/2026 đã tốn hơn 70 phiếu, phần lớn chạy trước khi có trần 5 lượt; sửa lại con số theo `so-chay.txt` của việc kế tiếp. Lệnh bắt lớp nào cũng có hãng khác Claude chấm, vì bếp trưởng là Claude và dễ bỏ qua lối nghĩ của chính mình. Đổi phân vai theo `quy-trinh/bang-diem-ai.md`.
+**Ai chấm mặc định** là giả định ban đầu, lấy từ nhận xét của Minh. Mỗi lớp giao cho phụ bếp hợp nhất thay vì mọi phụ bếp chấm mọi lớp. Lệnh bắt lớp nào cũng có hãng khác Claude chấm, vì bếp trưởng là Claude và dễ bỏ qua lối nghĩ của chính mình. Đổi phân vai theo `quy-trinh/bang-diem-ai.md`.
+
+**Chi phí một việc**, tính theo lượt gọi AI. Đây là ước lượng, sửa lại theo `so-chay.txt` của việc kế tiếp.
+
+| Mức | Số lượt | Cách tính |
+|---|---|---|
+| Đúng 3 lượt mỗi lớp | Khoảng 30 | Làm 2, lớp 1 là 4, lớp 2 là 6, sáu lớp còn lại mỗi lớp 3 |
+| Dự trù | 40 đến 50 | Thêm khoảng 5 phiếu đối chiếu và 5 đến 15 lượt chấm lại |
+| Lớp nào cũng hết 5 lượt và chấm lại hai lần | 65 đến 75 | Chưa kể đối chiếu và thay người |
+
+Cộng thêm 3 khi Gemini hết lượt, vì lớp 6 có hai hãng. Bếp trưởng thêm phần mới khi gộp nhiều bản làm thì lớp 1 cần tới lượt 4. Lần chạy thật duy nhất là việc thiết kế quy trình này, tới 19/12/2026 đã tốn hơn 80 phiếu, phần lớn chạy trước khi có trần 5 lượt.
 
 **Lớp 6 và 7** cùng nhận bản đã qua lớp 5 và không chờ nhau. Sửa theo lớp này thì lượt sau của cả hai lớp đều chấm bản đã sửa.
 
-**Bản thật.** Bếp trưởng lập `ban-cuoi.md` bằng lệnh `lap-cuoi` trước, rồi trước mỗi lượt của lớp 6 chụp bản hiển thị ở khổ máy tính và điện thoại vào `anh/`, kể cả khi đầu ra là Markdown, đặt tên `may-tinh….png` và `dien-thoai….png`, và ghi mã của bản được chụp vào `anh/nguon.txt`. Lệnh từ chối lớp 6 khi thiếu một khổ hoặc ảnh chụp từ bản khác, và loại phiếu không xác nhận đã mở từng ảnh. Markdown thì dựng ra trang giống GitHub rồi chụp, gồm cả sơ đồ. *Vì người chấm chỉ đọc chữ thô thì không thấy bảng tràn, sơ đồ vỡ.*
+**Bản thật.** Bếp trưởng lập `ban-cuoi.md` bằng lệnh `lap-cuoi` trước, rồi trước mỗi lượt của lớp 6 chụp bản hiển thị ở khổ máy tính và điện thoại vào `anh/`, kể cả khi đầu ra là Markdown, đặt tên `may-tinh…` và `dien-thoai…`, đuôi `.png` hay `.jpg`, và ghi mã của bản được chụp vào `anh/nguon.txt`. Lệnh từ chối lớp 6 khi thiếu một khổ hoặc ảnh chụp từ bản khác, và loại phiếu không xác nhận đã mở từng ảnh. Markdown thì dựng ra trang giống GitHub rồi chụp, gồm cả sơ đồ. *Vì người chấm chỉ đọc chữ thô thì không thấy bảng tràn, sơ đồ vỡ.*
 
 **Phần mềm chạy được**, ví dụ một luồng ERP: đề phải ghi cách mở bản chạy, dữ liệu thử và các ca nghiệm thu theo vai. Lớp 3 chạy luồng đúng SOP, lớp 5 thử bằng vai đủ quyền và vai thiếu quyền rồi đối chiếu trạng thái và lịch sử, lớp 6 thao tác trên bản chạy. Đọc mã không thay cho chạy thử. Lệnh hiện chỉ thu và gửi văn bản, nên từ chối bước `lam` với loại việc này. Với việc phần mềm, bản được chấm ở lớp 1 đến 7 là **hồ sơ bàn giao** theo `mau/ban-giao.md`: commit của mã, lệnh mở, tài khoản thử, dữ liệu thử và kết quả từng ca. Mã đổi thì commit trong hồ sơ đổi, nên phiếu cũ tự hết giá trị. Phần còn phải làm trước việc phần mềm đầu tiên là cho lệnh `lam` thu được mã và cho người chấm mở được bản chạy; làm khi Minh đã chốt nền tảng ERP.
 
@@ -105,7 +117,12 @@ Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức G
    - Bằng chứng của lớp 1 đổi thì lớp 1 phải chấm lại, không đối chiếu. Riêng `tong-hop.md`, `so-chay.txt` và phiếu trong `cham/` được gửi kèm nhưng không vào mã, vì chúng đổi sau mỗi lượt.
    - **Kết quả cũ sai mà mã không đổi**, ví dụ phát hiện phiếu hay bằng chứng dùng để kết luận Đạt là sai, hoặc dòng lớp 0 ở phần B hay luật D đổi sau khi lớp 0 đóng: bếp trưởng ghi ngay `- Lớp <số> · mở lại · <lý do>`. Từ đó việc mở lớp sau và bước `kiem` đều bị từ chối, và mọi phiếu Giữ, mọi phiếu chấm bằng `BAN=` dựa trên lần đóng cũ hết giá trị.
    - **Muốn dùng lại lớp đã mở lại:** còn lượt thì chạy thêm một lượt trên bản hiện có của lớp, không cần dòng mở lượt; hết lượt thì chấm lại bằng `BAN=` theo luật 5. Đủ bốn điều ở luật 3, hoặc chấm lại đạt, hoặc đã ghi mọi điều còn mở, thì ghi lại dòng đóng; dòng này kết thúc lần mở lại. Rồi đối chiếu hoặc chấm lại cho bản mới hơn nếu có, theo luật 2.
-2. **Bản hoặc đề đổi thì mọi lớp đã đóng phải có kết quả cho phiên bản mới.** Phần đổi là phần mới thì theo luật 7. Còn lại có hai cách: chấm lại trên bản mới (`BAN=<tên bản>`), hoặc phiếu đối chiếu (lệnh `doi-chieu`). Khi đối chiếu, một hãng khác Claude đọc phần khác nhau giữa hai phiên bản và kết luận từng lớp là **Giữ** hay **Chấm lại**. Người đối chiếu ghi số dòng của bảng dưới mà phần đổi gặp phải; lớp mà bảng bắt chấm lại thì lệnh tự đổi thành Chấm lại, dù người đối chiếu ghi Giữ. Lớp 0 không đối chiếu: bất cứ thứ gì trong mã lớp 0 ở luật 1 đổi (đề, lời gốc, luật ra đề, mẫu đề) thì chạy thêm lượt lớp 0 và đóng lại, theo luật 5 và 7; hết lượt thì chấm lại bằng `BAN=de-bai`, phiếu này dùng thay cho dòng đóng trên đề mới, không ghi dòng đóng khác. Bếp trưởng không tự khai là được giữ. Mỗi lớp chỉ đối chiếu từ lần chấm sạch gần nhất của nó. Đã có kết luận Chấm lại thì lớp đó không đối chiếu được nữa, kể cả khi bản đổi thêm, cho tới khi có phiếu chấm lại hết Chặn. Lớp đóng khi còn Chặn cũng không đối chiếu được, chỉ chấm lại. Bản nào bị chấm lại mà còn Chặn thì kết quả cũ của nó cũng hết dùng được. Lớp 6 không đối chiếu: ảnh gắn với đúng bản, nên bản đổi là chụp ảnh mới và chấm lại, kể cả khi chỉ đổi câu chữ. *Vì người vừa sửa là người dễ tin nhất rằng sửa của mình vô hại.*
+2. **Bản hoặc đề đổi thì mọi lớp đã đóng phải có kết quả cho phiên bản mới.** *Vì người vừa sửa là người dễ tin nhất rằng sửa của mình vô hại, bếp trưởng không tự khai là được giữ.*
+   - **Phần đổi là phần mới:** theo luật 7.
+   - **Còn lại, chọn một trong hai:** chấm lại trên bản mới (`BAN=<tên bản>`), hoặc phiếu đối chiếu (lệnh `doi-chieu`). Khi đối chiếu, một hãng khác Claude đọc phần khác nhau giữa hai phiên bản, ghi số dòng của bảng dưới mà phần đổi gặp phải, và kết luận từng lớp là **Giữ** hay **Chấm lại**. Lớp mà bảng bắt chấm lại thì lệnh tự đổi thành Chấm lại, dù người đối chiếu ghi Giữ.
+   - **Chỉ đối chiếu từ lần chấm sạch gần nhất của lớp.** Đã có kết luận Chấm lại thì lớp đó không đối chiếu được nữa, kể cả khi bản đổi thêm, cho tới khi có phiếu chấm lại hết Chặn. Lớp đóng khi còn Chặn, và bản bị chấm lại mà còn Chặn, cũng chỉ chấm lại.
+   - **Lớp 0** không đối chiếu: thứ gì trong mã lớp 0 đổi thì chạy thêm lượt lớp 0 và đóng lại, theo luật 5 và 7. Hết lượt thì chấm lại bằng `BAN=de-bai`; phiếu này dùng thay cho dòng đóng trên đề mới.
+   - **Lớp 6** không đối chiếu: ảnh gắn với đúng bản, nên bản đổi ở dòng nào của bảng cũng phải chụp lại và chấm lại lớp 6.
 
    | Sửa gì | Lớp phải chấm lại |
    |---|---|
@@ -117,11 +134,11 @@ Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức G
    | 6 · Câu chữ không đổi nghĩa, không đổi bố cục | 7 |
    | 7 · Căn cứ chấm đổi dù bản giữ nguyên: file trong `tieu-chuan/` hay `tri-thuc/` (lệnh tự nhận ra), dòng của lớp ở phần B, luật D, mẫu phiếu (người đối chiếu xét) | Lớp dùng căn cứ đó |
 
-   Sửa rơi vào nhiều dòng thì gộp các lớp lại. Chấm lại bằng `BAN=` không tính là lượt, dù lớp còn lượt hay đã hết; cách xử lý khi còn Chặn và khi xác nhận cũ mất căn cứ ở luật 5.
+   Một sửa đổi thuộc nhiều dòng thì chấm lại mọi lớp nêu ở các dòng đó, mỗi lớp một phiếu riêng. Chấm lại bằng `BAN=` không tính là lượt, dù lớp còn lượt hay đã hết; cách xử lý khi còn Chặn và khi xác nhận cũ mất căn cứ ở luật 5.
 3. **Chỉ mở lớp sau khi mọi lớp trước có kết quả cho đúng phiên bản đem chấm.** Lệnh kiểm các lớp trước ở hai chỗ: lúc mở lượt 1 của lớp sau, và ở bước `kiem`. Giữa các lượt của một lớp, lệnh chỉ kiểm lớp 0. *Vì bản còn sửa tiếp giữa các lượt, đối chiếu sau mỗi lượt là làm nhiều lần cùng một việc.* **Lớp đóng khi đủ bốn điều:**
    - ít nhất 3 lượt, tính từ lượt đầu chấm phần mới nhất (luật 7), lượt nào cũng đủ phiếu;
    - lượt cuối không phiếu nào còn Chặn, và hãng nào từng nêu Chặn ở lớp này thì có phiếu ở lượt cuối, ghi trạng thái của từng Chặn mình đã nêu trên đúng bản đem đóng. Lệnh tự gọi lại hãng đó từ lượt 3; phiếu bỏ sót lỗi nào thì bếp trưởng trả lại, tới hạn mà vẫn thiếu thì ghi còn mở lỗi đó. Hãng đó đang hết lượt thì chờ, hoặc chạy tiếp với người thay cho tới hạn ở luật 5;
-   - ít nhất một hãng chấm “Dùng được” ở lượt cuối (Minh chốt; kết luận của Claude cũng tính, vì phiếu của hãng khác Claude cùng lượt đã phải hết Chặn);
+   - ít nhất một hãng chấm “Dùng được” ở lượt cuối (Minh chốt). Tính cả kết luận của Claude là cách hiểu của bếp trưởng, chờ Minh xem;
    - dòng đóng trong `tong-hop.md` mang đúng mã của lượt cuối.
 
    Lệnh tự so mã, đếm lỗi Chặn, kiểm hãng xác nhận, loại phiếu sai khung. Đủ 5 lượt mà còn thiếu điều nào thì theo luật 5.
@@ -129,7 +146,7 @@ Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức G
 5. **Tối đa 5 lượt mỗi lớp.** *Minh chốt ngày 19/12/2026, để lớp nào cũng có điểm dừng.* Đếm từ lượt 1 của lớp, kể cả khi có phần mới hay bản đổi.
    - **Lượt 4, 5:** sửa bản, đổi người chấm hay bổ sung căn cứ rồi chấm tiếp. Bản không đổi thì ghi dòng `- Lớp <số> · mở lượt <số> · <đã đổi gì>` để lệnh cho chạy.
    - **Hết lượt 5 mà còn thiếu điều kiện ở luật 3:** ghi mỗi điều còn thiếu một dòng `- Lớp <số> · còn mở · lượt <số> · <điều còn thiếu, hậu quả, cách làm tạm>`, rồi đóng lớp trên bản vừa chấm. Điều còn thiếu gồm: lỗi Chặn, chưa hãng nào chấm “Dùng được”, hãng nêu lỗi chưa xác nhận, phần mới chưa đủ 3 lượt.
-   - **Sau đó bản đổi, hoặc kết quả bị bác trên đúng bản cũ:** chấm lại bằng `BAN=`, không tính là lượt. Chấm lại đạt khi phiếu hết Chặn. Áp cho mọi lần chấm lại, kể cả khi lớp còn lượt: trước khi dùng kết quả, bếp trưởng xét từng điều ở luật 3 còn căn cứ trên bản này không: phiếu “Dùng được” hay xác nhận của hãng nêu lỗi mất căn cứ khi chính nó bị bác, khi bằng chứng nó dựa vào bị bác, hoặc khi chỗ nó xác nhận đã bị sửa. Điều nào mất căn cứ thì phiếu mới phải có lại, không thì ghi còn mở. Lần một còn Chặn thì sửa rồi chấm lại lần hai. Từ lần hai trở đi còn Chặn thì ghi còn mở trên đúng mã đó và được mở lớp sau; bản lại đổi thì chấm lại một lần nữa, không sửa vòng thêm. Lỗi Chặn nêu ở lần chấm lại cũng phải chính hãng đó xác nhận đã hết. Chỉ đổi chữ `còn mở` ở một dòng thành `đã hết` khi có phiếu đó; hãng khác thấy đã hết thì vẫn giữ dòng và ghi thêm “chờ <hãng> xác nhận”. Dòng ghi lúc chấm lại: `- Lớp <số> · còn mở · chấm lại <mã bản>-<mã đề> · <lỗi…>`.
+   - **Sau đó bản đổi, hoặc kết quả bị bác trên đúng bản cũ:** chấm lại bằng `BAN=`, không tính là lượt. Chấm lại đạt khi phiếu hết Chặn. Áp cho mọi lần chấm lại, kể cả khi lớp còn lượt: trước khi dùng kết quả, bếp trưởng xét từng điều ở luật 3 còn căn cứ trên bản này không: phiếu “Dùng được” hay xác nhận của hãng nêu lỗi mất căn cứ khi chính nó bị bác, khi bằng chứng nó dựa vào bị bác, hoặc khi chỗ nó xác nhận đã bị sửa. Điều nào mất căn cứ thì phiếu mới phải có lại, không thì ghi còn mở. Còn Chặn mà lớp **còn lượt** thì ghi dòng mở lại và dùng lượt chính tiếp theo. Lớp **đã hết lượt** thì sửa rồi chấm lại lần hai; từ lần hai trở đi còn Chặn thì ghi còn mở trên đúng mã đó và được mở lớp sau; bản lại đổi thì chấm lại một lần nữa, không sửa vòng thêm. Lỗi Chặn nêu ở lần chấm lại cũng phải chính hãng đó xác nhận đã hết. Chỉ đổi chữ `còn mở` ở một dòng thành `đã hết` khi có phiếu đó; hãng khác thấy đã hết thì vẫn giữ dòng và ghi thêm “chờ <hãng> xác nhận”. Dòng ghi lúc chấm lại: `- Lớp <số> · còn mở · chấm lại <mã bản>-<mã đề> · <lỗi…>`.
    - **Minh thấy hết:** lệnh `kiem` in số lượt của từng lớp và mọi dòng còn mở; bếp trưởng chép vào `ket-qua.md`. Phần nên làm thành việc riêng thì ghi vào `viec-sau.md`.
    - **Riêng lớp 0** (đề xuất của bếp trưởng, chờ Minh chốt): đề còn lỗi Chặn thì hỏi Minh trước khi giao làm, không để phụ bếp phải đoán; Minh cho thì ghi `- Lớp 0 · Minh cho giao làm · mã <mã lớp 0> · <lỗi Minh đã xem; lời Minh>`. Đề đổi thì hỏi lại. Lệnh `lam` từ chối khi thiếu dòng này.
    - **Việc bắt đầu trước ngày Minh chốt** mà lớp đã quá 5 lượt thì được thêm đúng một lượt, ghi `- Lớp <số> · lượt xác nhận <số> · chuyển tiếp`. Lượt này tính là tới hạn, điều còn mở ghi theo số của lượt này. Đây là ngoại lệ duy nhất.
@@ -138,7 +155,7 @@ Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức G
    - Ghi `- Lớp <số> · tính lượt từ <số> · <phần mới>`. Còn lượt thì chạy đủ 3 lượt. Không còn đủ lượt thì ghi phần mới đã qua mấy lượt vào dòng còn mở (luật 5), hoặc tách phần mới thành việc riêng.
    - Lớp đã đóng mà phần mới chạm tới: còn lượt thì ghi dòng mở lại rồi chạy tiếp; hết lượt thì chấm lại bằng `BAN=` và ghi còn mở.
    - Sửa đúng chỗ phiếu của lớp nêu thì lớp đó không tính là phần mới, vì người nêu kiểm chỗ đó ở lượt sau.
-   - Minh nói thêm thì ghi lời mới vào `de-tho.md`, sửa đề, đóng lại lớp 0, rồi theo luật 2. Đề hay nguồn đổi sau bước `lam` thì chọn một: bản làm cũ vẫn dùng được thì ghi dòng `- Lớp 1 · chấm bù · <vì sao còn dùng được>` và chấm tiếp; không dùng được thì chuyển `ban-lam/`, `danh-tinh.txt`, `lam-theo-de.txt`, các `ban-gop-*` và `cham/` từ lớp 1 vào `luu-<ngày>/`, rồi chạy `lam` lại từ đầu. Lời mới là một đầu ra khác thì tách thành việc riêng. Điều Minh đã chốt thì người chấm không chấm lại quyết định, chỉ kiểm chỗ ghi có đúng lời Minh không.
+   - Minh nói thêm thì ghi lời mới vào `de-tho.md`, sửa đề, đóng lại lớp 0, rồi theo luật 2. Đề hay nguồn đổi sau bước `lam` thì chọn một: bản làm cũ vẫn đáp ứng thì ghi dòng `- Lớp 1 · dùng lại bản làm · <mã đề cũ> → <mã đề mới> · <vì sao vẫn đáp ứng>`, giữ các dòng nguồn đã ghi, và chấm tiếp sau khi lớp 0 có kết quả trên đề mới; sổ chạy ghi như chấm bù, nên việc đó không dùng để chứng minh điều 1 phần H; không dùng được thì chuyển `ban-lam/`, `danh-tinh.txt`, `lam-theo-de.txt`, các `ban-gop-*` và `cham/` từ lớp 1 vào `luu-<ngày>/`, rồi chạy `lam` lại từ đầu. Lời mới là một đầu ra khác thì tách thành việc riêng. Điều Minh đã chốt thì người chấm không chấm lại quyết định, chỉ kiểm chỗ ghi có đúng lời Minh không.
 8. **Tình huống chưa có luật thì chọn cách chặt hơn.** Không rõ kết quả của một lớp còn dùng được không thì coi như hết: ghi dòng mở lại, chấm lại. Danh sách tình huống hồ sơ hỏng ở luật 1 và 2 chưa đủ và không cố liệt kê cho hết (`viec-sau.md` của việc thiết kế quy trình, mục 4); luật này là mặc định cho phần còn lại. *Vì chấm thừa một lượt rẻ hơn nhiều so với dùng nhầm một bản chưa ai kiểm.*
 
 ## D. Luật chấm
@@ -168,32 +185,33 @@ Trên máy có Claude Code, Codex CLI và Gemini CLI, đứng ở thư mục rep
 
 ```bash
 V=viec/2026-12-18-pham-vi-erp
+R=cong-cu/chay-viec.sh
 
 # Tầng 1: phản biện de-bai.md. Chạy lại cùng lệnh cho lượt sau
-cong-cu/chay-viec.sh cham $V 0
+$R cham $V 0
 
 # Tầng 2: mặc định claude và codex
-cong-cu/chay-viec.sh lam $V
+$R lam $V
 
 # Tầng 3: lớp 1 đến 5. Lớp trước xong mới mở được lớp sau
-cong-cu/chay-viec.sh cham $V 1
+$R cham $V 1
 
 # Tầng 4: lập ban-cuoi.md, chụp ảnh vào anh/, rồi chấm lớp 6 và 7
-cong-cu/chay-viec.sh lap-cuoi $V
-cong-cu/chay-viec.sh cham $V 6
+$R lap-cuoi $V
+$R cham $V 6
 
 # Bản đổi (luật C2): hỏi lớp nào giữ, rồi chấm lại lớp cần chấm
-cong-cu/chay-viec.sh doi-chieu $V ban-gop-4
-BAN=ban-gop-4 cong-cu/chay-viec.sh cham $V 2
+$R doi-chieu $V ban-gop-4
+BAN=ban-gop-4 $R cham $V 2
 
 # Đổi phụ bếp riêng một lớp, ví dụ khi Gemini hết lượt
-AI_LOP_6="claude codex" cong-cu/chay-viec.sh cham $V 6
+AI_LOP_6="claude codex" $R cham $V 6
 
 # Kiểm người chấm bằng bản có lỗi cài (phần E)
-BAN=ban-gop-2.cai-loi cong-cu/chay-viec.sh cham $V 2
+BAN=ban-gop-2.cai-loi $R cham $V 2
 
 # Trước khi trình Minh
-cong-cu/chay-viec.sh kiem $V
+$R kiem $V
 ```
 
 Trước lần gọi AI đầu tiên trên một máy, theo đúng thứ tự:
@@ -204,13 +222,23 @@ Trước lần gọi AI đầu tiên trên một máy, theo đúng thứ tự:
 
 Bước 1 chưa xong thì chưa gọi AI nào. AI không trả lời thì giao cho hãng khác Claude còn lượt, ví dụ Gemini thay ChatGPT, bằng `AI_LOP_<số>`. Cả ChatGPT và Gemini đều hết lượt thì dừng ở lượt đang dở và chờ, không để Claude chấm một mình; lớp 2 chờ tới khi đủ hai hãng. Không ghi thông tin đăng nhập vào repo.
 
-Mỗi AI đứng trong một bản sao tạm chỉ gồm luật, tiêu chuẩn, mẫu, lệnh, và các nguồn nêu ở mục 8 của đề. Tài liệu khác trong repo không được chép. Bản sao không chứa bản của nhau, danh tính, lỗi cài, hay file trong `.gitignore`. **Giả định:** AI không tự tìm đọc ngoài bản sao. Giả định này chưa được máy ép (`viec-sau.md` của việc thiết kế quy trình, mục 6), nên chừng nào chưa khoá được quyền đọc, chỉ chạy theo một trong hai cách: chỉ dùng nội dung đã công khai đúng từng chữ; hoặc chạy trên máy, hay tài khoản máy, mà mọi tài liệu đọc được đều đã được Minh cho phép gửi cho mọi hãng sẽ gọi. Bản sao không phải hàng rào, nên dữ liệu nhạy cảm thật không để trên máy chạy lệnh. Trước khi gửi, lệnh quét các dạng khoá bí mật hay gặp và dừng nếu thấy; bước này không thay cho cổng dữ liệu. Lúc chấm, AI nhận đề, bản cần chấm, dòng của lớp đó trong phần B; lớp 0 nhận thêm `de-tho.md`, lớp 6 nhận thêm ảnh trong `anh/`.
+Mỗi AI đứng trong một bản sao tạm chỉ gồm luật, tiêu chuẩn, mẫu, lệnh, và các nguồn nêu ở mục 8 của đề. Tài liệu khác trong repo không được chép. Bản sao không chứa bản của nhau, danh tính, lỗi cài, hay file trong `.gitignore`. **Giả định:** AI không tự tìm đọc ngoài bản sao. Giả định này chưa được máy ép (`viec-sau.md` của việc thiết kế quy trình, mục 6), nên chừng nào chưa khoá được quyền đọc thì chỉ chạy, kể cả gọi thử, trên máy hay tài khoản máy mà **mọi thứ CLI đọc được**, gồm cả file ghi nhớ của nó, đều đã công khai đúng từng chữ hoặc đã được Minh cho phép gửi cho mọi hãng sẽ gọi. Chưa xác nhận được thì chưa gọi. Bản sao không phải hàng rào, nên dữ liệu nhạy cảm thật không để trên máy chạy lệnh. Trước khi gửi, lệnh quét các dạng khoá bí mật hay gặp và dừng nếu thấy; bước này không thay cho cổng dữ liệu. Lúc chấm, AI nhận đề, bản cần chấm, dòng của lớp đó trong phần B; lớp 0 nhận thêm `de-tho.md`, lớp 6 nhận thêm ảnh trong `anh/`.
 
 Lệnh tự ghi từng bước kèm giờ và mã phiên bản vào `so-chay.txt`, để lần lại được việc nào làm trước. Lệnh tự đếm lượt. Từ lượt 2, lệnh gửi kèm phiếu gần nhất của chính người chấm, kể cả khi người đó vừa vắng vài lượt, và `tong-hop.md`. Mỗi lượt có danh sách phiếu phải có (`luot-<số>.can`). Một AI lỗi thì lượt chưa xong: chạy lại đúng lệnh để bù phiếu thiếu, AI hết lượt thì đổi người ngay trong lệnh đó. Người mới nhận phiếu lượt trước làm bàn giao.
 
 **Điều kiện để lệnh bảo đảm đúng:** mỗi việc chỉ một bếp trưởng chạy, mỗi lúc một lệnh, và không sửa file của việc đó khi lệnh đang chạy. Ngoài điều kiện này, lệnh vẫn cố chụp bản trước khi gửi, nhưng không cam kết. Hồ sơ trong `cham/`, `so-chay.txt` và thư mục `.tam/` do lệnh ghi, không sửa tay; mất `.tam/` thì phải chấm lại thay vì đối chiếu. Máy bị ngắt giữa chừng: lệnh đã xử lý các ca từng gặp, chưa cam kết cho mọi ca. Dấu hiệu cần chạy lại lượt: thư mục `cham/` thiếu phiếu so với `luot-<số>.can`, hoặc `so-chay.txt` có dòng “bắt đầu” mà không có dòng “xong”. **Mã lệnh chưa được soi riêng**, mới kiểm bằng bài thử `cong-cu/thu-chay-viec.sh`, nên trước khi trình, bếp trưởng tự đếm Chặn trong phiếu cuối của từng lớp và đối chiếu sổ chạy. Soi mã là việc sau, xem `viec-sau.md` của việc thiết kế quy trình.
 
-Lệnh tự từ chối trong các trường hợp sau, trừ lượt kiểm người chấm trên bản `.cai-loi` thì không xét số hãng: lớp cần dùng đang mở lại; mở lượt 1 của một lớp mà có lớp trước chưa đóng hoặc chưa có kết quả cho bản đem chấm; `lam` khi lớp 0 chưa đóng, hoặc chưa chấm lại, trên đúng mã lớp 0 hiện tại; bếp trưởng chưa ghi xử lý lượt trước; đã đủ lượt mà bản chưa đổi và không có dòng mở lượt hay mở lại; chạy quá 5 lượt (trừ lượt xác nhận chuyển tiếp); đóng lớp khi thiếu điều kiện ở luật C3 mà chưa tới lượt 5 hoặc chưa ghi còn mở; `lam` khi đề còn lỗi Chặn mà chưa có lời Minh trên đúng mã đó (đề xuất chờ Minh chốt, luật C5); bản làm được làm theo đề cũ hoặc nguồn cũ; làm lại mà còn bản gộp hay phiếu lớp 1 của lần trước; lớp 2 có ít hơn hai hãng; lớp chỉ có Claude chấm; bản làm không có ai khác chấm; đề dẫn tới file chưa có trên Git hoặc không ghi rõ tài liệu gốc.
+Lệnh tự từ chối khi:
+
+| Thao tác | Bị từ chối khi |
+|---|---|
+| Mọi lần gọi AI | Hãng chưa có dòng Phạm vi gửi. Đề dẫn tới file chưa có trên Git, hoặc không ghi rõ tài liệu gốc |
+| `lam` | Lớp 0 chưa đóng, hoặc chưa chấm lại, trên đúng mã lớp 0 hiện tại. Đề còn lỗi Chặn mà chưa có lời Minh trên đúng mã đó (đề xuất chờ Minh chốt, luật C5). Còn bản gộp hay phiếu lớp 1 của lần làm trước |
+| `cham`, mở lượt 1 | Lớp trước chưa đóng, đang mở lại, hoặc chưa có kết quả cho bản đem chấm. Lớp 6 và 7 mở cùng nhau, chỉ xét các lớp tới lớp 5 |
+| `cham`, lượt sau | Chưa ghi xử lý lượt trước. Đã đủ lượt mà bản chưa đổi và không có dòng mở lượt hay mở lại. Quá 5 lượt, trừ lượt xác nhận chuyển tiếp |
+| `cham` lớp 1 | Bản làm theo đề cũ hoặc nguồn cũ mà không có dòng dùng lại bản làm. Bản gộp không rõ nguồn. Không có ai chấm ngoài người làm |
+| Chọn người chấm | Lớp 2 ít hơn hai hãng. Lớp chỉ có Claude chấm. Hai điều này không áp cho bản `.cai-loi` (phần E) |
+| Đóng lớp, `kiem` | Thiếu điều kiện ở luật C3 mà chưa tới hạn, hoặc tới hạn mà chưa ghi còn mở |
 
 ## G. Học từ góp ý của Minh
 
@@ -244,6 +272,7 @@ Bếp trưởng lập bảng bốn điều, ChatGPT đối chiếu từng bằng
 
 ## Nhật ký
 
+- 19/12/2026 · 5.31 · Theo lượt 1 lớp Giao diện, Văn phong và lần chấm lại của lớp 1, 2, 4, 5: chi phí và giới hạn hiện ngay phần Minh đọc; sơ đồ lượt gọn cho điện thoại; điều kiện từ chối, chi phí thành bảng; cột người chấm đứng thứ hai; lớp còn lượt thì phải dùng lượt; nhánh dùng lại bản làm; duyệt công khai theo nội dung.
 - 19/12/2026 · 5.30 · Theo lần chấm lại của lớp 1, 2, 4, 5 và bếp trưởng tự xem bản hiển thị: sơ đồ và khối lệnh đọc được trên điện thoại; luật C1 thành bảng; chưa khoá được quyền đọc thì chỉ chạy với nội dung được phép gửi cho mọi hãng; hai cách xử lý khi đề đổi sau bước làm.
 - 19/12/2026 · 5.29 · Theo lượt 5 lớp An toàn: kiểm máy trước khi gọi AI; lỗi an toàn chưa được hãng nêu xác nhận cũng chặn giao dùng.
 - 19/12/2026 · 5.28 · Theo lượt 4 lớp An toàn: gọi thử AI từ thư mục rỗng; kiểm quyền đọc, ghi bằng file giả; sổ chạy ghi commit lúc gửi.

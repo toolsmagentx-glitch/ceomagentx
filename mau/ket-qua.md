@@ -10,7 +10,7 @@ Chép từ lệnh `kiem`: lỗi Chặn, lớp chưa có hãng nào chấm “Dù
 | Lớp | Điều còn mở | Hậu quả khi gặp | Cách làm tạm |
 |---|---|---|---|
 
-**Dùng vào việc:** <quyết định hoặc việc vận hành nào, từ ngày nào; chưa dùng thì ghi chưa>
+**Dùng vào việc:** mã bản đã dùng, rồi <quyết định hoặc việc vận hành nào, từ ngày nào; chưa dùng thì ghi chưa>
 
 ## Lời Minh
 > <chép nguyên văn>

@@ -1,12 +1,12 @@
 # Bảng điểm AI · MagentX
 
-**Cập nhật gần nhất: 18/12/2026**
+**Cập nhật gần nhất: 19/12/2026**
 
 Sau mỗi việc chạy qua `quy-trinh/ra-de-va-cham-cheo.md`, bếp trưởng thêm dòng cho từng phụ bếp. Đủ 5 việc cùng loại thì xem lại phân vai theo `quy-trinh/bep-truong.md` phần B.
 
 ## Làm bài
 
-| Ngày | Việc | Loại việc | AI | Lỗi Chặn bị chấm | Bản cuối lấy nhiều nhất từ bản này | Minh |
+| Ngày | Việc | Loại việc | AI | Lỗi Chặn bị chấm | Bản cuối lấy nhiều nhất từ bản này | Minh duyệt hay trả lại |
 |---|---|---|---|---|---|---|
 
 ## Chất lượng đề
