@@ -605,3 +605,12 @@ Bản 5.17 thành bản mới, nên lớp 1 và lớp 2 chấm lại trên bản
 | Ba chỗ nói khác nhau về lệnh kiểm gì giữa các lượt; `lam` khi đề còn Chặn chưa có trong phần F; chi phí chưa có mức trần; mẫu chỉ nói Chặn | Nên sửa | Đã sửa | — |
 | Claude: ai xếp một chỗ sửa là phần mới | Nên sửa | Sửa gọn | Không chắc thì coi là mới |
 | Claude: thêm cách bác một Chặn không có căn cứ | Nên sửa | Không sửa | Cho bếp trưởng bác Chặn là mở lại đường tự khai. Trần 5 lượt đã chặn việc kéo dài; lỗi bếp trưởng không đồng ý thì ghi còn mở kèm ý kiến để Minh thấy |
+
+## Chấm lại lớp 1 và 2 trên bản 5.18 · lần hai, tới hạn
+
+**Bản được chấm:** ban-gop-2 · mã 3deb31b2-6f63e556 · Claude chấm lớp 2: "Dùng được". ChatGPT: lớp 1 còn 1 Chặn, lớp 2 còn 3 Chặn. Theo luật C5, ghi còn mở và đi tiếp. Các chỗ sửa được bằng câu chữ gom vào bản sửa sau lượt 1 lớp 4.
+
+- Lớp 1 · còn mở · chấm lại 3deb31b2 · hồ sơ thiếu dòng lượt xác nhận chuyển tiếp của lớp 1; lớp 1 đóng ở lượt 7, lần chấm lại này chính là lượt xác nhận của nó
+- Lớp 2 · còn mở · chấm lại 3deb31b2 · lớp hết lượt mà bị mở lại trên đúng mã cũ thì C1 chưa ghi đường đi; lệnh đã cho chấm lại bằng BAN; sẽ sửa câu chữ ở lớp 4
+- Lớp 2 · còn mở · chấm lại 3deb31b2 · hãng nêu Chặn rồi vắng một lượt, khi trở lại có thể không nhận được phiếu gốc của mình; cách làm tạm: bếp trưởng gửi kèm phiếu cũ; sẽ sửa lệnh
+- Lớp 2 · còn mở · chấm lại 3deb31b2 · C2, C5 và luật bếp trưởng chưa thống nhất sau lần chấm lại thứ nhất và thứ hai; sẽ sửa câu chữ ở lớp 4
