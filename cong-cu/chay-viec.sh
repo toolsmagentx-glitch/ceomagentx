@@ -250,7 +250,7 @@ dat_chan() {
   while read -r ten k _; do c="$(chan_trong "$d/$ten")" || return 1; tong=$((tong+c)); done < "$2"
   [ "$(grep -c "^- Lớp $1 · còn mở · $3 · ." "$TH" 2>/dev/null || true)" -ge "$tong" ]
 }
-toi_han_luot() { [ $(($2 - $(moc_luot "$1") + 1)) -ge "$TOI_DA" ] && echo 1 || echo 0; }
+toi_han_luot() { grep -q "^- Lớp $1 · lượt xác nhận $2 · ." "$TH" 2>/dev/null && { echo 1; return; }; [ $(($2 - $(moc_luot "$1") + 1)) -ge "$TOI_DA" ] && echo 1 || echo 0; }
 # Chấm lại tới lần thứ hai mà còn Chặn cũng là tới hạn.
 toi_han_lai() { [ "$(ls "$VIEC/cham/lop-$1"/cham-lai-*.can 2>/dev/null | wc -l | tr -d ' ')" -ge 2 ] && echo 1 || echo 0; }
 

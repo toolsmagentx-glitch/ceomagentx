@@ -557,3 +557,17 @@ Bếp trưởng dừng ở đây. Từ lượt 12 tới 18, mỗi lượt ChatGP
 
 - Lớp 0 · lượt xác nhận 12 · chuyển tiếp sang luật 5 lượt, theo đề mục 7
 - Lớp 2 · lượt xác nhận 19 · chuyển tiếp sang luật 5 lượt, theo đề mục 7
+
+## Lớp 0 · Đề · lượt 12
+
+**Phiếu:** `luot-12-de-bai-boi-codex.md` · mã 7d69a7b2-f3e3f42b · lượt xác nhận, nên đề giữ nguyên
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Lượt xác nhận chưa được tính là tới hạn | Chặn | Đã sửa ở quy trình và lệnh, ghi còn mở vì Mun chưa xác nhận | Đúng. Đề không phải sửa: đề ghi còn Chặn thì ghi là còn mở, nay lệnh làm đúng như vậy, có ca thử | 1, 2 |
+| Đề chưa tách tiêu chí đóng trước hạn và tới hạn | Chặn | Thêm ca thử gọi thẳng `kiem`, ghi còn mở | Quy trình C3 và lệnh đã đòi có hãng chấm "Dùng được"; chỉ thiếu câu này trong tiêu chí của đề | 1 |
+| Cặp ca `lam` và ca ghi sót một lỗi | Nên sửa | Đã thêm ca thử, đề giữ nguyên | — | — |
+
+- Lớp 0 · còn mở · lượt 12 · đề chưa nói rõ lượt xác nhận tính là tới hạn; hậu quả: hồ sơ chuyển tiếp có thể bị kẹt; đã sửa ở quy trình C5 và lệnh, Mun chưa xác nhận
+- Lớp 0 · còn mở · lượt 12 · tiêu chí của đề chưa bắt buộc có hãng chấm "Dùng được"; hậu quả: người nghiệm thu chỉ đọc đề có thể bỏ sót điều kiện này; quy trình C3 và lệnh đã ép, có ca thử
+- Lớp 0 · đóng · de-bai · mã 7d69a7b2-f3e3f42b

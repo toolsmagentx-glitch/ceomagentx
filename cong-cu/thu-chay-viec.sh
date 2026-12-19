@@ -157,6 +157,7 @@ dung "sổ chạy xếp lượt cuối của lớp 0 trước bước làm" test
 echo "- Lớp 6 · đóng · ban-cuoi · mã $(awk 'NR==1{print $2}' "$V/cham/lop-6/luot-4.can")" >> "$V/tong-hop.md"; tu_choi "trình khi lớp 7 chưa đóng" "lớp 7 chưa đóng" "$R" kiem "$V"
 dong 7 ban-cuoi; duoc "ca đủ điều kiện được trình" "$R" kiem "$V"
 P="$V/cham/lop-5/luot-3-ban-gop-5-boi-codex.md"; cp "$P" "$T/phieu"
+sed 's/Dùng được/Sửa rồi dùng/' "$T/phieu" > "$P"; tu_choi "trình khi hết Chặn mà chưa hãng nào chấm Dùng được" "lớp 5 chưa đóng" "$R" kiem "$V"; cp "$T/phieu" "$P"
 sed 's/| Nên sửa | a/| Chặn | a/' "$T/phieu" > "$P"; tu_choi "trình khi phiếu cuối của đúng một lớp còn Chặn" "lớp 5 chưa đóng" "$R" kiem "$V"
 cp "$T/phieu" "$P"; mv "$V/cham/lop-5/luot-1.can" "$T/can"; tu_choi "trình khi đúng một lớp thiếu lượt" "lớp 5 chưa đóng" "$R" kiem "$V"
 mv "$T/can" "$V/cham/lop-5/luot-1.can"; duoc "trả lại như cũ thì trình được" "$R" kiem "$V"
@@ -170,7 +171,8 @@ rm "$V"/cham/lop-5/cham-lai-*; duoc "bỏ phiếu thử thì trình được" "$
 cp "$T/de2" "$V/de-bai.md"; tu_choi "miễn lớp 3 khi đề có tri thức nghề" "lớp 3 chưa đóng" "$R" kiem "$V"; cp "$T/de" "$V/de-bai.md"
 cp -R "$V/cham" "$T/cham-km"; cp "$V/tong-hop.md" "$T/th-km"; for i in 4 5; do echo "- Lớp 5 · mở lượt $i · đổi người" >> "$V/tong-hop.md"; duoc "lớp 5 lượt $i còn Chặn" env CHAN=1 "$R" cham "$V" 5; ghi 5 "$i"; done; dong 5 ban-gop-5
 tu_choi "kiem khi chạm 5 lượt mà chưa ghi lỗi còn mở" "lớp 5 chưa đóng" "$R" kiem "$V"
-echo "- Lớp 5 · còn mở · lượt 5 · lỗi thử" >> "$V/tong-hop.md"; duoc "kiem khi đã ghi lỗi còn mở" "$R" kiem "$V"; dung "kiem in lỗi còn mở cho Minh" test "$("$R" kiem "$V" | grep -c 'còn mở · lượt 5 · lỗi thử')" = 1
+P5="$V/cham/lop-5/luot-5-ban-gop-5-boi-codex.md"; cp "$P5" "$T/p5"; echo "| Chặn | z | lỗi hai | b | c |" >> "$P5"
+echo "- Lớp 5 · còn mở · lượt 5 · lỗi thử" >> "$V/tong-hop.md"; tu_choi "kiem khi mới ghi một trong hai lỗi còn mở" "lớp 5 chưa đóng" "$R" kiem "$V"; cp "$T/p5" "$P5"; duoc "kiem khi đã ghi lỗi còn mở" "$R" kiem "$V"; dung "kiem in lỗi còn mở cho Minh" test "$("$R" kiem "$V" | grep -c 'còn mở · lượt 5 · lỗi thử')" = 1
 rm -r "$V/cham"; cp -R "$T/cham-km" "$V/cham"; cp "$T/th-km" "$V/tong-hop.md"
 echo "đổi chữ" >> "$V/ban-cuoi.md"; chup_anh ban-cuoi
 tu_choi "trình khi bản cuối đã đổi" "chưa đủ điều kiện" "$R" kiem "$V"
@@ -234,6 +236,9 @@ for i in 10 11 12 13; do echo "$i" >> "$V/ban-gop-1.md"; echo "- Lớp 1 · tín
 echo 14 >> "$V/ban-gop-1.md"; echo "- Lớp 1 · mở lượt 14 · đổi người" >> "$V/tong-hop.md"; tu_choi "đủ 5 lượt còn Chặn thì không chấm thêm" "còn mở" cham 1
 moi_viec r; for i in 1 2 3 4 5; do echo "$i" >> "$V/de-bai.md"; duoc "lớp 0 còn Chặn, lượt $i" env CHAN=1 "$R" cham "$V" 0; ghi 0 "$i"; done; dong 0 de-bai; echo "- Lớp 0 · còn mở · lượt 5 · thiếu dữ kiện" >> "$V/tong-hop.md"
 tu_choi "đề còn Chặn thì chưa được giao làm" "Hỏi Minh trước" "$R" lam "$V"; echo "- Lớp 0 · Minh cho giao làm · được" >> "$V/tong-hop.md"; duoc "Minh cho thì giao làm" "$R" lam "$V"
+moi_viec s; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"; echo "- Lớp 1 · tính lượt từ 2 · phần mới" >> "$V/tong-hop.md"
+for i in 1 2 3 4; do echo "$i" >> "$V/ban-gop-1.md"; duoc "chuyển tiếp, lượt $i" env CHAN=1 "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1; echo "- Lớp 1 · còn mở · lượt 4 · x" >> "$V/tong-hop.md"
+tu_choi "chưa tới hạn tính từ mốc" "lớp 1 chưa đóng" cham 2; echo "- Lớp 1 · lượt xác nhận 4 · chuyển tiếp" >> "$V/tong-hop.md"; duoc "lượt xác nhận được tính là tới hạn" cham 2
 moi_viec q; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"
 for i in 1 2 3; do duoc "chỉ Sửa rồi dùng, lượt $i" env KL="Sửa rồi dùng" "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1
 tu_choi "hết Chặn nhưng chưa hãng nào chấm Dùng được" "lớp 1 chưa đóng" cham 2
