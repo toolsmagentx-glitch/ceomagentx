@@ -1,38 +1,38 @@
 # Tổng hợp: [tên việc]
 
-Bếp trưởng ghi sau mỗi lượt chấm. Lệnh chạy đọc các dòng bắt đầu bằng `- Lớp` và `- Phạm vi gửi`, nên chép nguyên dạng trong các khung dưới đây và thay phần trong ngoặc nhọn. Xoá phần hướng dẫn khi điền.
+Bếp trưởng ghi sau mỗi lượt chấm. Lệnh chạy đọc các dòng bắt đầu bằng `- Lớp` và `- Phạm vi gửi`, nên chép nguyên dòng mẫu, gồm cả dấu gạch đầu dòng, và thay phần trong ngoặc nhọn. Một dòng mẫu là một dòng khi ghi, dù màn hình hẹp hiện thành nhiều dòng. Xoá phần hướng dẫn khi điền.
 
 ## Đầu việc
 
 **Bắt buộc:** mỗi hãng sẽ gọi một dòng.
 
-```
-- Phạm vi gửi · hãng: <claude, codex hay gemini> · <nhóm tài liệu hãng này được nhận> · <lời Minh cho đúng cặp này, hoặc: đã công khai, commit …>
-```
+* `- Phạm vi gửi · hãng: <hãng> · <nhóm> · <căn cứ>`
+
+`<hãng>`: claude, codex hay gemini. `<nhóm>`: nhóm tài liệu hãng này được nhận. `<căn cứ>`: lời Minh cho đúng cặp hãng và nhóm này, hoặc “đã công khai, commit …”.
 
 **Khi có:**
 
-```
-- Minh cho công khai · <file> · mã <8 ký tự> · <lời Minh>
-- Lớp 3 · không áp dụng · <việc không thuộc nghề nào có file tri thức>
-- Lớp 1 · chấm bù · <nguồn của ban-gop-1.md, khi bản có sẵn từ trước bước lam>
-```
+* `- Minh cho công khai · <file> · mã <mã> · <lời>`
+* `- Lớp 3 · không áp dụng · <lý do>`
+* `- Lớp 1 · chấm bù · <nguồn>`
+
+`<mã>`: 8 ký tự đầu của sha256 đúng bản sẽ đăng. `<lý do>`: việc không thuộc nghề nào có file tri thức. `<nguồn>`: bản có sẵn từ trước bước `lam` lấy ở đâu.
 
 ## Nguồn của ban-gop-1.md
 
 Ghi lúc lập bản gộp, kể cả khi chỉ chép một bản làm. Mỗi bản được lấy ý một dòng. Bản chấm bù chỉ ghi dòng cuối.
 
-```
-- Lớp 1 · gộp từ · <ban-a> · mã <mã bản làm trong so-chay.txt, đúng lần làm hiện tại> · <lấy phần nào>
-- Lớp 1 · bếp trưởng thêm khi gộp · <phần nào, vì sao>
-- Lớp 1 · bản gộp đầu tiên · mã <8 ký tự đầu của sha256 lúc vừa lập>
-```
+* `- Lớp 1 · gộp từ · <bản> · mã <mã> · <phần>`
+* `- Lớp 1 · bếp trưởng thêm khi gộp · <phần>`
+* `- Lớp 1 · bản gộp đầu tiên · mã <mã>`
+
+`<bản>`: ban-a, ban-b… `<mã>` ở dòng đầu: mã bản làm trong `so-chay.txt`, đúng lần làm hiện tại; ở dòng cuối: 8 ký tự đầu của sha256 lúc vừa lập. `<phần>`: lấy hoặc thêm phần nào, vì sao.
 
 Đề hay nguồn đổi sau bước `lam` mà bản làm cũ vẫn dùng được (luật C7): giữ các dòng trên, ghi thêm:
 
-```
-- Lớp 1 · dùng lại bản làm · <mã đề cũ> → <mã đề mới> · <vì sao bản vẫn đáp ứng>
-```
+* `- Lớp 1 · dùng lại bản làm · <cũ> → <mới> · <lý do>`
+
+`<cũ>`, `<mới>`: mã đề trước và sau. `<lý do>`: vì sao bản vẫn đáp ứng đề mới.
 
 ## Mỗi lượt
 
@@ -50,9 +50,7 @@ Ghi lúc lập bản gộp, kể cả khi chỉ chép một bản làm. Mỗi b�
 
 Đủ bốn điều ở luật C3 và không sửa thêm. Mã chép từ đầu phiếu của lượt cuối.
 
-```
-- Lớp <số> · đóng · <tên bản> · mã <mã phiên bản>
-```
+* `- Lớp <số> · đóng · <tên bản> · mã <mã phiên bản>`
 
 ## Chạy thêm lượt
 
@@ -63,16 +61,16 @@ Ghi lúc lập bản gộp, kể cả khi chỉ chép một bản làm. Mỗi b�
 | Kết quả cũ bị bác mà bản không đổi (luật C1) | `- Lớp <số> · mở lại · <phiếu hay bằng chứng nào sai>` |
 | Việc bắt đầu trước 19/12/2026, lớp đã quá 5 lượt | `- Lớp <số> · lượt xác nhận <số của lượt sắp chạy> · chuyển tiếp` |
 
-Sau dòng mở lại: lớp còn lượt thì chạy thêm lượt, hết lượt thì chấm lại bằng `BAN=`. Đủ bốn điều ở luật C3, hoặc chấm lại đạt, hoặc đã ghi mọi điều còn mở, thì ghi lại dòng đóng để kết thúc lần mở lại.
+Sau dòng mở lại: lớp còn lượt thì chạy thêm lượt, hết lượt thì chấm lại bằng `BAN=`. Đủ bốn điều ở luật C3, hoặc chấm lại đạt, hoặc lớp đã tới hạn và đã ghi mọi điều còn mở, thì ghi lại dòng đóng để kết thúc lần mở lại.
 
 ## Điều còn mở
 
 Ghi khi lớp đã tới hạn mà còn thiếu điều kiện đóng (luật C5). Tới hạn là đủ 5 lượt hoặc hết lượt xác nhận; với lần chấm lại thì lớp phải hết lượt và đây là lần chấm lại thứ hai trở đi. Điều đã có nay mất căn cứ thì ghi ngay từ lần chấm lại đầu tiên. Mỗi điều một dòng.
 
-```
-- Lớp <số> · còn mở · lượt <số> · <điều còn thiếu; hậu quả khi gặp; cách làm tạm>
-- Lớp <số> · còn mở · chấm lại <mã bản>-<mã đề> · <điều còn thiếu; hậu quả khi gặp; cách làm tạm>
-```
+* `- Lớp <số> · còn mở · lượt <số> · <điều>`
+* `- Lớp <số> · còn mở · chấm lại <mã> · <điều>`
+
+`<mã>`: mã bản, gạch nối, mã đề, chép từ đầu phiếu. `<điều>`: điều còn thiếu; hậu quả khi gặp; cách làm tạm.
 
 | Điều còn thiếu | Đổi `còn mở` thành `đã hết` khi có |
 |---|---|

@@ -828,3 +828,22 @@ Gom sửa các điều còn mở của lần chấm lại trên bản 5.30: lớ
 Giữ nguyên đề. Hai góp ý Nên sửa (ngoại lệ chuyển tiếp là đề xuất của bếp trưởng; chi phí bước làm) được nêu khi trình Minh.
 
 - Lớp 0 · còn mở · chấm lại 3c2a1cd4-da69e734 · đề chưa có tiêu chí cho ca phiếu "Dùng được" nằm ở bản cũ; hậu quả: người nghiệm thu chỉ đọc đề có thể bỏ sót; lệnh đã xét phiếu của lượt cuối, có ca thử thiếu "Dùng được" trước hạn và tới hạn
+
+## Lớp 6 · Giao diện · lượt 2
+
+**Bản được chấm:** ban-cuoi (quy trình 5.31) · **Phiếu:** `luot-2-ban-cuoi-boi-claude.md`, `luot-2-ban-cuoi-boi-codex.md` · cả hai kết luận "Dùng được", không có Chặn · **Sau khi sửa:** quy trình 5.32
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Cả hai: dòng mẫu trong khung mã bị cắt ở điện thoại | Nên sửa | Đã sửa | Nhãn ngắn trong khung, giải nghĩa ngay dưới khung | 7 |
+| ChatGPT: lời dặn kéo ngang nằm sau bảng; chú thích lệnh bị cắt; sơ đồ hỏi "bốn điều" trước khi có dòng đóng | Nên sửa | Đã sửa | — | — |
+| Claude: gạch dài ở C5 | Gợi ý | Đã sửa | Tách thành từng nhánh | 7 |
+| Claude: sơ đồ năm tầng để trống bên phải trên máy tính; bảng góp ý hẹp trên điện thoại | Gợi ý | Giữ, thêm lời dặn kéo ngang | Đổi hướng ngang thì chữ lại nhỏ trên điện thoại | — |
+
+## Lớp 7 · Văn phong · lượt 2
+
+**Bản được chấm:** ban-cuoi (quy trình 5.31) · **Phiếu:** `luot-2-ban-cuoi-boi-codex.md` · không có Chặn
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Lượt tiếp theo chấm bản nào; ghi còn mở rồi đóng khi nào; "nhiều nhất khoảng 75"; điều kiện gọi AI gộp chung; mẫu kết quả ghi "duyệt" cả khi trả lại; phần đầu thiếu ngoại lệ | Nên sửa | Đã sửa cả sáu | Đúng | 2 |

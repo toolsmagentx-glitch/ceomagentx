@@ -61,6 +61,8 @@ Mỗi câu hỏi trả lời được bằng đúng hoặc sai, một lựa ch�
 
 ## F. Học từ góp ý của Minh
 
+*Trên điện thoại, kéo ngang bảng để xem đủ cột.*
+
 | Ngày | Minh góp ý | Quy tắc rút ra | Kiểm ở |
 |---|---|---|---|
 | 18/12/2026 | “đầu tiên phải làm cho bếp trưởng thông minh và có được qui tắc làm bếp trưởng thông minh” | Tách vai bếp trưởng thành luật riêng: ra đề, chọn phụ bếp, gộp, khi nào hỏi, cách học | Cả file |

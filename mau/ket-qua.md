@@ -1,6 +1,6 @@
 # Kết quả: <tên việc>
 
-**Minh duyệt ngày:** <dd/mm/yyyy> · **Kết luận:** <Duyệt | Trả lại> · **Bản được duyệt:** ban-cuoi.md · mã <mã phiên bản mà lệnh `kiem` in ra>
+**Ngày Minh quyết định:** <dd/mm/yyyy> · **Kết luận:** <Duyệt | Trả lại> · **Bản Minh xem:** ban-cuoi.md · mã <mã phiên bản mà lệnh `kiem` in ra>
 
 Sửa sau khi duyệt thì chấm lại theo luật C2, chạy `kiem`, và trình Minh duyệt mã mới trước khi dùng, kể cả khi chỉ sửa câu chữ (luật C6).
 
