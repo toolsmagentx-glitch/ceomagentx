@@ -847,3 +847,24 @@ Giữ nguyên đề. Hai góp ý Nên sửa (ngoại lệ chuyển tiếp là đ
 | Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
 |---|---|---|---|---|
 | Lượt tiếp theo chấm bản nào; ghi còn mở rồi đóng khi nào; "nhiều nhất khoảng 75"; điều kiện gọi AI gộp chung; mẫu kết quả ghi "duyệt" cả khi trả lại; phần đầu thiếu ngoại lệ | Nên sửa | Đã sửa cả sáu | Đúng | 2 |
+
+## Lớp 6 · Giao diện · lượt 3
+
+**Bản được chấm:** ban-cuoi (quy trình 5.32) · **Phiếu:** `luot-3-ban-cuoi-boi-claude.md`, `luot-3-ban-cuoi-boi-codex.md` · cả hai kết luận "Dùng được", không có Chặn · Chưa đóng, vì lớp 7 có lỗi Chặn phải sửa trên cùng bản · **Sau khi sửa:** quy trình 5.33
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| ChatGPT: sơ đồ lượt thiếu điều kiện hãng nêu Chặn xác nhận | Nên sửa | Đã sửa | Ô hỏi dẫn về luật C3, điều kiện ghi ngay dưới sơ đồ | 2, 7 |
+| ChatGPT: khung "Mỗi lượt" khuất tên phiếu và cột cuối | Nên sửa | Đã sửa | Đưa dòng "Bản được chấm" ra ngoài khung, dặn kéo ngang | — |
+| ChatGPT: bảng A, B khuất cột bên phải | Nên sửa | Sửa một phần | Rút gọn tiêu đề cột; giữ câu hỏi đứng trước căn cứ ở bảng B, vì người đọc cần biết lớp hỏi gì trước | — |
+| Claude: bảng G và bảng lỗi trong `mau/ket-qua.md` chưa có lời dặn | Gợi ý | Đã sửa | — | — |
+| Claude: chữ phụ trong sơ đồ sát ngưỡng 12 px | Gợi ý | Không sửa | Vẫn đọc được, phóng to được | — |
+
+## Lớp 7 · Văn phong · lượt 3
+
+**Bản được chấm:** ban-cuoi (quy trình 5.32) · **Phiếu:** `luot-3-ban-cuoi-boi-codex.md`
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| C5 chỉ sai tên file cho lớp 6, 7 khi còn lượt | Chặn | Đã sửa | Ghi tên file theo từng lớp | 2 |
+| Sơ đồ lượt; mã trong `ket-qua.md` khi trả lại; "sau khi Minh duyệt" ở `ra-de.md` và bảng điểm | Nên sửa | Đã sửa cả ba | Đúng | 0, 2 |

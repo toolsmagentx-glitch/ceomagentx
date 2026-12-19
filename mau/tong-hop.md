@@ -36,11 +36,14 @@ Ghi lúc lập bản gộp, kể cả khi chỉ chép một bản làm. Mỗi b�
 
 ## Mỗi lượt
 
+Ba phần, theo thứ tự: tiêu đề, bản được chấm, bảng lỗi.
+
+* `## Lớp <số> · <tên lớp> · lượt <số>`
+* `**Bản được chấm:** <tên bản> · mã <mã phiên bản> · **Phiếu:** <danh sách file>`
+
+Bảng lỗi có năm cột. Trên điện thoại, kéo ngang khung để thấy cột cuối “Lớp bị ảnh hưởng”.
+
 ```
-## Lớp <số> · <tên lớp> · lượt <số>
-
-**Bản được chấm:** <tên bản> · mã <mã phiên bản> · **Phiếu:** <danh sách file>
-
 | Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
 |---|---|---|---|---|
 | … | Chặn | Đã sửa / Không sửa / Chuyển việc sau | … | … |

@@ -63,7 +63,7 @@ Mỗi đề giao một đầu ra, làm xong được trong một lượt. Cần 
 - Rồi qua lớp 0 · Đề, ít nhất 3 lượt, do hãng khác Claude chấm, có kèm lời gốc. Lớp 0 đóng mới được giao làm.
 
 ### 8. Học sau mỗi việc
-Sau khi Minh duyệt, bếp trưởng nhìn lại đề:
+Sau khi Minh quyết định, dù duyệt hay trả lại, bếp trưởng nhìn lại đề:
 - Bản cuối khác đề ở đâu? Lỗi nào ở lớp 1 đến 7 bắt nguồn từ đề? Minh trả lại vì hiểu sai mục tiêu không?
 - Ghi vào bảng **Chất lượng đề** trong `quy-trinh/bang-diem-ai.md`.
 - Đề của việc được duyệt mà ít lỗi do đề thì lưu làm **đề mẫu** cho loại việc đó trong `mau/de-mau/<loại-việc>.md`. Đề sau cùng loại bắt đầu từ đề mẫu, không từ mẫu trống.

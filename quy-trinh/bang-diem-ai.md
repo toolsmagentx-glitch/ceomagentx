@@ -11,7 +11,7 @@ Sau mỗi việc chạy qua `quy-trinh/ra-de-va-cham-cheo.md`, bếp trưởng t
 
 ## Chất lượng đề
 
-Bếp trưởng ghi sau khi Minh duyệt, theo bước 8 của `quy-trinh/ra-de.md`.
+Bếp trưởng ghi sau khi Minh quyết định, dù duyệt hay trả lại, theo bước 8 của `quy-trinh/ra-de.md`.
 
 | Ngày | Việc | Loại việc | Lỗi do đề ở lớp 1 đến 7 | Chỗ phụ bếp phải đoán | Minh trả lại vì hiểu sai mục tiêu | Lưu làm đề mẫu |
 |---|---|---|---|---|---|---|

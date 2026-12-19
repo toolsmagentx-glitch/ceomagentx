@@ -18,6 +18,8 @@ Chép từ lệnh `kiem`: lỗi Chặn, lớp chưa có hãng nào chấm “Dù
 ## Lỗi Minh chỉ ra
 Ghi mọi lỗi Minh chỉ ra, kèm nguyên nhân và kết quả thử lại. Mỗi lỗi Minh thấy mà tám lớp không bắt được là một lỗ hổng của hệ thống, không chỉ của bản này. Tìm nguyên nhân trước khi đổi người chấm hay sửa tiêu chuẩn.
 
+*Trên điện thoại, kéo ngang bảng để xem đủ cột.*
+
 | Lỗi | Phát sinh ở bản | Nguyên nhân | Lớp liên quan | Đã sửa ở | Thử lại |
 |---|---|---|---|---|---|
 | | | Lớp chấm để lọt / thiếu nguồn cho lớp đó / do sửa sau khi lớp đã đóng / đề sai | | | |
