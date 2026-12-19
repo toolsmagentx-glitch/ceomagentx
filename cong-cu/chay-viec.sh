@@ -282,7 +282,7 @@ lop_da_dong() {
   for ((i=1; i<=n; i++)); do du_phieu "$(can_cua "$1" "$i")" && dung_khung "$(can_cua "$1" "$i")" || return 1; done
   # Dòng cuối cùng về trạng thái lớp phải là dòng đóng; dòng "mở lại" sau đó làm kết quả cũ hết dùng được.
   local c h; c="$(can_cua "$1" "$n")"; h="$(toi_han_luot "$1" "$n")"
-  dat_chan "$1" "$c" "lượt $n" "$h" && { [ "$h" = 1 ] || co_dung_duoc "$c"; } && grep -E "^- Lớp $1 · (đóng|mở lại) · " "$TH" 2>/dev/null | tail -1 | grep -q "^- Lớp $1 · đóng · .*mã $(khoa_luot "$1" "$n")\$"
+  dat_chan "$1" "$c" "lượt $n" "$h" && { co_dung_duoc "$c" || { [ "$h" = 1 ] && grep -q "^- Lớp $1 · còn mở · lượt $n · ." "$TH"; }; } && grep -E "^- Lớp $1 · (đóng|mở lại) · " "$TH" 2>/dev/null | tail -1 | grep -q "^- Lớp $1 · đóng · .*mã $(khoa_luot "$1" "$n")\$"
 }
 
 # Mã này có phiếu chấm lại còn dở hoặc còn Chặn: kết quả cũ của mã đó không dùng được nữa.
@@ -594,7 +594,7 @@ mo_cheo() {
 xong_tren_ban() { # <lớp> <file bản>
   local n; n="$(luot_cuoi "$1")"
   [ $((n - $(moc_luot "$1") + 1)) -ge "$SO_LUOT" ] && du_phieu "$(can_cua "$1" "$n")" && dat_chan "$1" "$(can_cua "$1" "$n")" "lượt $n" "$(toi_han_luot "$1" "$n")" \
-    && { [ "$(toi_han_luot "$1" "$n")" = 1 ] || co_dung_duoc "$(can_cua "$1" "$n")"; } \
+    && { co_dung_duoc "$(can_cua "$1" "$n")" || { [ "$(toi_han_luot "$1" "$n")" = 1 ] && grep -q "^- Lớp $1 · còn mở · lượt $n · ." "$TH"; }; } \
     && [ "$(khoa_luot "$1" "$n")" = "$(khoa "$1" "$2")" ]
 }
 dang_do() { local n; n="$(luot_cuoi "$1")"; [ "$n" -gt 0 ] && ! du_phieu "$(can_cua "$1" "$n")"; }
@@ -779,6 +779,7 @@ buoc_kiem() {
   fi
   so_chay "kiểm · đủ điều kiện · mã $m"
   echo "Đủ điều kiện · ban-cuoi.md · mã $m"
+  local i; printf 'Số lượt đã chấm:'; for i in 0 1 2 3 4 5 6 7; do [ "$(luot_cuoi "$i")" = 0 ] || printf ' lớp %s: %s ·' "$i" "$(luot_cuoi "$i")"; done; echo
   grep '^- Lớp 3 · không áp dụng' "$TH" || true
   if grep -q '^- Lớp [0-7] · còn mở · ' "$TH"; then echo "Lỗi Chặn còn mở, chép vào ket-qua.md để Minh thấy khi duyệt:"; grep '^- Lớp [0-7] · còn mở · ' "$TH"; fi
   local l k; for l in 1 2 3 4 5 6 7; do

@@ -24,7 +24,7 @@ Lập `ban-gop-1.md` thì ghi nguồn, kể cả khi chỉ chép một bản là
 - Lớp 1 · gộp từ · <ban-a> · mã <mã bản làm trong so-chay.txt>
 - Lớp 1 · bản gộp đầu tiên · mã <8 ký tự đầu của sha256 ban-gop-1.md lúc vừa lập>
 
-Kết quả cũ của lớp bị bác mà bản không đổi (luật C1). Dòng này là đủ để chạy thêm lượt; hết Chặn thì ghi lại dòng đóng:
+Kết quả cũ của lớp bị bác mà bản không đổi (luật C1). Dòng này là đủ để chạy thêm lượt; đủ điều kiện ở luật C3, C5 thì ghi lại dòng đóng. Mở lại vì phần mới thì ghi thêm dòng tính lượt từ:
 
 - Lớp <số> · mở lại · <phiếu hay bằng chứng nào sai>
 

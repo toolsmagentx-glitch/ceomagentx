@@ -236,6 +236,10 @@ for i in 10 11 12 13; do echo "$i" >> "$V/ban-gop-1.md"; echo "- Lớp 1 · tín
 echo 14 >> "$V/ban-gop-1.md"; echo "- Lớp 1 · mở lượt 14 · đổi người" >> "$V/tong-hop.md"; tu_choi "đủ 5 lượt còn Chặn thì không chấm thêm" "còn mở" cham 1
 moi_viec r; for i in 1 2 3 4 5; do echo "$i" >> "$V/de-bai.md"; duoc "lớp 0 còn Chặn, lượt $i" env CHAN=1 "$R" cham "$V" 0; ghi 0 "$i"; done; dong 0 de-bai; echo "- Lớp 0 · còn mở · lượt 5 · thiếu dữ kiện" >> "$V/tong-hop.md"
 tu_choi "đề còn Chặn thì chưa được giao làm" "Hỏi Minh trước" "$R" lam "$V"; echo "- Lớp 0 · Minh cho giao làm · được" >> "$V/tong-hop.md"; duoc "Minh cho thì giao làm" "$R" lam "$V"
+moi_viec u; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"
+for i in 1 2 3 4 5; do echo "$i" >> "$V/ban-gop-1.md"; duoc "sạch nhưng chỉ Sửa rồi dùng, lượt $i" env KL="Sửa rồi dùng" "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1
+tu_choi "5 lượt sạch mà chưa hãng nào chấm Dùng được, chưa ghi" "lớp 1 chưa đóng" cham 2
+echo "- Lớp 1 · còn mở · lượt 5 · chưa hãng nào chấm Dùng được" >> "$V/tong-hop.md"; duoc "đã ghi thì đóng được" cham 2
 moi_viec s; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"; echo "- Lớp 1 · tính lượt từ 2 · phần mới" >> "$V/tong-hop.md"
 for i in 1 2 3 4; do echo "$i" >> "$V/ban-gop-1.md"; duoc "chuyển tiếp, lượt $i" env CHAN=1 "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1; echo "- Lớp 1 · còn mở · lượt 4 · x" >> "$V/tong-hop.md"
 tu_choi "chưa tới hạn tính từ mốc" "lớp 1 chưa đóng" cham 2; echo "- Lớp 1 · lượt xác nhận 4 · chuyển tiếp" >> "$V/tong-hop.md"; duoc "lượt xác nhận được tính là tới hạn" cham 2

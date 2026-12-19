@@ -1,9 +1,9 @@
-Bản lệnh được thử: cong-cu/chay-viec.sh · mã 5ee58af4
+Bản lệnh được thử: cong-cu/chay-viec.sh · mã 4fc4cf0c
 Bản lệnh được thử: cong-cu/gop-file.sh · mã 5246a8c8
-Bản lệnh được thử: cong-cu/thu-chay-viec.sh · mã a97dd6fd
+Bản lệnh được thử: cong-cu/thu-chay-viec.sh · mã ee9c9e03
 1. Đề và bước làm
 2. Lượt, phiếu, người chấm
 3. Bản đổi sau khi lớp đã đóng
 4. Lớp 6, 7 và bước kiểm
 5. Kiểm người chấm, khoá bí mật, một bản làm, phần mềm
-Đạt 242 · trượt 0
+Đạt 252 · trượt 0

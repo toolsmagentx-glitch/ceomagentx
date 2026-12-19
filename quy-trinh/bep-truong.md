@@ -40,10 +40,11 @@ Chọn người chấm:
 
 ## D. Khi nào hỏi Minh
 
-Chỉ hỏi trong ba trường hợp, và gom vào một lần:
+Chỉ hỏi trong bốn trường hợp, và gom vào một lần:
 1. Đề dựa trên dữ kiện chỉ Minh biết: mục tiêu kinh doanh, con số nội bộ, ưu tiên.
 2. Quyết định khó đảo ngược: kiến trúc ERP, mô hình dữ liệu, phân quyền.
-3. Quyết định kinh doanh mà các phụ bếp chấm trái nhau và căn cứ không đủ phân xử.
+3. Đề còn lỗi Chặn khi lớp 0 đã hết lượt: hỏi trước khi giao làm (luật C5).
+4. Quyết định kinh doanh mà các phụ bếp chấm trái nhau và căn cứ không đủ phân xử.
 
 Lỗi kỹ thuật còn Chặn sau lượt 3 thì xử lý theo luật C5 của quy trình, không đẩy cho Minh. *Vì Minh không có căn cứ kỹ thuật để phân xử, hỏi chỉ chuyển việc khó sang người duyệt.*
 

@@ -571,3 +571,24 @@ Bếp trưởng dừng ở đây. Từ lượt 12 tới 18, mỗi lượt ChatGP
 - Lớp 0 · còn mở · lượt 12 · đề chưa nói rõ lượt xác nhận tính là tới hạn; hậu quả: hồ sơ chuyển tiếp có thể bị kẹt; đã sửa ở quy trình C5 và lệnh, Mun chưa xác nhận
 - Lớp 0 · còn mở · lượt 12 · tiêu chí của đề chưa bắt buộc có hãng chấm "Dùng được"; hậu quả: người nghiệm thu chỉ đọc đề có thể bỏ sót điều kiện này; quy trình C3 và lệnh đã ép, có ca thử
 - Lớp 0 · đóng · de-bai · mã 7d69a7b2-f3e3f42b
+
+## Lớp 2 · Logic · lượt 19
+
+**Phiếu:** `luot-19-ban-gop-2-boi-claude.md`, `luot-19-ban-gop-2-boi-codex.md` (quy trình 5.16) · mã f9931f01-2218924e · lượt xác nhận
+
+Hai lỗi Chặn của lượt 18 đã được ChatGPT xác nhận đóng. Các Chặn dưới đây đều ở luật đóng lớp mới viết.
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Cả hai: trần 5 lượt và luật "đủ 3 lượt cho phần mới" vướng nhau | Chặn | Sửa ở bản 5.17, chấm lại | Đúng. Trần đếm từ phần mới nhất, ghi rõ là lựa chọn của bếp trưởng | 1, 2 |
+| ChatGPT: lượt 5 hết Chặn mà chưa hãng nào chấm "Dùng được" (Claude: Nên sửa) | Chặn | Sửa ở bản 5.17, chấm lại | Đúng. Phải ghi dòng còn mở, lệnh ép, có ca thử | 1, 2 |
+| ChatGPT: hãng nêu lỗi đã được thay thì ai xác nhận (Claude: Gợi ý) | Chặn | Sửa ở bản 5.17, chấm lại | Đúng | 1, 2 |
+| Lớp 0 khi có yêu cầu mới; giá trị của kết quả tới hạn; C1, mẫu, phần B, luật bếp trưởng D | Nên sửa, Gợi ý | Đã sửa | — | — |
+
+- Lớp 2 · còn mở · lượt 19 · Claude: trần 5 lượt vướng luật phần mới; đã sửa ở bản 5.17
+- Lớp 2 · còn mở · lượt 19 · ChatGPT: trần 5 lượt vướng luật phần mới; đã sửa ở bản 5.17
+- Lớp 2 · còn mở · lượt 19 · ChatGPT: thiếu cách đóng khi lượt 5 hết Chặn mà chưa hãng nào chấm Dùng được; đã sửa ở bản 5.17
+- Lớp 2 · còn mở · lượt 19 · ChatGPT: thiếu cách xác nhận khi hãng nêu lỗi đã được thay; đã sửa ở bản 5.17
+- Lớp 2 · đóng · ban-gop-2 · mã f9931f01-2218924e
+
+Bản 5.17 thành bản mới, nên lớp 1 và lớp 2 chấm lại trên bản này trước khi mở lớp 4.
