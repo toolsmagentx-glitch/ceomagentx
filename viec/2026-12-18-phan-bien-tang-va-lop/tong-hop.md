@@ -813,3 +813,12 @@ Ghi còn mở theo luật C5. Phần sửa gom vào bản sau lượt 1 lớp 6 
 | "`kiem` xác nhận qua đủ các lớp" dễ hiểu là đều đạt; "gộp các lớp lại"; câu dồn ở phần F; tên cột "Minh"; câu "một lượt làm đọc xong" | Nên sửa | Đã sửa cả năm | Đúng | 0 (vì `quy-trinh/ra-de.md` đổi) |
 
 Gom sửa các điều còn mở của lần chấm lại trên bản 5.30: lớp còn lượt thì phải dùng lượt, lệnh cũng sửa theo; nhánh dùng lại bản làm có dòng riêng; quyền đọc áp từ lần gọi thử; duyệt công khai theo nội dung, không theo file.
+
+## Chấm lại lớp 0 · mã 7d69a7b2-da69e734 · lần một
+
+`quy-trinh/ra-de.md` đổi nên lớp 0 chấm lại. ChatGPT: 1 Chặn.
+
+| Lỗi | Mức | Xử lý | Lý do |
+|---|---|---|---|
+| Tiêu chí chưa bắt kiểm hai điều kiện đóng trước hạn | Chặn | Đã sửa đề | Đúng. Hai ca đã có sẵn trong bài thử, nay thành tiêu chí |
+| Ngoại lệ lớp 0 còn Chặn; ca liền mạch bằng AI giả | Nên sửa | Đã sửa đề | Bài thử đã có cả hai |
