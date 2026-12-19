@@ -4,7 +4,7 @@
 
 # Quy trình ra đề và chấm chéo · MagentX
 
-**Phiên bản 5.22 · Cập nhật gần nhất: 19/12/2026 · Trạng thái: bản thử, theo phần H**
+**Phiên bản 5.23 · Cập nhật gần nhất: 19/12/2026 · Trạng thái: bản thử, theo phần H**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
@@ -88,7 +88,7 @@ Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức G
 
 **Lượt cuối là lượt kiểm.** Sau lượt 3, đủ điều kiện đóng ở luật C3 thì bếp trưởng chọn một: đóng lớp trên đúng bản vừa chấm, lỗi Nên sửa còn lại ghi lý do không sửa hoặc chuyển thành việc sau; hoặc sửa tiếp và chạy thêm một lượt.
 
-**Phụ bếp chấm mặc định** là giả định ban đầu, lấy từ nhận xét của Minh. Mỗi lớp giao cho phụ bếp hợp nhất thay vì mọi phụ bếp chấm mọi lớp. Với hai phụ bếp làm và đúng 3 lượt mỗi lớp thì một việc tốn khoảng 30 lượt gọi AI: làm 2, lớp 0 đến 7 là 28. Vì lớp nào cũng sửa bản, gần như việc nào cũng cần thêm phiếu đối chiếu và vài lượt chấm lại theo luật C2, nên **dự trù 40 đến 50 lượt**. Nếu lớp nào cũng hết 5 lượt và chấm lại hai lần thì khoảng 65 đến 75, chưa kể phiếu đối chiếu và thay người. Đây là ước lượng, sửa lại theo `so-chay.txt` của việc thật. Lệnh bắt lớp nào cũng có hãng khác Claude chấm, vì bếp trưởng là Claude và dễ bỏ qua lối nghĩ của chính mình. Đổi phân vai theo `quy-trinh/bang-diem-ai.md`.
+**Phụ bếp chấm mặc định** là giả định ban đầu, lấy từ nhận xét của Minh. Mỗi lớp giao cho phụ bếp hợp nhất thay vì mọi phụ bếp chấm mọi lớp. Với hai phụ bếp làm và đúng 3 lượt mỗi lớp thì một việc tốn khoảng 30 lượt gọi AI: làm 2; lớp 1 là 4, lớp 2 là 6, sáu lớp còn lại mỗi lớp 3. Gemini hết lượt thì lớp 6 có hai hãng, thêm 3. Vì lớp nào cũng sửa bản, gần như việc nào cũng cần thêm phiếu đối chiếu và vài lượt chấm lại theo luật C2, nên **dự trù 40 đến 50 lượt**. Nếu lớp nào cũng hết 5 lượt và chấm lại hai lần thì khoảng 65 đến 75, chưa kể phiếu đối chiếu và thay người. Đây là ước lượng, sửa lại theo `so-chay.txt` của việc thật. Lệnh bắt lớp nào cũng có hãng khác Claude chấm, vì bếp trưởng là Claude và dễ bỏ qua lối nghĩ của chính mình. Đổi phân vai theo `quy-trinh/bang-diem-ai.md`.
 
 **Bản thật.** Bếp trưởng lập `ban-cuoi.md` bằng lệnh `lap-cuoi` trước, rồi trước mỗi lượt của lớp 6 chụp bản hiển thị ở khổ máy tính và điện thoại vào `anh/`, kể cả khi đầu ra là Markdown, đặt tên `may-tinh….png` và `dien-thoai….png`, và ghi mã của bản được chụp vào `anh/nguon.txt`. Lệnh từ chối lớp 6 khi thiếu một khổ hoặc ảnh chụp từ bản khác, và loại phiếu không xác nhận đã mở từng ảnh. Markdown thì dựng ra trang giống GitHub rồi chụp, gồm cả sơ đồ. *Vì người chấm chỉ đọc chữ thô thì không thấy bảng tràn, sơ đồ vỡ.*
 
@@ -121,7 +121,7 @@ Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức G
 5. **Tối đa 5 lượt mỗi lớp.** *Minh chốt ngày 19/12/2026, để lớp nào cũng có điểm dừng.* Đếm từ lượt 1 của lớp, kể cả khi có phần mới hay bản đổi.
    - **Lượt 4, 5:** sửa bản, đổi người chấm hay bổ sung căn cứ rồi chấm tiếp. Bản không đổi thì ghi dòng `- Lớp <số> · mở lượt <số> · <đã đổi gì>` để lệnh cho chạy.
    - **Hết lượt 5 mà còn thiếu điều kiện ở luật 3:** ghi mỗi điều còn thiếu một dòng `- Lớp <số> · còn mở · lượt <số> · <điều còn thiếu, hậu quả, cách làm tạm>`, rồi đóng lớp trên bản vừa chấm. Điều còn thiếu gồm: lỗi Chặn, chưa hãng nào chấm “Dùng được”, hãng nêu lỗi chưa xác nhận, phần mới chưa đủ 3 lượt.
-   - **Sau đó bản đổi, hoặc kết quả bị bác trên đúng bản cũ:** chấm lại bằng `BAN=`, không tính là lượt. Chấm lại đạt khi phiếu hết Chặn; không đòi lại kết luận “Dùng được” đã có lúc đóng lớp. Riêng khi lớp bị mở lại vì chính phiếu “Dùng được” hay một xác nhận bị bác thì điều đó mất hiệu lực: phiếu mới phải có lại, không thì ghi còn mở. Lần một còn Chặn thì sửa rồi chấm lại lần hai. Từ lần hai trở đi còn Chặn thì ghi còn mở trên đúng mã đó và được mở lớp sau; bản lại đổi thì chấm lại một lần nữa, không sửa vòng thêm. Phiếu mới cho thấy lỗi nào đã hết thì đổi chữ `còn mở` ở dòng đó thành `đã hết`. Dòng ghi lúc chấm lại: `- Lớp <số> · còn mở · chấm lại <mã bản>-<mã đề> · <lỗi…>`.
+   - **Sau đó bản đổi, hoặc kết quả bị bác trên đúng bản cũ:** chấm lại bằng `BAN=`, không tính là lượt. Chấm lại đạt khi phiếu hết Chặn. Trước khi dùng kết quả chấm lại, bếp trưởng xét từng điều ở luật 3 còn căn cứ trên bản này không: phiếu “Dùng được” hay xác nhận của hãng nêu lỗi mất căn cứ khi chính nó bị bác, khi bằng chứng nó dựa vào bị bác, hoặc khi chỗ nó xác nhận đã bị sửa. Điều nào mất căn cứ thì phiếu mới phải có lại, không thì ghi còn mở. Lần một còn Chặn thì sửa rồi chấm lại lần hai. Từ lần hai trở đi còn Chặn thì ghi còn mở trên đúng mã đó và được mở lớp sau; bản lại đổi thì chấm lại một lần nữa, không sửa vòng thêm. Phiếu mới cho thấy lỗi nào đã hết thì đổi chữ `còn mở` ở dòng đó thành `đã hết`. Dòng ghi lúc chấm lại: `- Lớp <số> · còn mở · chấm lại <mã bản>-<mã đề> · <lỗi…>`.
    - **Minh thấy hết:** lệnh `kiem` in số lượt của từng lớp và mọi dòng còn mở; bếp trưởng chép vào `ket-qua.md`. Phần nên làm thành việc riêng thì ghi vào `viec-sau.md`.
    - **Riêng lớp 0** (đề xuất của bếp trưởng, chờ Minh chốt): đề còn lỗi Chặn thì hỏi Minh trước khi giao làm, không để phụ bếp phải đoán; Minh cho thì ghi `- Lớp 0 · Minh cho giao làm · <lời Minh>`. Lệnh `lam` từ chối khi thiếu dòng này.
    - **Việc bắt đầu trước ngày Minh chốt** mà lớp đã quá 5 lượt thì được thêm đúng một lượt, ghi `- Lớp <số> · lượt xác nhận <số> · chuyển tiếp`. Lượt này tính là tới hạn, điều còn mở ghi theo số của lượt này. Đây là ngoại lệ duy nhất.
@@ -215,6 +215,7 @@ Bếp trưởng lập bảng bốn điều, ChatGPT đối chiếu từng bằng
 
 ## Nhật ký
 
+- 19/12/2026 · 5.23 · Theo lượt 5 lớp Nhất quán: một nguyên tắc chung cho việc khi nào “Dùng được” và xác nhận cũ hết căn cứ; phép tính chi phí ghi theo lớp.
 - 19/12/2026 · 5.22 · Theo lượt 4 lớp Nhất quán: hãng nêu lỗi xác nhận trên đúng bản đem đóng; kết luận “Dùng được” bị bác thì phải có lại; dòng còn mở ghi cả mã đề.
 - 19/12/2026 · 5.21 · Theo lượt 3 lớp Nhất quán: chấm lại đạt khi hết Chặn; ghi rõ cách xử lý lớp 0 còn Chặn là đề xuất chờ Minh.
 - 19/12/2026 · 5.20 · Theo lượt 2 lớp Nhất quán: dòng đóng ghi lại kết thúc lần mở lại; lỗi nghiêm trọng ở lớp 6 gồm cả trình bày khiến người đọc hiểu sai.
@@ -774,7 +775,7 @@ Lập `ban-gop-1.md` thì ghi nguồn, kể cả khi chỉ chép một bản là
 - Lớp 1 · gộp từ · <ban-a> · mã <mã bản làm trong so-chay.txt> · <lấy phần nào>
 - Lớp 1 · bản gộp đầu tiên · mã <8 ký tự đầu của sha256 ban-gop-1.md lúc vừa lập>
 
-Kết quả cũ của lớp bị bác mà bản không đổi (luật C1). Lớp còn lượt thì dòng này là đủ để chạy thêm lượt; hết 5 lượt thì chấm lại bằng `BAN=`; đủ bốn điều ở luật C3, hoặc chấm lại đạt (hết Chặn), hoặc đã ghi mọi điều còn mở theo luật C5, thì ghi lại dòng đóng để kết thúc lần mở lại. Điều bị bác (phiếu “Dùng được”, xác nhận của hãng) phải có lại ở phiếu mới, không thì ghi còn mở trước. Mở lại vì phần mới thì ghi thêm dòng tính lượt từ:
+Kết quả cũ của lớp bị bác mà bản không đổi (luật C1). Lớp còn lượt thì dòng này là đủ để chạy thêm lượt; hết 5 lượt thì chấm lại bằng `BAN=`; đủ bốn điều ở luật C3, hoặc chấm lại đạt (hết Chặn), hoặc đã ghi mọi điều còn mở theo luật C5, thì ghi lại dòng đóng để kết thúc lần mở lại. Trước đó xét từng điều ở luật C3 còn căn cứ không (luật C5), điều nào hết thì phải có lại hoặc ghi còn mở. Mở lại vì phần mới thì ghi thêm dòng tính lượt từ:
 
 - Lớp <số> · mở lại · <phiếu hay bằng chứng nào sai>
 
@@ -792,12 +793,12 @@ Việc bắt đầu trước 19/12/2026 mà lớp đã quá 5 lượt, được 
 
 - Lớp <số> · lượt xác nhận <số của lượt sắp chạy> · chuyển tiếp
 
-Đủ 5 lượt, hết lượt xác nhận, hoặc tới lần chấm lại thứ hai, mà còn thiếu điều kiện đóng (luật C3, C5). Mỗi điều một dòng, rồi ghi dòng đóng:
+Đủ 5 lượt, hết lượt xác nhận, hoặc tới lần chấm lại thứ hai, mà còn thiếu điều kiện đóng (luật C3, C5). Mỗi điều một dòng. Sau lượt cuối thì ghi thêm dòng đóng; sau khi chấm lại bằng `BAN=` thì không ghi dòng đóng mới, trừ khi lớp đang mở lại:
 
 - Lớp <số> · còn mở · lượt <số> · <lỗi Chặn; hậu quả khi gặp; cách làm tạm>
 - Lớp <số> · còn mở · lượt <số> · <chưa hãng nào chấm Dùng được: kết luận từng hãng, lỗi Nên sửa chính>
 - Lớp <số> · còn mở · lượt <số> · <phần mới nào mới qua mấy lượt, hoặc hãng nào chưa xác nhận lỗi nào>
-- Lớp <số> · còn mở · chấm lại <mã bản>-<mã đề> · <lỗi Chặn; hậu quả; cách làm tạm>
+- Lớp <số> · còn mở · chấm lại <mã bản>-<mã đề> · <lỗi Chặn, hoặc hãng nào chưa xác nhận lỗi nào; hậu quả; cách làm tạm>
 
 Phiếu sau cho thấy đã hết thì đổi `còn mở` thành `đã hết` ngay ở dòng đó, không xoá dòng.
 

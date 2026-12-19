@@ -660,3 +660,21 @@ Gom sửa các góp ý còn lại của lần chấm lại thứ hai (lớp 1, 2
 | Xác nhận cũ được dùng cho bản đã đổi | Chặn | Đã sửa, quay lại cách chặt hơn | Đúng. Hãng nêu lỗi phải có phiếu ở lượt cuối. Bỏ cách nới ở bản 5.21 | 2 |
 | Gửi thêm phiếu gốc cũ hơn cho hãng trở lại | Nên sửa | Không sửa | Luật D bắt ghi lại mọi lỗi chưa đóng vào bảng của phiếu mới nhất, nên phiếu gần nhất của hãng đã có đủ lỗi còn chờ | — |
 | Bảng năm tầng chưa nói nhánh một bản làm; dòng còn mở thiếu mã đề | Nên sửa | Đã sửa, gồm cả lệnh | — | — |
+
+## Lớp 4 · Nhất quán · lượt 5
+
+**Bản được chấm:** ban-gop-4 · mã f2e260ce-2157598e (quy trình 5.22) · **Phiếu:** `luot-5-ban-gop-4-boi-codex.md` · hết lượt, đóng theo luật C5
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Bằng chứng của phiếu "Dùng được" bị bác mà C5 chỉ nói tới khi chính phiếu bị bác | Chặn | Sửa ở bản 5.23, chấm lại | Đúng. Thay các trường hợp riêng bằng một nguyên tắc: xét từng điều ở luật C3 còn căn cứ không | 2 |
+| Xác nhận cũ khi chỗ sửa đã đổi ở lần chấm lại | Chặn | Sửa ở bản 5.23, chấm lại | Cùng nguyên tắc | 2 |
+| C3 buộc gọi lại hãng dù xác nhận cũ còn đủ căn cứ | Nên sửa | Không sửa | Lượt 3 và lượt 4 của lớp này đòi hai chiều ngược nhau. Chọn chiều chặt và dễ kiểm bằng lệnh; trần 5 lượt đã giới hạn chi phí | — |
+| Khi nào ghi lại dòng đóng | Nên sửa | Đã sửa ở mẫu | — | — |
+| Số lượt ước tính | Nên sửa | Ghi rõ phép tính, giữ con số 28 | Cộng lại: 3 + 4 + 6 + 15 = 28. Phiếu tính ra 26 vì thiếu lượt chấm chéo của lớp 1 | — |
+
+- Lớp 4 · còn mở · lượt 5 · bằng chứng của phiếu "Dùng được" bị bác thì lớp có thể đóng lại mà Minh không được báo; đã sửa ở bản 5.23
+- Lớp 4 · còn mở · lượt 5 · xác nhận cũ của hãng nêu lỗi được dùng khi chỗ sửa đã đổi; đã sửa ở bản 5.23
+- Lớp 4 · đóng · ban-gop-4 · mã f2e260ce-2157598e
+
+Bản 5.23 là bản mới, nên lớp 1, 2, 4 chấm lại trên bản này trước khi mở lớp 5.
