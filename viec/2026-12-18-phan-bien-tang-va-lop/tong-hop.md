@@ -629,3 +629,13 @@ Bản 5.17 thành bản mới, nên lớp 1 và lớp 2 chấm lại trên bản
 | Lớp 0 có hai tên | Nên sửa | Đã sửa | "Lớp 0 · Đề" ở mọi nơi | — |
 
 Gom sửa các góp ý còn lại của lần chấm lại thứ hai (lớp 1, 2): lượt xác nhận tính là tới hạn; hãng trở lại sau khi vắng nhận đúng phiếu mình đã nêu (sửa lệnh, có ca thử); giới hạn của mốc hết bản thử ở phần H; chi phí; câu lặp.
+
+## Lớp 4 · Nhất quán · lượt 2
+
+**Bản được chấm:** ban-gop-4 (quy trình 5.19) · **Phiếu:** `luot-2-ban-gop-4-boi-codex.md` · **Sau khi sửa:** quy trình 5.20
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| C1, C3, C5 và mẫu chưa nói rõ lúc nào ghi lại dòng đóng sau khi mở lại | Chặn | Đã sửa | Đúng. Cả ba chỗ và mẫu dùng cùng một câu | 2 |
+| "Lỗi hiển thị nặng" hẹp hơn chuẩn UI/UX | Chặn | Đã sửa | Đúng. Gồm cả trình bày khiến người đọc hiểu sai | 1, 5 |
+| Mẫu: chấm bù và gộp từ; dòng lượt xác nhận | Nên sửa | Đã sửa | — | — |
