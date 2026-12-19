@@ -734,3 +734,13 @@ Claude đề nghị chỉ tính "Dùng được" của hãng khác Claude: khôn
 | Lời Minh về vai trò bị dùng làm lời cho phép gửi | Chặn | Đã sửa | Đúng, và dòng của việc này đã mắc đúng lỗi đó. Nay cho phép theo từng cặp hãng và nhóm tài liệu. Căn cứ của việc này là nội dung đã công khai | 1, 2, 4 |
 | File công khai đang sửa thêm vẫn được coi là công khai | Chặn | Đã sửa | Đúng. Chỉ đúng nội dung đã đẩy lên mới tính. Ở việc này, các lượt từ 18/12/2026 17:24 đều đẩy lên trước khi chấm. Trước giờ đó, hồ sơ của các lượt đầu được gửi cho ChatGPT khi chưa đẩy lên; nội dung không có dữ liệu nhạy cảm và nay đã công khai | 1, 2, 4 |
 | Thư mục sạch trên máy chung chưa đủ | Nên sửa | Đã sửa | Đòi máy hoặc tài khoản máy riêng | — |
+
+## Lớp 5 · An toàn · lượt 4
+
+**Bản được chấm:** ban-gop-5 (quy trình 5.27) · **Phiếu:** `luot-4-ban-gop-5-boi-codex.md` · **Sau khi sửa:** quy trình 5.28
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Gọi thử AI ngay trong thư mục repo trước khi qua cổng dữ liệu | Chặn | Đã sửa | Đúng. Gọi từ thư mục rỗng, chỉ gọi hãng đã được phép | 2 |
+| Hồ sơ thiếu commit cho từng lượt; các lượt gửi trước khi công khai | Nên sửa | Đã sửa lệnh, ghi rõ phần không xác nhận được | Từ nay sổ chạy ghi commit lúc gửi. Với việc này: các phiếu trước 17:24 ngày 18/12/2026 (lớp 0 lượt 1 tới 8, lớp 1 lượt 1, lớp 2 lượt 2 tới 4) gửi cho ChatGPT và Claude khi bản sửa chưa đẩy lên. Căn cứ lúc đó là Minh nhờ Mun soi chính bản này; nội dung không có dữ liệu nhạy cảm. Các lượt sau chạy ngay sau khi đẩy, commit tra được theo giờ trong Git | — |
+| Quyền đọc, ghi của tiến trình | Nên sửa | Thêm phép thử bằng file giả | Cấu hình máy vẫn là `viec-sau.md` mục 6 | — |

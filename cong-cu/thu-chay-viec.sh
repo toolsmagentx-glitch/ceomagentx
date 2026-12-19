@@ -233,7 +233,7 @@ mv "$V/danh-tinh.txt" "$T/dt2"; tu_choi "làm lại khi còn phiếu lớp 1 c�
 moi_viec d; qua 0 de-bai; echo "bản có sẵn" > "$V/ban-gop-1.md"; tu_choi "lớp 1 khi chưa có bước làm" "chưa có bản làm nào" cham 1
 echo "- Lớp 1 · chấm bù · bản có sẵn" >> "$V/tong-hop.md"; echo "de-tho.md" > "$V/bang-chung.txt"; tu_choi "một người lỗi khi có bằng chứng" "chưa xong" env AI="codex gemini" HONG=gemini "$R" cham "$V" 1
 echo "ket-qua.txt" > "$V/bang-chung.txt"; duoc "chấm bù có ghi nguồn" env AI="codex gemini" "$R" cham "$V" 1
-dung "bù phiếu dùng lại bộ bằng chứng của lượt" test "$(grep 'bằng chứng gửi lớp 1' "$V/so-chay.txt" | sed 's/.*lớp 1 · //; s/ · .*//' | sort -u | wc -l | tr -d ' ')" = 1; rm "$V/bang-chung.txt"; dung "sổ chạy ghi rõ chấm bù" grep -q "chấm bù · xong · lớp 1" "$V/so-chay.txt"
+dung "bù phiếu dùng lại bộ bằng chứng của lượt" test "$(grep 'bằng chứng gửi lớp 1' "$V/so-chay.txt" | sed 's/.*lớp 1 · //; s/ · .*//' | sort -u | wc -l | tr -d ' ')" = 1; rm "$V/bang-chung.txt"; dung "sổ chạy ghi trạng thái repo lúc gửi" grep -q "repo [0-9a-f]*.*chưa đẩy" "$V/so-chay.txt"; dung "sổ chạy ghi rõ chấm bù" grep -q "chấm bù · xong · lớp 1" "$V/so-chay.txt"
 echo "- Lớp 1 · tính lượt từ 4 · phần mới" >> "$V/tong-hop.md"; ghi 1 1
 for i in 2 3 4 5; do echo "$i" >> "$V/ban-gop-1.md"; duoc "lượt $i" env AI="codex gemini" "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1
 echo 6 >> "$V/ban-gop-1.md"; echo "- Lớp 1 · mở lượt 6 · đổi người" >> "$V/tong-hop.md"; tu_choi "quá 5 lượt, kể cả có phần mới hay dòng mở lượt" "đã đủ 5 lượt" cham 1

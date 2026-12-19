@@ -98,6 +98,12 @@ kiem_anh() { # <mã phiên bản lớp 6>
 }
 # Sổ chạy: lệnh tự ghi giờ, bước, mã phiên bản, kết quả. Bếp trưởng không sửa tay. Dùng để lần lại đúng thứ tự.
 so_chay() { echo "$(date '+%Y-%m-%d %H:%M:%S') · $*" >> "$VIEC/so-chay.txt"; }
+# Trạng thái repo lúc gửi: commit, kèm "+đang sửa" khi có nội dung chưa commit, "+chưa đẩy" khi commit chưa lên remote.
+repo_luc_gui() {
+  (cd "$GOC"; c="$(git rev-parse --short HEAD 2>/dev/null || echo ?)"
+   [ -z "$(git status --porcelain --untracked-files=no 2>/dev/null | grep -v 'so-chay.txt')" ] || c="$c+đang sửa"
+   [ -n "$(git branch -r --contains HEAD 2>/dev/null)" ] || c="$c+chưa đẩy"; echo "$c")
+}
 so_hang() { echo $1 | tr ' ' '\n' | sort -u | wc -l | tr -d ' '; }
 
 # ---------- Gọi AI ----------
@@ -452,7 +458,7 @@ cham_mot() {
     fi
     echo; echo "<ban-can-cham ten=\"$ban\" ma=\"$k\">"; cat "$file"; echo "</ban-can-cham>"
   } > "$de"
-  so_chay "chấm$([ "$lop" = 1 ] && cham_bu && echo ' bù' || true) · bắt đầu · lớp $lop · lượt $luot · mã $k · $ai"
+  so_chay "chấm$([ "$lop" = 1 ] && cham_bu && echo ' bù' || true) · bắt đầu · lớp $lop · lượt $luot · mã $k · $ai · repo $(repo_luc_gui)"
   [ -f "$TAM/ten-$ten" ] || echo "$ban" > "$TAM/ten-$ten"
   goi_ai "$ai" "$noi" "$de" "$tho" || return 1
   chan_trong "$tho" >/dev/null || { echo "  ✗ phiếu của $ai sai khung bảng lỗi, đã loại: $tho" >&2; return 1; }
