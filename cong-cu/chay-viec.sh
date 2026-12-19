@@ -45,8 +45,8 @@ mkdir -p "$NHAT_KY" "$TAM" "$LUU"
 ma() { { sha256sum "$1" 2>/dev/null || shasum -a 256 "$1"; } | cut -c1-8; }
 # Chỉ gọi hãng mà Minh đã cho gửi tài liệu của việc này (cổng dữ liệu).
 can_lenh() {
-  local ai pv; pv=" $(sed -n 's/^- Phạm vi gửi · hãng: *\([a-z ]*\) · ..*/\1/p' "$TH" 2>/dev/null | tail -1) "
-  [ "$pv" != "  " ] || loi "tong-hop.md chưa có dòng \"- Phạm vi gửi · hãng: <claude codex gemini> · <nhóm tài liệu được gửi> · <lời Minh>\"."
+  local ai pv; pv=" $(sed -n 's/^- Phạm vi gửi · hãng: *\([a-z ]*\) · ..*/\1/p' "$TH" 2>/dev/null | tr '\n' ' ' | sed 's/ *$//') "
+  [ "$pv" != "  " ] || loi "tong-hop.md chưa có dòng \"- Phạm vi gửi · hãng: <claude, codex hay gemini> · <nhóm tài liệu hãng này được nhận> · <lời Minh>\", mỗi hãng một dòng."
   for ai in $1; do case "$pv" in *" $ai "*) ;; *) loi "Minh chưa cho gửi tài liệu của việc này tới $ai. Hỏi Minh, rồi cập nhật dòng Phạm vi gửi." ;; esac; command -v "$ai" >/dev/null || loi "máy chưa có lệnh $ai"; done; }
 # Chép trước, tính mã trên chính bản chép, nên mã luôn khớp nội dung sẽ gửi.
 chup() { local t m; t="$(mktemp "$LUU/moi-XXXXXX")"; cp "$1" "$t"; m="$(ma "$t")"; mv "$t" "$LUU/$m.md"; echo "$m"; }

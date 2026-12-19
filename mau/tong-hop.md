@@ -2,9 +2,9 @@
 
 Bếp trưởng ghi sau mỗi lượt chấm. Lệnh chạy đọc các dòng bắt đầu bằng "- Lớp", nên giữ đúng dạng.
 
-Dòng ghi một lần ở đầu việc. Dòng Phạm vi gửi bắt buộc, các dòng sau khi có:
+Dòng ghi một lần ở đầu việc. Dòng Phạm vi gửi bắt buộc, mỗi hãng một dòng; các dòng sau khi có:
 
-- Phạm vi gửi · hãng: <claude codex gemini> · <nhóm tài liệu được gửi> · <lời Minh cho từng hãng>
+- Phạm vi gửi · hãng: <một hãng: claude, codex hay gemini> · <nhóm tài liệu hãng này được nhận> · <lời Minh cho đúng cặp này, hoặc: đã công khai, commit …>
 - Minh cho công khai · <file> · mã <8 ký tự> · <lời Minh>
 - Lớp 3 · không áp dụng · <việc không thuộc nghề nào có file tri thức>
 - Lớp 1 · chấm bù · <nguồn của ban-gop-1.md, khi bản có sẵn từ trước bước lam>

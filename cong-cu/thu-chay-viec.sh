@@ -48,7 +48,7 @@ dong() { echo "- Lớp $1 · đóng · $2 · mã $(khoa "$2")" >> "$V/tong-hop.m
 cham() { "$R" cham "$V" "$1"; }
 chup_anh() { mkdir -p "$V/anh"; echo "ảnh $RANDOM" > "$V/anh/may-tinh.png"; echo "ảnh" > "$V/anh/dien-thoai.png"; ma "$V/$1.md" > "$V/anh/nguon.txt"; }
 qua() { local i; for i in 1 2 3; do duoc "lớp $1 lượt $i" cham "$1"; ghi "$1" "$i"; done; dong "$1" "$2"; }
-moi_viec() { V="viec/$1"; mkdir -p "$V"; printf '**Loại việc:** tài liệu\n## 8. X\n- Tài liệu gốc: chưa có\n' > "$V/de-bai.md"; echo "lời gốc" > "$V/de-tho.md"; echo "- Phạm vi gửi · hãng: claude codex gemini · thử · được" > "$V/tong-hop.md"; }
+moi_viec() { V="viec/$1"; mkdir -p "$V"; printf '**Loại việc:** tài liệu\n## 8. X\n- Tài liệu gốc: chưa có\n' > "$V/de-bai.md"; echo "lời gốc" > "$V/de-tho.md"; for h in claude codex gemini; do echo "- Phạm vi gửi · hãng: $h · thử · được"; done > "$V/tong-hop.md"; }
 
 for f in chay-viec.sh gop-file.sh thu-chay-viec.sh; do echo "Bản lệnh được thử: cong-cu/$f · mã $(ma "$GOC/cong-cu/$f")"; done
 echo "1. Đề và bước làm"
