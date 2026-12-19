@@ -4,7 +4,7 @@
 
 # Quy trình ra đề và chấm chéo · MagentX
 
-**Phiên bản 5.25 · Cập nhật gần nhất: 19/12/2026 · Trạng thái: bản thử, theo phần H**
+**Phiên bản 5.26 · Cập nhật gần nhất: 19/12/2026 · Trạng thái: bản thử, theo phần H**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
@@ -63,7 +63,9 @@ Bản đóng lớp luôn là bản vừa được chấm. Trước khi mở lớ
 | **4 · Hình thức** | Lớp 6 và 7 chấm song song, mỗi lớp ít nhất 3 lượt, trên bản hiển thị thật | Phụ bếp chấm, bếp trưởng sửa | `ban-cuoi.md`, chép từ bản Nội dung đã đóng bằng lệnh `lap-cuoi`; rồi `anh/` ảnh chụp từ bản này |
 | **5 · Duyệt và học** | Lệnh `kiem` xác nhận bản cuối qua đủ các lớp, rồi Minh duyệt. Lỗi Minh thấy được tìm nguyên nhân trước, rồi sửa đúng chỗ gây ra | Minh, bếp trưởng | `ket-qua.md` theo `mau/ket-qua.md`, bảng điểm |
 
-**Phạm vi gửi.** Gửi tài liệu cho một hãng AI là gửi ra ngoài, không thu hồi được. Trước lần gọi đầu tiên, Minh cho biết nhóm tài liệu nào được gửi và hãng nào được nhận, gồm cả hãng dự phòng. Bếp trưởng ghi vào `tong-hop.md`: `- Phạm vi gửi · hãng: <claude codex gemini> · <nhóm tài liệu> · <lời Minh>`. Lệnh không gọi hãng ngoài dòng này. Cần gửi thêm tài liệu hay hãng khác thì hỏi Minh trước.
+**Phạm vi gửi.** Gửi tài liệu cho một hãng AI là gửi ra ngoài, không thu hồi được. Trước lần gọi đầu tiên, Minh cho biết nhóm tài liệu nào được gửi và hãng nào được nhận, gồm cả hãng dự phòng. Bếp trưởng ghi vào `tong-hop.md`: `- Phạm vi gửi · hãng: <claude codex gemini> · <nhóm tài liệu> · <lời Minh>`. Lời Minh phải nói tới từng hãng trong dòng, không suy ra hãng này từ hãng kia. File đã công khai trong repo thì hãng nào cũng được nhận. Hãng khác nhau được nhận nhóm khác nhau thì ghi rõ trong dòng, và bếp trưởng so bộ file của lượt với dòng này trước mỗi lần gửi, kể cả khi bù phiếu. Lệnh không gọi hãng ngoài dòng này. Cần gửi thêm tài liệu hay hãng khác thì hỏi Minh trước.
+
+**Đưa lên repo công khai** cũng là gửi ra ngoài, ai cũng chép được trước khi kịp gỡ. Áp cho SOP, tài liệu gốc, đề, đề mẫu và cả hồ sơ trong `viec/`. Nội dung nội bộ chưa từng công khai thì Minh duyệt đúng bản sẽ đăng rồi mới commit và push; ghi `- Minh cho công khai · <file> · mã <8 ký tự> · <lời Minh>` vào `tong-hop.md`. Chưa được duyệt thì để ngoài repo và chỉ dùng bản trích đã duyệt. *Che tên khách chưa đủ, vì bản thân quy trình nội bộ cũng là thông tin.*
 
 **Cổng dữ liệu**, trước lần gọi AI đầu tiên: bếp trưởng kiểm đề thô, dữ liệu và tệp đính kèm theo `tieu-chuan/an-toan.md` phần A. Dữ liệu thật nhạy cảm thay bằng dữ liệu giả hoặc đã che. Trong `de-tho.md`, chỗ che ghi `[đã che: loại dữ liệu]`, phần còn lại giữ nguyên văn; bản chưa che không nằm trong repo. Thứ phát sinh sau đó và cũng được gửi cho AI (`tong-hop.md`, phiếu chấm, ảnh trong `anh/`) qua cùng cổng này trước mỗi lượt. *Vì lớp 5 kiểm sản phẩm, còn dữ liệu đã gửi cho AI thì không lấy lại được.*
 
@@ -177,7 +179,7 @@ cong-cu/chay-viec.sh kiem viec/2026-12-18-pham-vi-erp        # trước khi trì
 
 Trước khi mở một việc, gọi thử từng AI một câu ngắn (`claude -p "ok"`, `codex exec "ok"`, `gemini -p "ok"`) để biết AI nào còn đăng nhập và còn lượt. AI không trả lời thì giao cho hãng khác Claude còn lượt, ví dụ Gemini thay ChatGPT, bằng `AI_LOP_<số>`. Cả ChatGPT và Gemini đều hết lượt thì dừng ở lượt đang dở và chờ, không để Claude chấm một mình; lớp 2 chờ tới khi đủ hai hãng. Không ghi thông tin đăng nhập vào repo.
 
-Mỗi AI đứng trong một bản sao tạm chỉ gồm luật, tiêu chuẩn, mẫu, lệnh, và các nguồn nêu ở mục 8 của đề. Tài liệu khác trong repo không được chép. Bản sao không chứa bản của nhau, danh tính, lỗi cài, hay file trong `.gitignore`. **Giả định:** AI không tự tìm đọc ngoài bản sao. Bản sao không phải hàng rào, nên dữ liệu nhạy cảm thật không để trên máy chạy lệnh. Trước khi gửi, lệnh quét các dạng khoá bí mật hay gặp và dừng nếu thấy; bước này không thay cho cổng dữ liệu. Lúc chấm, AI nhận đề, bản cần chấm, dòng của lớp đó trong phần B; lớp 0 nhận thêm `de-tho.md`, lớp 6 nhận thêm ảnh trong `anh/`.
+Mỗi AI đứng trong một bản sao tạm chỉ gồm luật, tiêu chuẩn, mẫu, lệnh, và các nguồn nêu ở mục 8 của đề. Tài liệu khác trong repo không được chép. Bản sao không chứa bản của nhau, danh tính, lỗi cài, hay file trong `.gitignore`. **Giả định:** AI không tự tìm đọc ngoài bản sao. Giả định này chưa được máy ép (`viec-sau.md` của việc thiết kế quy trình, mục 6), nên trong thời gian thử chỉ chạy trên máy hay thư mục không có dữ liệu nhạy cảm thật. Bản sao không phải hàng rào, nên dữ liệu nhạy cảm thật không để trên máy chạy lệnh. Trước khi gửi, lệnh quét các dạng khoá bí mật hay gặp và dừng nếu thấy; bước này không thay cho cổng dữ liệu. Lúc chấm, AI nhận đề, bản cần chấm, dòng của lớp đó trong phần B; lớp 0 nhận thêm `de-tho.md`, lớp 6 nhận thêm ảnh trong `anh/`.
 
 Lệnh tự ghi từng bước kèm giờ và mã phiên bản vào `so-chay.txt`, để lần lại được việc nào làm trước. Lệnh tự đếm lượt. Từ lượt 2, lệnh gửi kèm phiếu gần nhất của chính người chấm, kể cả khi người đó vừa vắng vài lượt, và `tong-hop.md`. Mỗi lượt có danh sách phiếu phải có (`luot-<số>.can`). Một AI lỗi thì lượt chưa xong: chạy lại đúng lệnh để bù phiếu thiếu, AI hết lượt thì đổi người ngay trong lệnh đó. Người mới nhận phiếu lượt trước làm bàn giao.
 
@@ -217,6 +219,7 @@ Bếp trưởng lập bảng bốn điều, ChatGPT đối chiếu từng bằng
 
 ## Nhật ký
 
+- 19/12/2026 · 5.26 · Theo lượt 2 lớp An toàn: Minh duyệt đúng bản trước khi đưa nội dung nội bộ lên repo công khai; lời Minh phải nói tới từng hãng nhận.
 - 19/12/2026 · 5.25 · Theo lượt 1 lớp An toàn và lần chấm lại của lớp 1, 2, 4: Minh cho phép nhóm tài liệu và hãng nào trước khi gửi, lệnh chặn hãng ngoài danh sách; bản sao chỉ gồm file cần dùng; điều kiện phần mới nằm ngay trong luật đóng lớp.
 - 19/12/2026 · 5.24 · Theo lần chấm lại của lớp 1, 2, 4: lời Minh cho giao làm gắn với đúng mã đề; hãng nêu Chặn được tự gọi lại từ lượt 3 và xác nhận từng lỗi; ghi chi phí thật của việc này.
 - 19/12/2026 · 5.23 · Theo lượt 5 lớp Nhất quán: một nguyên tắc chung cho việc khi nào “Dùng được” và xác nhận cũ hết căn cứ; phép tính chi phí ghi theo lớp.
@@ -536,7 +539,7 @@ Căn cứ cho hai chỗ trong `quy-trinh/ra-de-va-cham-cheo.md`: **cổng dữ l
 1. **Dữ liệu nhạy cảm:** có mật khẩu, khoá API, token, dữ liệu khách, lương, số liệu tài chính nội bộ không? Repo công khai, lộ một lần là lộ vĩnh viễn.
 2. **Phân quyền:** ai xem, ai sửa, ai duyệt, ai xoá được gì? Có vai nào được nhiều quyền hơn việc cần không?
 3. **Dấu vết:** thao tác với tiền, duyệt, xoá, sửa số đã chốt có ghi lại ai làm, lúc nào không?
-4. **Khó đảo ngược:** bản này có đề xuất bước nào không làm lại được không (xoá dữ liệu, gửi ra ngoài, kể cả gửi tài liệu cho một hãng AI, đổi cấu trúc dữ liệu đang dùng)? Bước đó đã có điểm dừng để Minh duyệt chưa?
+4. **Khó đảo ngược:** bản này có đề xuất bước nào không làm lại được không (xoá dữ liệu, gửi ra ngoài, kể cả gửi tài liệu cho một hãng AI hay đưa nội dung nội bộ lên repo công khai, đổi cấu trúc dữ liệu đang dùng)? Bước đó đã có điểm dừng để Minh duyệt chưa?
 5. **Điểm gãy vận hành:** nếu một người, một phần mềm hay một nhà cung cấp ngừng, việc gì dừng theo? Có cách chạy tạm không?
 6. **Pháp lý:** có cam kết, hợp đồng, dữ liệu cá nhân nào cần đúng luật Việt Nam không?
 
@@ -548,7 +551,7 @@ Căn cứ cho hai chỗ trong `quy-trinh/ra-de-va-cham-cheo.md`: **cổng dữ l
 
 ## Nhật ký
 
-- 19/12/2026 · 1.3 · Gửi tài liệu cho hãng AI được tính là bước khó đảo ngược, cần Minh cho phép trước.
+- 19/12/2026 · 1.3 · Gửi tài liệu cho hãng AI được tính là bước khó đảo ngược, cần Minh cho phép trước; đưa nội dung nội bộ lên repo công khai cũng vậy.
 - 18/12/2026 · 1.2 · Cổng dữ liệu áp cho cả thứ phát sinh giữa các lượt chấm.
 - 18/12/2026 · 1.1 · Thêm cổng dữ liệu trước lần gọi AI đầu tiên, theo phản biện của ChatGPT.
 - 18/12/2026 · 1.0 · Bản đầu: sáu câu kiểm cho lớp An toàn.
@@ -761,9 +764,10 @@ Xếp Chặn trước, rồi Nên sửa, rồi Gợi ý. Không có lỗi Chặn
 
 Bếp trưởng ghi sau mỗi lượt chấm. Lệnh chạy đọc các dòng bắt đầu bằng "- Lớp", nên giữ đúng dạng.
 
-Dòng ghi một lần ở đầu việc. Dòng Phạm vi gửi bắt buộc, hai dòng sau khi có:
+Dòng ghi một lần ở đầu việc. Dòng Phạm vi gửi bắt buộc, các dòng sau khi có:
 
-- Phạm vi gửi · hãng: <claude codex gemini> · <nhóm tài liệu được gửi> · <lời Minh>
+- Phạm vi gửi · hãng: <claude codex gemini> · <nhóm tài liệu được gửi> · <lời Minh cho từng hãng>
+- Minh cho công khai · <file> · mã <8 ký tự> · <lời Minh>
 - Lớp 3 · không áp dụng · <việc không thuộc nghề nào có file tri thức>
 - Lớp 1 · chấm bù · <nguồn của ban-gop-1.md, khi bản có sẵn từ trước bước lam>
 
@@ -842,7 +846,7 @@ Ghi mọi lỗi Minh chỉ ra, kèm nguyên nhân và kết quả thử lại. M
 
 # Luật căn bản · MagentX
 
-**Cập nhật gần nhất: 18/12/2026**
+**Cập nhật gần nhất: 19/12/2026**
 
 Mọi AI làm việc trong repo này đọc file này trước khi bắt đầu: Claude Code, Codex CLI (ChatGPT), Gemini CLI, hay bất kỳ công cụ nào khác. `CLAUDE.md` và `GEMINI.md` chỉ trỏ về đây. Sửa luật thì sửa ở file này.
 
@@ -861,7 +865,7 @@ Câu trả lời, tài liệu, tin nhắn, chữ trên giao diện, đề bài g
 - Một thứ một tên ở mọi nơi. Không gắn "final", "moi", "v2" vào tên file; phiên bản và ngày ghi trong file.
 
 ## 4. Bảo mật
-Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, dữ liệu khách hàng, lương, số liệu tài chính nội bộ. Cần dùng thì đặt ở biến môi trường hoặc file nằm trong `.gitignore`.
+Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, dữ liệu khách hàng, lương, số liệu tài chính nội bộ. Cần dùng thì đặt ở biến môi trường hoặc file nằm trong `.gitignore`. SOP, quy trình và tài liệu nội bộ chưa từng công khai, kể cả đề mẫu và hồ sơ trong `viec/`, thì Minh duyệt đúng bản sẽ đăng rồi mới commit (`quy-trinh/ra-de-va-cham-cheo.md` phần A).
 
 ## 5. Cách làm việc
 - Viết bằng tiếng Việt. Giờ Việt Nam, tiền VND.

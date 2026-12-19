@@ -1,6 +1,6 @@
 # Luật căn bản · MagentX
 
-**Cập nhật gần nhất: 18/12/2026**
+**Cập nhật gần nhất: 19/12/2026**
 
 Mọi AI làm việc trong repo này đọc file này trước khi bắt đầu: Claude Code, Codex CLI (ChatGPT), Gemini CLI, hay bất kỳ công cụ nào khác. `CLAUDE.md` và `GEMINI.md` chỉ trỏ về đây. Sửa luật thì sửa ở file này.
 
@@ -19,7 +19,7 @@ Câu trả lời, tài liệu, tin nhắn, chữ trên giao diện, đề bài g
 - Một thứ một tên ở mọi nơi. Không gắn "final", "moi", "v2" vào tên file; phiên bản và ngày ghi trong file.
 
 ## 4. Bảo mật
-Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, dữ liệu khách hàng, lương, số liệu tài chính nội bộ. Cần dùng thì đặt ở biến môi trường hoặc file nằm trong `.gitignore`.
+Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, dữ liệu khách hàng, lương, số liệu tài chính nội bộ. Cần dùng thì đặt ở biến môi trường hoặc file nằm trong `.gitignore`. SOP, quy trình và tài liệu nội bộ chưa từng công khai, kể cả đề mẫu và hồ sơ trong `viec/`, thì Minh duyệt đúng bản sẽ đăng rồi mới commit (`quy-trinh/ra-de-va-cham-cheo.md` phần A).
 
 ## 5. Cách làm việc
 - Viết bằng tiếng Việt. Giờ Việt Nam, tiền VND.
