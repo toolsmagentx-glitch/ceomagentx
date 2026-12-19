@@ -235,12 +235,15 @@ for i in 2 3 4 5; do echo "$i" >> "$V/ban-gop-1.md"; duoc "lượt $i" env AI="c
 echo 6 >> "$V/ban-gop-1.md"; echo "- Lớp 1 · mở lượt 6 · đổi người" >> "$V/tong-hop.md"; tu_choi "quá 5 lượt, kể cả có phần mới hay dòng mở lượt" "đã đủ 5 lượt" cham 1
 tu_choi "phần mới mới qua 2 lượt, chưa ghi" "lớp 1 chưa đóng" cham 2; echo "- Lớp 1 · còn mở · lượt 5 · phần mới mới qua 2 lượt" >> "$V/tong-hop.md"
 tu_choi "bản đổi sau lượt 5" "lớp 1 chưa đóng" cham 2; duoc "bản đổi sau lượt 5 thì chấm lại bằng BAN" env BAN=ban-gop-1 "$R" cham "$V" 1; duoc "chấm lại sạch thì mở được lớp 2" cham 2
+moi_viec w; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"
+duoc "Claude nêu Chặn ở lượt 1" env AI="claude codex" CHAN=1 "$R" cham "$V" 1; ghi 1 1; for i in 2 3; do duoc "mặc định, lượt $i" cham 1; ghi 1 "$i"; done
+dung "lượt 3 tự gọi lại Claude để xác nhận" grep -q "boi-claude" "$V/cham/lop-1/luot-3.can"
 moi_viec v; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"
 duoc "Codex nêu Chặn ở lượt 1" env AI=codex CHAN=1 "$R" cham "$V" 1; ghi 1 1; echo y > "$V/ban-gop-1.md"
 for i in 2 3; do duoc "Gemini thay, lượt $i" env AI=gemini "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1
 tu_choi "hãng nêu Chặn chưa xác nhận" "lớp 1 chưa đóng" cham 2; echo z > "$V/ban-gop-1.md"; rm -f "$GHI"/*; duoc "Codex trở lại" env AI="codex gemini" "$R" cham "$V" 1; dung "Codex nhận lại phiếu mình đã nêu Chặn" grep -q "phieu-luot-truoc file=\"luot-1-" "$GHI"/codex-*; ghi 1 4; echo zz > "$V/ban-gop-1.md"; duoc "Codex vắng lượt cuối" env AI=gemini "$R" cham "$V" 1; ghi 1 5; dong 1 ban-gop-1; tu_choi "hãng nêu lỗi vắng ở lượt cuối" "lớp 1 chưa đóng" cham 2; echo "- Lớp 1 · còn mở · lượt 5 · Codex chưa xác nhận trên bản cuối" >> "$V/tong-hop.md"; duoc "tới hạn và đã ghi thì đóng được" cham 2
 moi_viec r; for i in 1 2 3 4 5; do echo "$i" >> "$V/de-bai.md"; duoc "lớp 0 còn Chặn, lượt $i" env CHAN=1 "$R" cham "$V" 0; ghi 0 "$i"; done; dong 0 de-bai; echo "- Lớp 0 · còn mở · lượt 5 · thiếu dữ kiện" >> "$V/tong-hop.md"
-tu_choi "đề còn Chặn thì chưa được giao làm" "Hỏi Minh trước" "$R" lam "$V"; echo "- Lớp 0 · Minh cho giao làm · được" >> "$V/tong-hop.md"; duoc "Minh cho thì giao làm" "$R" lam "$V"
+tu_choi "đề còn Chặn thì chưa được giao làm" "Hỏi Minh trước" "$R" lam "$V"; echo "- Lớp 0 · Minh cho giao làm · mã 00000000-00000000 · cho đề cũ" >> "$V/tong-hop.md"; tu_choi "lời Minh cho đề cũ không dùng cho đề này" "Hỏi Minh trước" "$R" lam "$V"; echo "- Lớp 0 · Minh cho giao làm · mã $(khoa de-bai) · thiếu dữ kiện; được" >> "$V/tong-hop.md"; duoc "Minh cho thì giao làm" "$R" lam "$V"
 moi_viec u; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"
 for i in 1 2 3 4 5; do echo "$i" >> "$V/ban-gop-1.md"; duoc "sạch nhưng chỉ Sửa rồi dùng, lượt $i" env KL="Sửa rồi dùng" "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1
 tu_choi "5 lượt sạch mà chưa hãng nào chấm Dùng được, chưa ghi" "lớp 1 chưa đóng" cham 2

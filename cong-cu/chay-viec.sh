@@ -157,8 +157,10 @@ buoc_lam() {
   local k0 kd; k0="$(khoa 0)"; kd="$(chup_de)"
   con_gia_tri 0 "$k0" \
     || loi "lớp 0 chưa đóng trên đúng đề và lời gốc hiện tại. Phản biện và sửa đề trước khi giao làm."
-  if ! het_chan "$(can_cua 0 "$(luot_cuoi 0)")" && ! grep -q '^- Lớp 0 · Minh cho giao làm · .' "$TH"; then
-    loi "đề còn lỗi Chặn chưa đóng. Hỏi Minh trước khi giao làm, rồi ghi dòng \"- Lớp 0 · Minh cho giao làm · <lời Minh>\"."
+  # Phiếu đang dùng cho đúng đề này còn Chặn thì cần lời Minh gắn với đúng mã đề.
+  local c0="$VIEC/cham/lop-0/cham-lai-$k0.can"; [ -f "$c0" ] || c0="$(can_cua 0 "$(luot_cuoi 0)")"
+  if ! het_chan "$c0" && ! grep -q "^- Lớp 0 · Minh cho giao làm · mã $k0 · ." "$TH"; then
+    loi "đề còn lỗi Chặn chưa đóng. Hỏi Minh trước khi giao làm, rồi ghi dòng \"- Lớp 0 · Minh cho giao làm · mã $k0 · <lỗi Minh đã xem; lời Minh>\"."
   fi
   grep -q 'Loại việc:\*\* *phần mềm chạy được' "$LUU/${k0%%-*}.md" \
     && loi "lệnh này mới thu được văn bản, chưa thu được bản chạy. Làm bước bàn giao bản chạy trước (quy trình phần B)."
@@ -557,7 +559,7 @@ kiem_ban_lam() {
 
 # chuan_bi <lớp>: kiểm mọi điều kiện rồi in "<lượt>|<tên bản>|<ds AI>". Chưa gọi AI nào.
 chuan_bi() {
-  local lop="$1" n luot ban file truoc ds="${AI:-}"
+  local lop="$1" n luot ban file truoc a ds="${AI:-}"
   n="$(luot_cuoi "$lop")"
   if [ "$n" -gt 0 ] && ! du_phieu "$(can_cua "$lop" "$n")"; then luot="$n"; else luot=$((n+1)); fi
   [ "$lop" != 1 ] || kiem_ban_lam
@@ -590,6 +592,12 @@ chuan_bi() {
     if [ "$lop" != 1 ]; then ds="$(lop_ai_mac_dinh "$lop")"
     elif [ "$(so_ban_lam)" = 1 ]; then ds="$(lop_ai_mac_dinh 1)"   # một bản làm: cần người chấm khác người làm
     else ds="$(lop_ai_mac_dinh 1g)"; fi
+  fi
+  # Không chỉ định người chấm thì hãng nào từng nêu Chặn ở lớp này được gọi lại để xác nhận (luật C3).
+  if [ -z "${AI:-}" ] && [ "$luot" -ge "$SO_LUOT" ]; then
+    local x t _k; for ((x=1; x<luot; x++)); do while read -r t _k; do
+      a="${t##*-boi-}"; a="${a%.md}"; case " $ds " in *" $a "*) ;; *) [ "$(chan_trong "$VIEC/cham/lop-$lop/$t" 2>/dev/null || echo 0)" = 0 ] || ds="$ds $a" ;; esac
+    done < "$(can_cua "$lop" "$x")"; done
   fi
   kiem_nguoi_cham "$lop" "$ds"
   echo "$luot|$ban|$ds"

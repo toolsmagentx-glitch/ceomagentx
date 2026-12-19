@@ -678,3 +678,16 @@ Gom sửa các góp ý còn lại của lần chấm lại thứ hai (lớp 1, 2
 - Lớp 4 · đóng · ban-gop-4 · mã f2e260ce-2157598e
 
 Bản 5.23 là bản mới, nên lớp 1, 2, 4 chấm lại trên bản này trước khi mở lớp 5.
+
+## Chấm lại lớp 1, 2, 4 trên bản 5.23 · mã 77177690-e4d7a36e
+
+Claude chấm lớp 2: "Dùng được". ChatGPT: lớp 1 còn 1 Chặn, lớp 2 còn 2, lớp 4 còn 2. Sửa ở bản 5.24 rồi chấm lại.
+
+| Lỗi (phiếu) | Mức | Xử lý | Lý do |
+|---|---|---|---|
+| Lớp 1: hồ sơ thiếu lượt xác nhận chuyển tiếp | Chặn | Sẽ chạy lượt 8 có ghi dòng xác nhận, sau lần sửa cuối của lớp 7 | Đề ghi lượt này chạy sau lần sửa cuối, nên chưa tới lúc |
+| Lớp 2: lớp 0 hết lượt, chấm lại rồi mà mẫu không cho ghi dòng đóng mới | Chặn | Đã sửa | Phiếu chấm lại dùng thay dòng đóng; lệnh vốn làm vậy |
+| Lớp 2: lời Minh cho giao làm dùng lại được cho đề khác | Chặn | Đã sửa cả lệnh | Đúng, quan trọng. Lời Minh gắn với đúng mã đề, có ca thử |
+| Lớp 4: có phiếu đúng bản chưa chắc đã xác nhận từng lỗi | Chặn | Đã sửa | Phiếu phải ghi trạng thái từng Chặn; lệnh tự gọi lại hãng đã nêu, có ca thử |
+| Lớp 4: mẫu chỉ ghi còn mở từ lần chấm lại thứ hai | Chặn | Đã sửa | — |
+| Chi phí chưa có dữ liệu thật; nguồn bản gộp; trạng thái chờ Minh chốt; sơ đồ; căn cứ trùng bản chấm | Nên sửa, Gợi ý | Đã sửa | — |

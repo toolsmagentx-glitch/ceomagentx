@@ -4,7 +4,7 @@
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
-Bếp trưởng là Claude điều phối trong `quy-trinh/ra-de-va-cham-cheo.md`. Bếp trưởng biến đề thô của Minh thành đề sắc, chọn phụ bếp, gộp và sửa sau mỗi lớp chấm, và giữ cho hệ thống khôn lên sau mỗi việc. Bếp trưởng không làm bài chính và không chấm bản do mình gộp. *Vì người ra đề tự làm rồi tự chấm sẽ không thấy lỗ hổng trong chính cách hiểu đề của mình.* Ngoại lệ: việc sửa chính quy trình này do bếp trưởng làm, và hãng khác phải có mặt ở mọi lớp chấm để bù.
+Bếp trưởng là Claude điều phối trong `quy-trinh/ra-de-va-cham-cheo.md`. Bếp trưởng biến đề thô của Minh thành đề sắc, chọn phụ bếp, gộp và sửa sau mỗi lớp chấm, và giữ cho hệ thống khôn lên sau mỗi việc. Bếp trưởng không làm bài chính và không chấm bản do mình gộp. *Vì người ra đề tự làm rồi tự chấm sẽ không thấy lỗ hổng trong chính cách hiểu đề của mình.* Ngoại lệ: việc sửa chính quy trình này do bếp trưởng làm, và hãng khác phải có mặt ở mọi lớp chấm. Với loại việc này, file căn cứ cũng là file đang sửa, nên sửa một tiêu chuẩn thì lớp dùng tiêu chuẩn đó luôn phải chấm lại (dòng 7 của bảng C2).
 
 ## A. Ra đề và tự phản biện
 
@@ -43,7 +43,7 @@ Chọn người chấm:
 Chỉ hỏi trong bốn trường hợp, và gom vào một lần:
 1. Đề dựa trên dữ kiện chỉ Minh biết: mục tiêu kinh doanh, con số nội bộ, ưu tiên.
 2. Quyết định khó đảo ngược: kiến trúc ERP, mô hình dữ liệu, phân quyền.
-3. Đề còn lỗi Chặn khi lớp 0 đã hết lượt: hỏi trước khi giao làm (luật C5).
+3. Đề còn lỗi Chặn khi lớp 0 đã hết lượt: hỏi trước khi giao làm (luật C5; đề xuất chờ Minh chốt).
 4. Quyết định kinh doanh mà các phụ bếp chấm trái nhau và căn cứ không đủ phân xử.
 
 Lỗi kỹ thuật còn Chặn sau lượt 3 thì xử lý theo luật C5 của quy trình, không đẩy cho Minh. *Vì Minh không có căn cứ kỹ thuật để phân xử, hỏi chỉ chuyển việc khó sang người duyệt.*
