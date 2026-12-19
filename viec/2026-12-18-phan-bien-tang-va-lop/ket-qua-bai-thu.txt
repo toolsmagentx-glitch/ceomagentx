@@ -1,4 +1,4 @@
-Bản lệnh được thử: cong-cu/chay-viec.sh · mã 0846d4e1
+Bản lệnh được thử: cong-cu/chay-viec.sh · mã 517cf334
 Bản lệnh được thử: cong-cu/gop-file.sh · mã 5246a8c8
 Bản lệnh được thử: cong-cu/thu-chay-viec.sh · mã c03eae77
 1. Đề và bước làm

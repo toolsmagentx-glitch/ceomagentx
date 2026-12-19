@@ -554,3 +554,6 @@ Bếp trưởng dừng ở đây. Từ lượt 12 tới 18, mỗi lượt ChatGP
 | Chưa có cách chuyển tiếp cho hồ sơ đã quá 5 lượt | Chặn | Đã sửa | Đúng. Mỗi lớp 0, 1, 2 còn đúng một lượt xác nhận | 1, 2 |
 | Phần Minh đọc thiếu giới hạn | Nên sửa | Đã sửa | Đoạn đầu quy trình liệt kê bốn giới hạn | 1 |
 | Bài thử chưa gọi thẳng `kiem` khi chạm 5 lượt | Nên sửa | Đã sửa | Thêm cặp ca | 1 |
+
+- Lớp 0 · lượt xác nhận 12 · chuyển tiếp sang luật 5 lượt, theo đề mục 7
+- Lớp 2 · lượt xác nhận 19 · chuyển tiếp sang luật 5 lượt, theo đề mục 7

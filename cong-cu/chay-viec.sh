@@ -557,7 +557,8 @@ chuan_bi() {
         || loi "lớp $lop đã đủ lượt trên đúng bản này. Hết Chặn và có hãng chấm Dùng được thì ghi dòng đóng. Còn Chặn thì sửa bản, hoặc đổi người, đổi căn cứ và ghi dòng \"- Lớp $lop · mở lượt $luot · <đã đổi gì>\"."
     fi
     # Trần (Minh chốt 19/12/2026): đủ 5 lượt mà lượt cuối còn Chặn thì không chấm thêm, ghi lỗi còn mở rồi đóng.
-    if [ "$n" != "$luot" ] && ! dang_mo_lai "$lop" && ! het_chan "$(can_cua "$lop" "$n")"; then
+    # Việc bắt đầu trước ngày đó được thêm đúng một lượt xác nhận mỗi lớp, ghi dòng "lượt xác nhận".
+    if [ "$n" != "$luot" ] && ! dang_mo_lai "$lop" && ! grep -q "^- Lớp $lop · lượt xác nhận $luot · ." "$TH" && ! het_chan "$(can_cua "$lop" "$n")"; then
       [ $((n - $(moc_luot "$lop") + 1)) -lt "$TOI_DA" ] \
         || loi "lớp $lop đã đủ $TOI_DA lượt mà còn Chặn. Theo luật C5: giữ nguyên bản, ghi mỗi lỗi một dòng \"- Lớp $lop · còn mở · lượt $n · <lỗi>\", rồi ghi dòng đóng."
     fi
