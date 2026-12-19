@@ -4,7 +4,7 @@
 
 # Quy trình ra đề và chấm chéo · MagentX
 
-**Phiên bản 5.28 · Cập nhật gần nhất: 19/12/2026 · Trạng thái: bản thử, theo phần H**
+**Phiên bản 5.29 · Cập nhật gần nhất: 19/12/2026 · Trạng thái: bản thử, theo phần H**
 
 Mỗi lần sửa: tăng số phiên bản, đổi ngày ở dòng trên và thêm một dòng có ngày vào Nhật ký cuối file.
 
@@ -131,7 +131,7 @@ Mỗi lớp chỉ soi thứ của lớp đó. Lỗi ngoài lớp ghi ở mức G
    - **Minh thấy hết:** lệnh `kiem` in số lượt của từng lớp và mọi dòng còn mở; bếp trưởng chép vào `ket-qua.md`. Phần nên làm thành việc riêng thì ghi vào `viec-sau.md`.
    - **Riêng lớp 0** (đề xuất của bếp trưởng, chờ Minh chốt): đề còn lỗi Chặn thì hỏi Minh trước khi giao làm, không để phụ bếp phải đoán; Minh cho thì ghi `- Lớp 0 · Minh cho giao làm · mã <mã lớp 0> · <lỗi Minh đã xem; lời Minh>`. Đề đổi thì hỏi lại. Lệnh `lam` từ chối khi thiếu dòng này.
    - **Việc bắt đầu trước ngày Minh chốt** mà lớp đã quá 5 lượt thì được thêm đúng một lượt, ghi `- Lớp <số> · lượt xác nhận <số> · chuyển tiếp`. Lượt này tính là tới hạn, điều còn mở ghi theo số của lượt này. Đây là ngoại lệ duy nhất.
-6. **Minh duyệt đúng bản mà mọi lớp còn giá trị trên đó.** Trước khi trình, chạy lệnh `kiem`: lệnh đối chiếu từng lớp với mã của `ban-cuoi.md` và in ra lớp được bỏ, lớp được giữ kết quả để Minh thấy. `ket-qua.md` ghi mã của bản được duyệt. **Trình được không có nghĩa là dùng được:** bản còn lỗi Chặn ở lớp 5 · An toàn, hoặc lỗi nghiêm trọng ở lớp 6 theo phần B của `tieu-chuan/ui-ux.md` (vỡ hiển thị, hay trình bày khiến người đọc hiểu sai, làm sai việc), thì Minh xem để quyết hướng, nhưng phải sửa, chấm lại và trình lại rồi mới giao cho ai dùng. Lỗi Chặn ở lớp khác thì Minh quyết dùng hay chưa. **Sửa sau khi Minh duyệt thì thành bản khác, Minh chưa duyệt bản đó.** Chấm lại theo luật 2, chạy `kiem`, rồi trình Minh duyệt mã mới trước khi dùng. Không có ngoại lệ, kể cả sửa câu chữ; khi trình lại chỉ nêu phần đã đổi để Minh xem nhanh.
+6. **Minh duyệt đúng bản mà mọi lớp còn giá trị trên đó.** Trước khi trình, chạy lệnh `kiem`: lệnh đối chiếu từng lớp với mã của `ban-cuoi.md` và in ra lớp được bỏ, lớp được giữ kết quả để Minh thấy. `ket-qua.md` ghi mã của bản được duyệt. **Trình được không có nghĩa là dùng được:** bản còn lỗi Chặn ở lớp 5 · An toàn, kể cả lỗi đã sửa mà hãng nêu chưa xác nhận đã hết, hoặc lỗi nghiêm trọng ở lớp 6 theo phần B của `tieu-chuan/ui-ux.md` (vỡ hiển thị, hay trình bày khiến người đọc hiểu sai, làm sai việc), thì Minh xem để quyết hướng, nhưng phải sửa, chấm lại và trình lại rồi mới giao cho ai dùng. Lỗi Chặn ở lớp khác thì Minh quyết dùng hay chưa. **Sửa sau khi Minh duyệt thì thành bản khác, Minh chưa duyệt bản đó.** Chấm lại theo luật 2, chạy `kiem`, rồi trình Minh duyệt mã mới trước khi dùng. Không có ngoại lệ, kể cả sửa câu chữ; khi trình lại chỉ nêu phần đã đổi để Minh xem nhanh.
 7. **Phần mới cần đủ 3 lượt ở lớp có câu hỏi chạm tới nó, trong trần 5 lượt của lớp.** Phần mới là một luật, một mục hay một kết luận chưa từng có trong bản, dù do Minh nói thêm, do đề đổi hay do bếp trưởng thêm khi sửa lỗi. Không chắc là mới hay chỉ sửa phần đã có thì coi là mới.
    - Ghi `- Lớp <số> · tính lượt từ <số> · <phần mới>`. Còn lượt thì chạy đủ 3 lượt. Không còn đủ lượt thì ghi phần mới đã qua mấy lượt vào dòng còn mở (luật 5), hoặc tách phần mới thành việc riêng.
    - Lớp đã đóng mà phần mới chạm tới: còn lượt thì ghi dòng mở lại rồi chạy tiếp; hết lượt thì chấm lại bằng `BAN=` và ghi còn mở.
@@ -179,7 +179,13 @@ cong-cu/chay-viec.sh doi-chieu viec/... ban-gop-4            # bản đổi: Cha
 cong-cu/chay-viec.sh kiem viec/2026-12-18-pham-vi-erp        # trước khi trình Minh: ban-cuoi.md qua đủ các lớp chưa
 ```
 
-Trước khi mở một việc, gọi thử từng AI đã được Minh cho phép một câu ngắn để biết AI nào còn đăng nhập và còn lượt. Luôn gọi từ một thư mục rỗng, vì AI có thể tự đọc thư mục đang đứng: `cd "$(mktemp -d)"`, rồi `claude -p "ok"`, `codex exec --skip-git-repo-check "ok"`, `gemini -p "ok"`. Trước việc thử đầu tiên trên một máy, đặt một file giả ngoài thư mục đó và bảo AI đọc, sửa thử: làm được thì máy đó không được có dữ liệu nhạy cảm thật. AI không trả lời thì giao cho hãng khác Claude còn lượt, ví dụ Gemini thay ChatGPT, bằng `AI_LOP_<số>`. Cả ChatGPT và Gemini đều hết lượt thì dừng ở lượt đang dở và chờ, không để Claude chấm một mình; lớp 2 chờ tới khi đủ hai hãng. Không ghi thông tin đăng nhập vào repo.
+Trước lần gọi AI đầu tiên trên một máy, theo đúng thứ tự:
+
+1. **Kiểm máy, chưa gọi AI:** đứng ở tài khoản máy sẽ chạy lệnh, tự liệt kê các thư mục tài khoản này đọc được. Thấy dữ liệu nhạy cảm, hay bản nháp nội bộ chưa được phép gửi, thì chuyển đi hoặc dùng tài khoản máy khác. Xem cả cấu hình của từng CLI, vì CLI có thể tự nạp file ghi nhớ của tài khoản.
+2. **Ghi dòng Phạm vi gửi** cho từng hãng (phần A).
+3. **Gọi thử từng hãng đã có dòng**, từ một thư mục rỗng: `cd "$(mktemp -d)"`, rồi `claude -p "ok"`, `codex exec --skip-git-repo-check "ok"`, `gemini -p "ok"`, để biết AI nào còn đăng nhập và còn lượt.
+
+Bước 1 chưa xong thì chưa gọi AI nào. AI không trả lời thì giao cho hãng khác Claude còn lượt, ví dụ Gemini thay ChatGPT, bằng `AI_LOP_<số>`. Cả ChatGPT và Gemini đều hết lượt thì dừng ở lượt đang dở và chờ, không để Claude chấm một mình; lớp 2 chờ tới khi đủ hai hãng. Không ghi thông tin đăng nhập vào repo.
 
 Mỗi AI đứng trong một bản sao tạm chỉ gồm luật, tiêu chuẩn, mẫu, lệnh, và các nguồn nêu ở mục 8 của đề. Tài liệu khác trong repo không được chép. Bản sao không chứa bản của nhau, danh tính, lỗi cài, hay file trong `.gitignore`. **Giả định:** AI không tự tìm đọc ngoài bản sao. Giả định này chưa được máy ép (`viec-sau.md` của việc thiết kế quy trình, mục 6), nên trong thời gian thử chỉ chạy trên máy, hoặc tài khoản máy riêng, không có dữ liệu nhạy cảm thật. Một thư mục sạch trên máy đang có dữ liệu khác thì chưa đủ. Bản sao không phải hàng rào, nên dữ liệu nhạy cảm thật không để trên máy chạy lệnh. Trước khi gửi, lệnh quét các dạng khoá bí mật hay gặp và dừng nếu thấy; bước này không thay cho cổng dữ liệu. Lúc chấm, AI nhận đề, bản cần chấm, dòng của lớp đó trong phần B; lớp 0 nhận thêm `de-tho.md`, lớp 6 nhận thêm ảnh trong `anh/`.
 
@@ -221,6 +227,7 @@ Bếp trưởng lập bảng bốn điều, ChatGPT đối chiếu từng bằng
 
 ## Nhật ký
 
+- 19/12/2026 · 5.29 · Theo lượt 5 lớp An toàn: kiểm máy trước khi gọi AI; lỗi an toàn chưa được hãng nêu xác nhận cũng chặn giao dùng.
 - 19/12/2026 · 5.28 · Theo lượt 4 lớp An toàn: gọi thử AI từ thư mục rỗng; kiểm quyền đọc, ghi bằng file giả; sổ chạy ghi commit lúc gửi.
 - 19/12/2026 · 5.27 · Theo lượt 3 lớp An toàn: Minh cho phép theo từng cặp hãng và nhóm tài liệu; ngoại lệ công khai chỉ áp cho đúng nội dung đã đẩy lên; điều kiện máy chạy thử.
 - 19/12/2026 · 5.26 · Theo lượt 2 lớp An toàn: Minh duyệt đúng bản trước khi đưa nội dung nội bộ lên repo công khai; lời Minh phải nói tới từng hãng nhận.
@@ -829,7 +836,7 @@ Phiếu sau cho thấy đã hết thì đổi `còn mở` thành `đã hết` ng
 Sửa sau khi duyệt thì chấm lại theo luật C2, chạy `kiem`, và trình Minh duyệt mã mới trước khi dùng, kể cả khi chỉ sửa câu chữ (luật C6).
 
 ## Điều còn mở lúc trình
-Chép từ lệnh `kiem`: lỗi Chặn, lớp chưa có hãng nào chấm “Dùng được”, hãng chưa xác nhận, phần mới chưa đủ lượt. Không có thì ghi "Không có". Còn lỗi Chặn ở lớp 5, hoặc lỗi nghiêm trọng ở lớp 6 (vỡ hiển thị, hay trình bày khiến người đọc hiểu sai), thì phải sửa, chấm lại trên bản thật và trình lại trước khi giao dùng (luật C6).
+Chép từ lệnh `kiem`: lỗi Chặn, lớp chưa có hãng nào chấm “Dùng được”, hãng chưa xác nhận, phần mới chưa đủ lượt. Không có thì ghi "Không có". Còn lỗi Chặn ở lớp 5, kể cả lỗi đã sửa mà hãng nêu chưa xác nhận, hoặc lỗi nghiêm trọng ở lớp 6 (vỡ hiển thị, hay trình bày khiến người đọc hiểu sai), thì phải sửa, chấm lại trên bản thật và trình lại trước khi giao dùng (luật C6).
 
 | Lớp | Điều còn mở | Hậu quả khi gặp | Cách làm tạm |
 |---|---|---|---|

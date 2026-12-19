@@ -2,8 +2,8 @@
 
 Việc này chấm chính quy trình. Theo quy trình 5.0, lớp 0 và 1 từng được ghi không áp dụng. Lượt 2 lớp Logic chỉ ra lý do đó không đứng vững (đề do bếp trưởng viết, và chưa ai đối chiếu tiêu chí nghiệm thu), nên quy trình 5.1 chỉ cho bỏ lớp 3, và lớp 0, 1 của việc này được chấm bù đủ lượt. Bản làm duy nhất, quy trình 4.0, lưu ở `ban-lam/ban-a.md` (trước đây tên là ban-gop-1).
 
-- Phạm vi gửi · hãng: codex · luật, tiêu chuẩn, mẫu, lệnh và hồ sơ của việc này · đã công khai: mỗi lượt đều đẩy lên nhánh claude/project-thread-r7pvk9 trước khi gọi AI; Minh 18/12/2026 cũng cho: “cho Mun chatgpt nó check thử cái điều này”
-- Phạm vi gửi · hãng: claude · luật, tiêu chuẩn, mẫu, lệnh và hồ sơ của việc này · đã công khai: như dòng trên; không dùng lời Minh về vai trò làm căn cứ
+- Phạm vi gửi · hãng: codex · luật, tiêu chuẩn, mẫu, lệnh và hồ sơ của việc này · từ 17:24 ngày 18/12/2026: đã công khai, đẩy lên nhánh trước mỗi lượt, commit ghi trong sổ chạy hoặc tra theo giờ trong Git. Trước giờ đó: Minh 18/12/2026 “cho Mun chatgpt nó check thử cái điều này”
+- Phạm vi gửi · hãng: claude · luật, tiêu chuẩn, mẫu, lệnh và hồ sơ của việc này · từ 17:24 ngày 18/12/2026: đã công khai như dòng trên. Trước giờ đó: chưa có lời Minh cho riêng việc gửi, ghi là chưa xác nhận được; nội dung không có dữ liệu nhạy cảm
 - Lớp 3 · không áp dụng · chưa có file tri thức nghề cho thiết kế quy trình; chuẩn nghề vận hành không áp cho tài liệu này
 
 Bản chấm tạo bằng: `cong-cu/gop-file.sh viec/2026-12-18-phan-bien-tang-va-lop/ban-gop-<số>.md quy-trinh/ra-de-va-cham-cheo.md quy-trinh/ra-de.md quy-trinh/bep-truong.md quy-trinh/bang-diem-ai.md tieu-chuan/logic.md tieu-chuan/nhat-quan.md tieu-chuan/an-toan.md tri-thuc/van-hanh.md mau/ke-hoach.md mau/de-bai.md mau/ban-giao.md mau/phieu-cham.md mau/tong-hop.md mau/ket-qua.md AGENTS.md`
@@ -744,3 +744,20 @@ Claude đề nghị chỉ tính "Dùng được" của hãng khác Claude: khôn
 | Gọi thử AI ngay trong thư mục repo trước khi qua cổng dữ liệu | Chặn | Đã sửa | Đúng. Gọi từ thư mục rỗng, chỉ gọi hãng đã được phép | 2 |
 | Hồ sơ thiếu commit cho từng lượt; các lượt gửi trước khi công khai | Nên sửa | Đã sửa lệnh, ghi rõ phần không xác nhận được | Từ nay sổ chạy ghi commit lúc gửi. Với việc này: các phiếu trước 17:24 ngày 18/12/2026 (lớp 0 lượt 1 tới 8, lớp 1 lượt 1, lớp 2 lượt 2 tới 4) gửi cho ChatGPT và Claude khi bản sửa chưa đẩy lên. Căn cứ lúc đó là Minh nhờ Mun soi chính bản này; nội dung không có dữ liệu nhạy cảm. Các lượt sau chạy ngay sau khi đẩy, commit tra được theo giờ trong Git | — |
 | Quyền đọc, ghi của tiến trình | Nên sửa | Thêm phép thử bằng file giả | Cấu hình máy vẫn là `viec-sau.md` mục 6 | — |
+
+## Lớp 5 · An toàn · lượt 5
+
+**Bản được chấm:** ban-gop-5 · mã 940fa617-ad88a055 (quy trình 5.28) · **Phiếu:** `luot-5-ban-gop-5-boi-codex.md` · hết lượt, đóng theo luật C5
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Gọi CLI thật rồi mới kiểm máy có đọc rộng không | Chặn | Sửa ở bản 5.29, chấm lại | Đúng. Kiểm máy bằng tay trước, rồi ghi phạm vi, rồi mới gọi | 2 |
+| Lỗi an toàn chưa được xác nhận vẫn có thể giao dùng | Chặn | Sửa ở bản 5.29, chấm lại | Đúng | 1, 2 |
+| Hai dòng Phạm vi gửi của việc này trái với phần xử lý lượt 4 | Nên sửa | Đã sửa, ghi rõ phần không xác nhận được | — | — |
+| Giới hạn quyền đọc, ghi của tiến trình | Nên sửa | Việc sau | `viec-sau.md` mục 6 | — |
+
+- Lớp 5 · còn mở · lượt 5 · gọi thử AI trước khi kiểm máy; đã sửa ở bản 5.29
+- Lớp 5 · còn mở · lượt 5 · lỗi an toàn chưa được hãng nêu xác nhận vẫn có thể giao dùng; đã sửa ở bản 5.29
+- Lớp 5 · đóng · ban-gop-5 · mã 940fa617-ad88a055
+
+Bản 5.29 là bản mới, nên lớp 1, 2, 4, 5 chấm lại trên bản này trước khi lập bản cuối.
