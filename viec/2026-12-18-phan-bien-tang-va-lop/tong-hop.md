@@ -868,3 +868,9 @@ Giữ nguyên đề. Hai góp ý Nên sửa (ngoại lệ chuyển tiếp là đ
 |---|---|---|---|---|
 | C5 chỉ sai tên file cho lớp 6, 7 khi còn lượt | Chặn | Đã sửa | Ghi tên file theo từng lớp | 2 |
 | Sơ đồ lượt; mã trong `ket-qua.md` khi trả lại; "sau khi Minh duyệt" ở `ra-de.md` và bảng điểm | Nên sửa | Đã sửa cả ba | Đúng | 0, 2 |
+
+## Chấm lại lớp 0 trên `ra-de.md` sửa theo lượt 3 lớp Văn phong
+
+Phiếu `cham-lai-3c2a1cd4-125cbc8a-de-bai-boi-codex.md`: 1 Chặn, 2 Nên sửa. Lớp đã hết lượt, đây là lần chấm lại thứ hai trở đi, nên ghi còn mở và giữ nguyên đề.
+
+- Lớp 0 · còn mở · chấm lại 3c2a1cd4-125cbc8a · tiêu chí của đề chưa có ca lượt 5 không còn Chặn mà cũng chưa hãng nào chấm "Dùng được"; hậu quả: người nghiệm thu chỉ đọc đề có thể bỏ sót; lệnh đã đòi dòng còn mở cho điều này và có ca thử
