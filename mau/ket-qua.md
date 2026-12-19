@@ -4,10 +4,10 @@
 
 Sửa sau khi duyệt thì chấm lại theo luật C2, chạy `kiem`, và trình Minh duyệt mã mới trước khi dùng, kể cả khi chỉ sửa câu chữ (luật C6).
 
-## Lỗi Chặn còn mở lúc trình
-Chép từ lệnh `kiem`. Không có thì ghi "Không có".
+## Điều còn mở lúc trình
+Chép từ lệnh `kiem`: lỗi Chặn, lớp chưa có hãng nào chấm “Dùng được”, hãng chưa xác nhận, phần mới chưa đủ lượt. Không có thì ghi "Không có".
 
-| Lớp | Lỗi | Hậu quả khi gặp | Cách làm tạm |
+| Lớp | Điều còn mở | Hậu quả khi gặp | Cách làm tạm |
 |---|---|---|---|
 
 **Dùng vào việc:** <quyết định hoặc việc vận hành nào, từ ngày nào; chưa dùng thì ghi chưa>

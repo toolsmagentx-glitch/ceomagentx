@@ -15,7 +15,7 @@ Dòng ghi một lần ở đầu việc, khi có:
 |---|---|---|---|---|
 | | Chặn | Đã sửa / Không sửa / Chuyển việc sau | | |
 
-Đóng lớp: từ lượt 3, hết Chặn, có ít nhất một hãng chấm “Dùng được”, và không sửa thêm. Mã chép từ đầu phiếu của lượt cuối:
+Đóng lớp: đủ bốn điều ở luật C3, và không sửa thêm. Mã chép từ đầu phiếu của lượt cuối:
 
 - Lớp <số> · đóng · <tên bản> · mã <mã phiên bản>
 
@@ -36,7 +36,11 @@ Chạy thêm lượt mà bản không đổi (luật C5):
 
 - Lớp <số> · mở lượt <số của lượt sắp chạy> · <đã đổi người hay đổi căn cứ nào>
 
-Đủ 5 lượt, hoặc tới lần chấm lại thứ hai, mà còn Chặn (luật C5). Mỗi lỗi một dòng, rồi ghi dòng đóng:
+Đủ 5 lượt, hoặc tới lần chấm lại thứ hai, mà còn thiếu điều kiện đóng (luật C3, C5). Mỗi điều một dòng, rồi ghi dòng đóng:
 
-- Lớp <số> · còn mở · lượt <số> · <lỗi; hậu quả khi gặp; cách làm tạm>
-- Lớp <số> · còn mở · chấm lại <8 ký tự đầu của mã bản> · <lỗi; hậu quả khi gặp; cách làm tạm>
+- Lớp <số> · còn mở · lượt <số> · <lỗi Chặn; hậu quả khi gặp; cách làm tạm>
+- Lớp <số> · còn mở · lượt <số> · <chưa hãng nào chấm Dùng được: kết luận từng hãng, lỗi Nên sửa chính>
+- Lớp <số> · còn mở · lượt <số> · <phần mới nào mới qua mấy lượt, hoặc hãng nào chưa xác nhận lỗi nào>
+- Lớp <số> · còn mở · chấm lại <8 ký tự đầu của mã bản> · <lỗi Chặn; hậu quả; cách làm tạm>
+
+Phiếu sau cho thấy đã hết thì đổi `còn mở` thành `đã hết` ngay ở dòng đó, không xoá dòng.

@@ -108,10 +108,11 @@ tu_choi "đóng trên bản bị sửa giữa lúc chấm" "lớp 2 chưa đóng
 duoc "lớp 2 lượt 4 còn Chặn" env CHAN=1 "$R" cham "$V" 2; ghi 2 4; dong 2 ban-gop-2
 tu_choi "đóng khi còn Chặn" "lớp 2 chưa đóng" cham 4; echo "- Lớp 2 · còn mở · lượt 4 · x" >> "$V/tong-hop.md"; tu_choi "ghi còn mở trước lượt 5 thì không được" "lớp 2 chưa đóng" cham 4
 tu_choi "lượt 5 khi bản chưa đổi" "đã đủ lượt trên đúng bản này" cham 2
-echo "- Lớp 2 · mở lượt 5 · đổi người chấm" >> "$V/tong-hop.md"; duoc "lượt 5 có ghi lý do" cham 2; ghi 2 5
-echo "sửa 2b" > "$V/ban-gop-2.md"; echo "- Lớp 2 · mở lượt 6 · đổi người" >> "$V/tong-hop.md"; duoc "lượt 6 chạy được vì lượt 5 đã sạch" cham 2; ghi 2 6; dong 2 ban-gop-2
-echo "- Lớp 2 · tính lượt từ 5 · phần mới nữa" >> "$V/tong-hop.md"; tu_choi "phần mới chưa đủ 3 lượt" "lớp 2 chưa đóng" cham 4
-sed -i.bak '/tính lượt từ 5/d' "$V/tong-hop.md"
+echo "- Lớp 2 · mở lượt 5 · đổi người chấm" >> "$V/tong-hop.md"; cp "$V/ban-gop-2.md" "$T/bg-l5"; duoc "lượt 5 có ghi lý do" cham 2; ghi 2 5
+echo "sửa 2b" > "$V/ban-gop-2.md"; echo "- Lớp 2 · mở lượt 6 · đổi người" >> "$V/tong-hop.md"; tu_choi "lượt 6 bị từ chối dù lượt 5 đã sạch" "đã đủ 5 lượt" cham 2; echo "sửa 2" > "$V/ban-gop-2.md"; cp "$T/bg-l5" "$V/ban-gop-2.md"; dong 2 ban-gop-2
+echo "- Lớp 2 · tính lượt từ 5 · phần mới nữa" >> "$V/tong-hop.md"; tu_choi "phần mới chưa đủ 3 lượt, chưa ghi" "lớp 2 chưa đóng" cham 4
+echo "- Lớp 2 · còn mở · lượt 5 · phần mới mới qua 1 lượt" >> "$V/tong-hop.md"; tu_choi "ghi phần mới chưa kiểm đủ thì lớp 2 qua, chỉ còn lớp 1" "lớp 1 chưa đóng" cham 4
+dung "lớp 2 đã qua" test "$("$R" cham "$V" 4 2>&1 | grep -c 'lớp 2 chưa đóng')" = 0
 
 echo "3. Bản đổi sau khi lớp đã đóng"
 tu_choi "lớp 1 chưa có kết quả cho bản mới" "lớp 1 chưa đóng" cham 4
@@ -230,19 +231,24 @@ echo "- Lớp 1 · chấm bù · bản có sẵn" >> "$V/tong-hop.md"; echo "de-
 echo "ket-qua.txt" > "$V/bang-chung.txt"; duoc "chấm bù có ghi nguồn" env AI="codex gemini" "$R" cham "$V" 1
 dung "bù phiếu dùng lại bộ bằng chứng của lượt" test "$(grep 'bằng chứng gửi lớp 1' "$V/so-chay.txt" | sed 's/.*lớp 1 · //; s/ · .*//' | sort -u | wc -l | tr -d ' ')" = 1; rm "$V/bang-chung.txt"; dung "sổ chạy ghi rõ chấm bù" grep -q "chấm bù · xong · lớp 1" "$V/so-chay.txt"
 echo "- Lớp 1 · tính lượt từ 4 · phần mới" >> "$V/tong-hop.md"; ghi 1 1
-for i in 2 3 4 5 6 7 8; do echo "$i" >> "$V/ban-gop-1.md"; duoc "lượt $i tính theo mốc" cham 1; ghi 1 "$i"; done
-echo 9 >> "$V/ban-gop-1.md"; duoc "lượt 9 chạy được vì lượt 8 đã sạch" env CHAN=1 "$R" cham "$V" 1; ghi 1 9
-for i in 10 11 12 13; do echo "$i" >> "$V/ban-gop-1.md"; echo "- Lớp 1 · tính lượt từ 9 · phần mới" >> "$V/tong-hop.md"; duoc "lượt $i còn Chặn" env CHAN=1 "$R" cham "$V" 1; ghi 1 "$i"; done
-echo 14 >> "$V/ban-gop-1.md"; echo "- Lớp 1 · mở lượt 14 · đổi người" >> "$V/tong-hop.md"; tu_choi "đủ 5 lượt còn Chặn thì không chấm thêm" "còn mở" cham 1
+for i in 2 3 4 5; do echo "$i" >> "$V/ban-gop-1.md"; duoc "lượt $i" env AI="codex gemini" "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1
+echo 6 >> "$V/ban-gop-1.md"; echo "- Lớp 1 · mở lượt 6 · đổi người" >> "$V/tong-hop.md"; tu_choi "quá 5 lượt, kể cả có phần mới hay dòng mở lượt" "đã đủ 5 lượt" cham 1
+tu_choi "phần mới mới qua 2 lượt, chưa ghi" "lớp 1 chưa đóng" cham 2; echo "- Lớp 1 · còn mở · lượt 5 · phần mới mới qua 2 lượt" >> "$V/tong-hop.md"
+tu_choi "bản đổi sau lượt 5" "lớp 1 chưa đóng" cham 2; duoc "bản đổi sau lượt 5 thì chấm lại bằng BAN" env BAN=ban-gop-1 "$R" cham "$V" 1; duoc "chấm lại sạch thì mở được lớp 2" cham 2
+moi_viec v; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"
+duoc "Codex nêu Chặn ở lượt 1" env AI=codex CHAN=1 "$R" cham "$V" 1; ghi 1 1; echo y > "$V/ban-gop-1.md"
+for i in 2 3; do duoc "Gemini thay, lượt $i" env AI=gemini "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1
+tu_choi "hãng nêu Chặn chưa xác nhận" "lớp 1 chưa đóng" cham 2; echo z > "$V/ban-gop-1.md"; duoc "Codex trở lại" env AI="codex gemini" "$R" cham "$V" 1; ghi 1 4; dong 1 ban-gop-1; duoc "hãng nêu lỗi đã xác nhận" cham 2
 moi_viec r; for i in 1 2 3 4 5; do echo "$i" >> "$V/de-bai.md"; duoc "lớp 0 còn Chặn, lượt $i" env CHAN=1 "$R" cham "$V" 0; ghi 0 "$i"; done; dong 0 de-bai; echo "- Lớp 0 · còn mở · lượt 5 · thiếu dữ kiện" >> "$V/tong-hop.md"
 tu_choi "đề còn Chặn thì chưa được giao làm" "Hỏi Minh trước" "$R" lam "$V"; echo "- Lớp 0 · Minh cho giao làm · được" >> "$V/tong-hop.md"; duoc "Minh cho thì giao làm" "$R" lam "$V"
 moi_viec u; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"
 for i in 1 2 3 4 5; do echo "$i" >> "$V/ban-gop-1.md"; duoc "sạch nhưng chỉ Sửa rồi dùng, lượt $i" env KL="Sửa rồi dùng" "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1
 tu_choi "5 lượt sạch mà chưa hãng nào chấm Dùng được, chưa ghi" "lớp 1 chưa đóng" cham 2
 echo "- Lớp 1 · còn mở · lượt 5 · chưa hãng nào chấm Dùng được" >> "$V/tong-hop.md"; duoc "đã ghi thì đóng được" cham 2
-moi_viec s; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"; echo "- Lớp 1 · tính lượt từ 2 · phần mới" >> "$V/tong-hop.md"
-for i in 1 2 3 4; do echo "$i" >> "$V/ban-gop-1.md"; duoc "chuyển tiếp, lượt $i" env CHAN=1 "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1; echo "- Lớp 1 · còn mở · lượt 4 · x" >> "$V/tong-hop.md"
-tu_choi "chưa tới hạn tính từ mốc" "lớp 1 chưa đóng" cham 2; echo "- Lớp 1 · lượt xác nhận 4 · chuyển tiếp" >> "$V/tong-hop.md"; duoc "lượt xác nhận được tính là tới hạn" cham 2
+moi_viec s; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"
+for i in 1 2 3 4 5; do echo "$i" >> "$V/ban-gop-1.md"; duoc "chuyển tiếp, lượt $i" env CHAN=1 "$R" cham "$V" 1; ghi 1 "$i"; done; echo 6 >> "$V/ban-gop-1.md"
+echo "- Lớp 1 · lượt xác nhận 6 · chuyển tiếp" >> "$V/tong-hop.md"; duoc "lượt xác nhận chuyển tiếp" env CHAN=1 "$R" cham "$V" 1; ghi 1 6; dong 1 ban-gop-1; echo "- Lớp 1 · còn mở · lượt 6 · x" >> "$V/tong-hop.md"; duoc "lượt xác nhận tính là tới hạn" cham 2
+cp "$V/ban-gop-1.md" "$V/ban-gop-2.md"; echo "đổi" >> "$V/ban-gop-2.md"; rm -f "$GHI"/*; "$R" doi-chieu "$V" ban-gop-2 >/dev/null 2>&1; dung "lớp đóng khi còn Chặn thì không đối chiếu, phải chấm lại" test -z "$(ls "$GHI")"
 moi_viec q; qua 0 de-bai; echo x > "$V/ban-gop-1.md"; echo "- Lớp 1 · chấm bù · x" >> "$V/tong-hop.md"
 for i in 1 2 3; do duoc "chỉ Sửa rồi dùng, lượt $i" env KL="Sửa rồi dùng" "$R" cham "$V" 1; ghi 1 "$i"; done; dong 1 ban-gop-1
 tu_choi "hết Chặn nhưng chưa hãng nào chấm Dùng được" "lớp 1 chưa đóng" cham 2

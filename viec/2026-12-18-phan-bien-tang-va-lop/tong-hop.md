@@ -587,8 +587,21 @@ Hai lỗi Chặn của lượt 18 đã được ChatGPT xác nhận đóng. Các
 
 - Lớp 2 · còn mở · lượt 19 · Claude: trần 5 lượt vướng luật phần mới; đã sửa ở bản 5.17
 - Lớp 2 · còn mở · lượt 19 · ChatGPT: trần 5 lượt vướng luật phần mới; đã sửa ở bản 5.17
-- Lớp 2 · còn mở · lượt 19 · ChatGPT: thiếu cách đóng khi lượt 5 hết Chặn mà chưa hãng nào chấm Dùng được; đã sửa ở bản 5.17
+- Lớp 2 · đã hết · lượt 19 · ChatGPT: thiếu cách đóng khi lượt 5 hết Chặn mà chưa hãng nào chấm Dùng được; đã sửa ở bản 5.17
 - Lớp 2 · còn mở · lượt 19 · ChatGPT: thiếu cách xác nhận khi hãng nêu lỗi đã được thay; đã sửa ở bản 5.17
 - Lớp 2 · đóng · ban-gop-2 · mã f9931f01-2218924e
 
 Bản 5.17 thành bản mới, nên lớp 1 và lớp 2 chấm lại trên bản này trước khi mở lớp 4.
+
+## Chấm lại lớp 1 và 2 trên bản 5.17 · lần một
+
+**Bản được chấm:** ban-gop-2 · mã fa3b923f-53872a8d · **Phiếu:** `cham/lop-1/cham-lai-fa3b923f-…-boi-codex.md`, `cham/lop-2/cham-lai-fa3b923f-…-boi-claude.md`, `…-boi-codex.md`
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do |
+|---|---|---|---|
+| Cả ba phiếu: đếm lại trần khi có phần mới làm mất điểm dừng Minh chốt | Chặn | Đã sửa, rút lại cách đếm | Đúng. Bếp trưởng không được nới điều Minh chốt. Trần cứng 5 lượt từ lượt 1; phần chưa đủ lượt ghi còn mở |
+| ChatGPT (lớp 1, 2): người thay xác nhận hộ hãng nêu lỗi | Chặn | Đã sửa | Đúng. Phải là hãng đó xác nhận; vắng thì chỉ đóng khi tới hạn, có ghi. Lệnh kiểm, có ca thử |
+| ChatGPT: lớp đóng khi còn Chặn thì lấy bản nào làm gốc đối chiếu | Chặn | Đã sửa | Không có gốc, phải chấm lại. Lệnh làm vậy, có ca thử |
+| Ba chỗ nói khác nhau về lệnh kiểm gì giữa các lượt; `lam` khi đề còn Chặn chưa có trong phần F; chi phí chưa có mức trần; mẫu chỉ nói Chặn | Nên sửa | Đã sửa | — |
+| Claude: ai xếp một chỗ sửa là phần mới | Nên sửa | Sửa gọn | Không chắc thì coi là mới |
+| Claude: thêm cách bác một Chặn không có căn cứ | Nên sửa | Không sửa | Cho bếp trưởng bác Chặn là mở lại đường tự khai. Trần 5 lượt đã chặn việc kéo dài; lỗi bếp trưởng không đồng ý thì ghi còn mở kèm ý kiến để Minh thấy |
