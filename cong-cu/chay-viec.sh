@@ -108,12 +108,25 @@ so_hang() { echo $1 | tr ' ' '\n' | sort -u | wc -l | tr -d ' '; }
 
 # ---------- Gọi AI ----------
 
+# Repo riêng tư nằm trong thư mục con của repo này, đã có trong .gitignore. erp/ là bản sao của
+# repo riêng tư magentx-erp: thiết kế ERP nội bộ không đưa lên repo công khai này.
+REPO_CON="erp"
+# file_git: file Git đang theo dõi của repo này, cộng file của từng repo con kèm tiền tố thư mục.
+file_git() {
+  git -c core.quotepath=off ls-files
+  local r; for r in $REPO_CON; do
+    if [ -d "$GOC/$r/.git" ]; then git -C "$GOC/$r" -c core.quotepath=off ls-files | sed "s#^#$r/#"; fi
+  done
+}
+# file_git_duoi <đường dẫn>: file Git đang theo dõi đúng bằng đường dẫn đó hoặc nằm trong thư mục đó.
+file_git_duoi() { local d="${1%/}"; file_git | awk -v d="$d" '$0==d || index($0, d "/")==1'; }
+
 # tao_ban_sao <ai> [mã đề]: bản sao tạm, chỉ gồm luật, tiêu chuẩn, mẫu, lệnh và các nguồn nêu ở mục 8 của đề.
-# Tài liệu khác trong repo không được chép, vì lượt này không cần.
+# Tài liệu khác trong repo không được chép, vì lượt này không cần. Nguồn trong repo con (erp/) cũng tính.
 # Nguồn nêu ở mục 8 của đề lấy từ bản chụp theo mã đề, nên mọi người chấm cùng lượt đọc cùng một nội dung.
 tao_ban_sao() {
   local dich f h; dich="$(mktemp -d "${TMPDIR:-/tmp}/st-$1-XXXXXX")"
-  (cd "$GOC" && { git -c core.quotepath=off ls-files AGENTS.md CLAUDE.md GEMINI.md quy-trinh tieu-chuan mau cong-cu; nguon_cua_de | while IFS= read -r f; do [ -z "$f" ] || git -c core.quotepath=off ls-files -- "$f"; done; } | grep -v '^viec/' | LC_ALL=C sort -u \
+  (cd "$GOC" && { git -c core.quotepath=off ls-files AGENTS.md CLAUDE.md GEMINI.md quy-trinh tieu-chuan mau cong-cu; nguon_cua_de | while IFS= read -r f; do [ -z "$f" ] || file_git_duoi "$f"; done; } | grep -v '^\(erp/\)\{0,1\}viec/' | LC_ALL=C sort -u \
     | while IFS= read -r f; do [ -f "$f" ] && echo "$f"; done | tar -cf - -T -) | (cd "$dich" && tar -xf -)
   if [ -n "${2:-}" ]; then
     while read -r _ f h; do if [ -n "$f" ]; then mkdir -p "$dich/$(dirname "$f")"; cp "$LUU/$h.md" "$dich/$f" || { echo "  ✗ mất bản chụp của nguồn $f" >&2; return 1; }; fi; done <<< "$(grep '^nguồn: ' "$LUU/$2.md" || true)"
@@ -159,7 +172,7 @@ kiem_nguon() {
     || loi "mục 8 của de-bai.md thiếu dòng \"- Tài liệu gốc: …\". Chưa có thì ghi \"chưa có\"."
   while IFS= read -r f; do
     [ -n "$f" ] || continue
-    { [ -e "$GOC/$f" ] && (cd "$GOC" && git ls-files --error-unmatch "$f" >/dev/null 2>&1); } \
+    { [ -e "$GOC/$f" ] && (cd "$GOC" && file_git | grep -xF -- "$f" >/dev/null); } \
       || loi "đề dẫn tới $f nhưng file này chưa có trên Git hoặc đã mất, người chấm sẽ không thấy."
   done <<< "$(nguon_cua_de)"
 }

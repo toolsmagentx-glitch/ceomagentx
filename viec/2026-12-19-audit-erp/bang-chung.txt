@@ -1,0 +1,9 @@
+de-tho.md
+repo:erp/do-man/do-man.json
+repo:erp/do-man/do-man.md
+repo:erp/bo-luat-erp.md
+repo:erp/dac-ta/nghiep-vu-nhan-su.md
+repo:erp/dac-ta/nghiep-vu-tai-chinh.md
+repo:erp/dac-ta/nghiep-vu-kinh-doanh.md
+repo:erp/dac-ta/quy-trinh-xuyen-phong.md
+repo:erp/dac-ta/phan-quyen.md

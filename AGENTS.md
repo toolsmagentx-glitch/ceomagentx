@@ -19,7 +19,7 @@ Câu trả lời, tài liệu, tin nhắn, chữ trên giao diện, đề bài g
 - Một thứ một tên ở mọi nơi. Không gắn "final", "moi", "v2" vào tên file; phiên bản và ngày ghi trong file.
 
 ## 4. Bảo mật
-Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, dữ liệu khách hàng, lương, số liệu tài chính nội bộ. Cần dùng thì đặt ở biến môi trường hoặc file nằm trong `.gitignore`. Nội dung nội bộ chưa từng công khai (SOP, quy trình, tài liệu), kể cả đoạn mới thêm vào file đã công khai, đề mẫu và hồ sơ trong `viec/`, thì Minh duyệt đúng bản sẽ đăng rồi mới commit (`quy-trinh/ra-de-va-cham-cheo.md` phần A).
+Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, dữ liệu khách hàng, lương, số liệu tài chính nội bộ. Cần dùng thì đặt ở biến môi trường hoặc file nằm trong `.gitignore`. Nội dung nội bộ chưa từng công khai (SOP, quy trình, tài liệu), kể cả đoạn mới thêm vào file đã công khai, đề mẫu và hồ sơ trong `viec/`, thì Minh duyệt đúng bản sẽ đăng rồi mới commit (`quy-trinh/ra-de-va-cham-cheo.md` phần A). Thiết kế ERP nội bộ (đặc tả, phân quyền, bản bấm thử) để ở repo riêng tư `magentx-erp`, không chép vào đây.
 
 ## 5. Cách làm việc
 - Viết bằng tiếng Việt. Giờ Việt Nam, tiền VND.
@@ -46,6 +46,12 @@ Repo này **công khai**. Không đưa vào: mật khẩu, khoá API, token, d�
 | `cong-cu/chay-viec.sh` | Lệnh chạy bước làm, từng lớp, từng lượt chấm, và kiểm bản cuối trước khi trình |
 | `cong-cu/thu-chay-viec.sh` | Thử lệnh trên bằng AI giả, chạy lại mỗi khi sửa lệnh |
 | `cong-cu/gop-file.sh` | Gộp nhiều file thành một bản để chấm, khi đầu ra là chính các file trong repo |
+| `erp/` | **Không nằm trong repo này.** Bản sao của repo riêng tư `toolsmagentx-glitch/magentx-erp`, lấy về bằng `git clone https://github.com/toolsmagentx-glitch/magentx-erp.git erp`. `cong-cu/chay-viec.sh` tự đưa file trong đó cho người chấm |
+| `erp/ban-bam-thu/index.html` | Bản bấm thử ERP 118 màn, mở `index.html#<mã màn>`, dữ liệu mẫu |
+| `erp/dac-ta/` | Đặc tả nghiệp vụ ERP: quy trình 3 phòng, luồng xuyên phòng, chức năng, phân quyền, trang mở đầu, kế hoạch 10 đợt |
+| `erp/bo-luat-erp.md` | Bộ luật riêng của ERP: luật gốc, luật chữ, từ cấm, luật bố cục, khuôn màn, luật quyền |
+| `erp/do-man/` | Số đo máy của 118 màn ở khổ 1440 × 1000, chữ từng màn, ảnh thu nhỏ. Tạo bởi `cong-cu/erp-do-man.js` |
+| `cong-cu/erp-do-man.js` | Đo lại toàn bộ màn ERP: `node cong-cu/erp-do-man.js erp/ban-bam-thu/index.html erp/do-man` |
 | `viec/` | Mỗi việc một thư mục: đề, các bản làm, phiếu chấm, bản cuối, kết quả |
 | `.claude/skills/tieu-chuan-ui-ux/` | Skill để Claude Code tự áp dụng tiêu chuẩn UI/UX |
 | `.claude/skills/tieu-chuan-ngon-ngu/` | Skill để Claude Code tự áp dụng tiêu chuẩn ngôn ngữ |
