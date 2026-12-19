@@ -396,7 +396,11 @@ cham_mot() {
   # Phiếu lượt trước: của chính người chấm; người chấm mới nhận mọi phiếu lượt trước làm bàn giao.
   local ds_cu=""
   if [ "$luot" != lai ] && [ "$luot" -ge 2 ]; then
-    for cu in "$ra"/luot-$((luot-1))-*-boi-"$ai".md; do [ -f "$cu" ] && { ds_cu="$ds_cu $(basename "$cu")"; co_cu=1; }; done
+    # Lấy phiếu gần nhất của chính người này, kể cả khi họ vắng một vài lượt.
+    local j; for ((j=luot-1; j>=1; j--)); do
+      for cu in "$ra"/luot-$j-*-boi-"$ai".md; do [ -f "$cu" ] && { ds_cu="$ds_cu $(basename "$cu")"; co_cu=1; }; done
+      [ -z "$co_cu" ] || break
+    done
     [ -n "$co_cu" ] || ds_cu="$(awk '{print $1}' "$ra/luot-$((luot-1)).can" | tr '\n' ' ')"
   fi
   {
@@ -408,7 +412,7 @@ cham_mot() {
     fi
     echo "Đây là lớp $lop. Chỉ soi thứ của lớp này, theo căn cứ của lớp. Lỗi ngoài lớp ghi ở mức Gợi ý."
     if [ -n "$ds_cu" ]; then
-      if [ -n "$co_cu" ]; then echo "Đây là lượt $luot. Bếp trưởng đã sửa bản theo phiếu lượt trước của bạn."
+      if [ -n "$co_cu" ]; then echo "Đây là lượt $luot. Bếp trưởng đã sửa bản theo phiếu gần nhất của bạn, kèm dưới đây. Xác nhận từng lỗi Chặn bạn đã nêu."
       else echo "Đây là lượt $luot, và là lần đầu bạn chấm lớp này. Các phiếu lượt trước dưới đây của người chấm khác, bàn giao cho bạn."; fi
       echo "Trước hết, với từng lỗi trong phiếu lượt trước, kiểm trên bản mới: Đã đóng, Chưa đóng, hay Đóng sai (sửa làm sinh lỗi khác hoặc lý do bỏ không đứng vững). Sau đó soi tiếp bản mới như lượt đầu, kể cả lỗi do chính lần sửa sinh ra."
     fi

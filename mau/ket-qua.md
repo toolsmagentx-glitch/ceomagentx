@@ -5,7 +5,7 @@
 Sửa sau khi duyệt thì chấm lại theo luật C2, chạy `kiem`, và trình Minh duyệt mã mới trước khi dùng, kể cả khi chỉ sửa câu chữ (luật C6).
 
 ## Điều còn mở lúc trình
-Chép từ lệnh `kiem`: lỗi Chặn, lớp chưa có hãng nào chấm “Dùng được”, hãng chưa xác nhận, phần mới chưa đủ lượt. Không có thì ghi "Không có".
+Chép từ lệnh `kiem`: lỗi Chặn, lớp chưa có hãng nào chấm “Dùng được”, hãng chưa xác nhận, phần mới chưa đủ lượt. Không có thì ghi "Không có". Còn lỗi Chặn ở lớp 5, hoặc lỗi hiển thị nặng ở lớp 6, thì chưa được giao dùng (luật C6).
 
 | Lớp | Điều còn mở | Hậu quả khi gặp | Cách làm tạm |
 |---|---|---|---|

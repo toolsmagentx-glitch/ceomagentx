@@ -614,3 +614,18 @@ Bản 5.17 thành bản mới, nên lớp 1 và lớp 2 chấm lại trên bản
 - Lớp 2 · còn mở · chấm lại 3deb31b2 · lớp hết lượt mà bị mở lại trên đúng mã cũ thì C1 chưa ghi đường đi; lệnh đã cho chấm lại bằng BAN; sẽ sửa câu chữ ở lớp 4
 - Lớp 2 · còn mở · chấm lại 3deb31b2 · hãng nêu Chặn rồi vắng một lượt, khi trở lại có thể không nhận được phiếu gốc của mình; cách làm tạm: bếp trưởng gửi kèm phiếu cũ; sẽ sửa lệnh
 - Lớp 2 · còn mở · chấm lại 3deb31b2 · C2, C5 và luật bếp trưởng chưa thống nhất sau lần chấm lại thứ nhất và thứ hai; sẽ sửa câu chữ ở lớp 4
+
+## Lớp 4 · Nhất quán · lượt 1
+
+**Bản được chấm:** ban-gop-2 · mã 3deb31b2-6f63e556 · **Phiếu:** `luot-1-ban-gop-2-boi-codex.md` · **Bản sau khi sửa:** ban-gop-4 (quy trình 5.19)
+
+| Lỗi (phiếu, vị trí) | Mức | Xử lý | Lý do | Lớp bị ảnh hưởng |
+|---|---|---|---|---|
+| Luật bếp trưởng còn dặn chạy thêm lượt sau lượt 5 | Chặn | Đã sửa | Đúng, câu sót từ luật cũ. Claude và ChatGPT ở lớp 2 cũng nêu | 2 |
+| Hết lượt mà kết quả bị bác trên đúng bản cũ thì chưa có đường đi | Chặn | Đã sửa | Đúng. C1, C5 và mẫu cùng ghi: chấm lại bằng `BAN=`. Lệnh đã làm vậy | 2 |
+| Bản còn lỗi giao diện nặng vẫn được giao dùng, trái tiêu chuẩn UI/UX đã duyệt | Chặn | Đã sửa, chặt hơn | Đúng. Tách "trình được" và "dùng được"; thêm cả lỗi an toàn | 1, 2, 5 |
+| Cách ghi nguồn bản gộp khác nhau ở bốn chỗ | Nên sửa | Đã sửa | Một dòng cho mỗi bản được dùng, kèm phần được lấy | 1 |
+| Ví dụ ở phần F bỏ qua lớp 3 tới 5 | Nên sửa | Đã sửa | — | — |
+| Lớp 0 có hai tên | Nên sửa | Đã sửa | "Lớp 0 · Đề" ở mọi nơi | — |
+
+Gom sửa các góp ý còn lại của lần chấm lại thứ hai (lớp 1, 2): lượt xác nhận tính là tới hạn; hãng trở lại sau khi vắng nhận đúng phiếu mình đã nêu (sửa lệnh, có ca thử); giới hạn của mốc hết bản thử ở phần H; chi phí; câu lặp.
